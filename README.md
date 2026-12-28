@@ -2,7 +2,9 @@
 
 **Musa Emin Ozdem · ScienceToStartup · Scientific Discovery · 28 December 2026**
 
-[Technical report](paper/paper.pdf) · [Research page](https://sciencetostartup.com/research/scientific-discovery/) · [Try the decision](https://sciencetostartup.com/research/scientific-discovery/demo/) · [Paired data](data/cases.csv) · [Results](results/contrasts.csv) · [Cite](CITATION.cff)
+**AI-assisted technical report 1.1 · Unrefereed** · [DOI 10.5281/zenodo.25706643](https://doi.org/10.5281/zenodo.25706643) · [PDF](paper/paper.pdf) · [BibTeX](paper/citation.bib)
+
+[Research page](https://sciencetostartup.com/research/scientific-discovery/) · [Try the decision](https://sciencetostartup.com/research/scientific-discovery/demo/) · [Paired grades](data/cases.csv) · [Hugging Face](https://huggingface.co/datasets/muse26/ramsey-checkpoint-grades) · [Results](results/contrasts.csv) · [Cite](CITATION.cff)
 
 A model earns eleven passes. Its competitor earns seven. A later judge reads the same reports and puts the first model behind, four to seven. What would a physicist need to read to check the order?
 
@@ -19,7 +21,11 @@ Hold each agreement fixed and let a disputed response earn either grade. For eac
 | High | +4 | +2 | 0 to +6 |
 | Extra high | +14 | +5 | +4 to +15 |
 
-**GPT-5.6 Sol remains ahead of both models at all four settings.** Ten of twelve comparisons guarantee a strict lead. Seven do so across the full archive and each omission of one checkpoint. These data describe repeated attempts from one project. They cannot rank model quality in general, tell us which grade is correct, or establish whether a suggested next measurement was sound.
+**With agreed grades held fixed, GPT-5.6 Sol remains ahead of both models at all four settings.** Ten of twelve comparisons guarantee a strict lead. Seven do so even after removing any one checkpoint.
+
+Agreement can hide a shared mistake. In the original team's separate review of 100 responses, the reviewer disagreed with both earlier grades twice. If one agreed grade can also change against the leader, nine of the twelve comparisons still guarantee a strict lead in the full archive.
+
+These data describe repeated attempts from one project. They cannot rank model quality in general, tell us which grade is correct, or establish whether a suggested next measurement was sound.
 
 ## Reproduce the study
 
@@ -60,12 +66,16 @@ After fetching the inputs run `python3 packet.py raw masked` with a fresh output
 
 ## Limits and provenance
 
-The two published totals were known before this analysis. The low-effort contrast was discovered during inspection. This is a retrospective census. The original GPT-5.5 execution JSONL files were unavailable. The source check covers 399 released note files and the later inputs. It cannot independently reconstruct every original handoff. Two of the hundred later human grades disagree with both prior scores, so shared mistakes remain possible. No new hardware runs, model calls or expert grading were undertaken.
+The two published totals were known before this analysis. The low-effort contrast was discovered during inspection. This is a retrospective census. The original GPT-5.5 execution JSONL files were unavailable. The source check covers 399 released note files and the later inputs. It cannot independently reconstruct every original handoff. No new hardware runs, model calls or expert grading were undertaken.
 
 The [upstream reproduction note](upstream/EVIDENCE.md) documents a stale README digest and the one-line [proposed correction](https://github.com/takuyaisogawa/nv-autonomous-experiments/pull/2). It leaves all score files untouched. The optional patch test runs the checked upstream reproduction program in a temporary copy and requires Git and Python 3.10 or newer.
 
 **Credit.** Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro created the [experiment and source archive](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). Their [data license](https://github.com/takuyaisogawa/nv-autonomous-experiments/blob/6457379759c93a11527b83b5a5ef9f0ad97775e9/LICENSE) is CC BY 4.0. This project joined and recoded the labels and produced new sensitivity tables. [Software and data licenses](LICENSE).
 
-Musa Emin Ozdem initiated the project and directed its scope. OpenAI Codex selected the comparison, implemented and ran the calculations and checks, and drafted the report. No external peer review or human verification of the new analysis is claimed.
+**Author review.** Musa Emin Ozdem directed the project, reviewed the report and takes responsibility for its conditional findings. He accepts holding agreed grades fixed for the main comparison, with the caveat that both graders can make the same mistake. The one-grade sensitivity check shows how that assumption affects the result.
+
+OpenAI Codex selected the comparison, performed the analysis and checks, and drafted the report. All human grades come from the original team. No external peer review or independent human code review is claimed.
+
+**What changed in report 1.1.** The report adds the DOI and records the author's review and responsibility for the interpretation. The analysis code, data and results are unchanged from [v1.0.0](https://github.com/tirtilaklak/scientific-discovery/tree/v1.0.0).
 
 **Replication invitation.** If your lab has a second checkpoint experiment with paired grades, [open a replication issue](https://github.com/tirtilaklak/scientific-discovery/issues/new) with the sample structure, scoring rules, counts of stable comparisons and disputed cases, and the result of checking a separate sample of agreements. Please omit private data and unpublished responses.

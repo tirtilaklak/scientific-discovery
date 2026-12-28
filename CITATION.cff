@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this sensitivity analysis and the original archive by Isogawa and colleagues separately."
+message: "Cite technical report 1.1 for this analysis. Cite the original archive by Isogawa and colleagues separately."
 title: "Which Model Leads When the Grades Change?"
 type: software
 version: "1.0.0"
@@ -18,7 +18,21 @@ keywords:
   - Ramsey checkpoint benchmark
   - sensitivity analysis
   - scientific agents
-abstract: "Musa Emin Ozdem directed this AI-assisted project. Codex developed and ran the analysis of paired grades from 1,200 responses. Ten of twelve recorded leads survive all resolutions of disagreements with agreed grades fixed."
+abstract: "Musa Emin Ozdem directed the project and reviewed the report. OpenAI Codex analyzed paired grades from 1,200 responses. Ten of twelve recorded leads survive all resolutions of disagreements with agreed grades fixed. Nine survive if one agreed grade can also change against the leader."
+preferred-citation:
+  type: report
+  title: "Which Model Leads When the Grades Change?"
+  authors:
+    - family-names: Ozdem
+      given-names: Musa Emin
+      affiliation: ScienceToStartup
+      orcid: "https://orcid.org/0009-0002-9130-9101"
+  institution:
+    name: ScienceToStartup
+  year: 2026
+  version: "1.1"
+  doi: "10.5281/zenodo.25706643"
+  url: "https://sciencetostartup.com/research/scientific-discovery/"
 references:
   - type: article
     title: "Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments"
