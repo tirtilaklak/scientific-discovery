@@ -1,4 +1,4 @@
-"""Check the source-level diagnostics in the errata using a downloaded mirror."""
+"""Check the source-level diagnostics in Appendix E using a downloaded mirror."""
 import csv
 import json
 from pathlib import Path

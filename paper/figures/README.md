@@ -1,10 +1,12 @@
 # Reading the figures without the graphics
 
-[Which Model Leads When the Grades Change?](https://doi.org/10.5281/zenodo.25707672) • Musa Emin Ozdem • Report 2.0
+[Which Model Leads When the Grades Change?](https://doi.org/10.5281/zenodo.25724697) • Musa Emin Ozdem • Report 2.1
 
 Each CSV gives the values plotted in the paper. A positive difference favors the model on the right. Figures 1–4 compare GPT-5.5 with GPT-5.4, in that order of subtraction. A checkpoint is one experimental record. Each model contributes twenty answers per checkpoint at each effort. Holding agreements fixed, a review can either choose one grader per record or resolve each dispute separately. The listed possibilities are exact for those rules, with no probabilities attached.
 
-## Figure 1. The reversal and the tie
+## Figure 1. The reversal and a possible tie
+
+The high-effort tie is hypothetical. It requires a pass on the unresolved case0088 and five other specific grades. Neither recorded grading procedure produced it.
 
 [Pass counts and attainable differences](figure1.csv). The left panel shows the original manual grades and later model grades for each system. At low effort the count for GPT-5.4 stays at seven while GPT-5.5 falls from eleven to four. At high effort the manual grades give GPT-5.5 a four-pass lead and the judge gives it two. Each model has 100 answers per effort setting.
 
@@ -30,4 +32,4 @@ The plot groups 243 ways of marking the five cases pass, fail or open into 21 co
 
 ## Reproduction and credit
 
-Run [the generator](https://github.com/tirtilaklak/scientific-discovery/blob/main/paper/generate.py) after the checks in [the build instructions](https://github.com/tirtilaklak/scientific-discovery/blob/main/paper/BUILD.md). Figure data derive from the paired grades of Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro at [source revision 6457379](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). Musa Emin Ozdem’s secondary analysis joins and recodes those grades, calculates margins and groups the results for display. Text and data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Run [the generator](https://github.com/tirtilaklak/scientific-discovery/blob/report-v2.1/paper/generate.py) after the checks in [the build instructions](https://github.com/tirtilaklak/scientific-discovery/blob/report-v2.1/paper/BUILD.md). Figure data derive from the paired grades of Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro at [source revision 6457379](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). Musa Emin Ozdem’s secondary analysis joins and recodes those grades, calculates margins and groups the results for display. Text and data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -BO paper/package.py "$RUNNER_TEMP/archives"
-          unzip -q "$RUNNER_TEMP/archives/maintenance-source.zip" -d "$RUNNER_TEMP/source"
+          unzip -q "$RUNNER_TEMP/archives/report-source.zip" -d "$RUNNER_TEMP/source"
           cd "$RUNNER_TEMP/source"
           rm data/cases.csv data/cases.sha256 data/review_flags.csv results/*.csv results/summary.json
           rm paper/bounds.json paper/review_sensitivity.csv paper/figures/*.csv

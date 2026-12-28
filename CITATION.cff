@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Cite technical report 2.0 for this analysis. Cite the original archive by Isogawa and colleagues separately."
+message: "Cite technical report 2.1 for this analysis. Cite the original archive by Isogawa and colleagues separately."
 title: "Which Model Leads When the Grades Change?"
 type: software
-version: "report-v2.0"
+version: "report-v2.1"
 date-released: 2026-12-28
 authors:
   - family-names: Ozdem
@@ -19,7 +19,7 @@ keywords:
   - sensitivity analysis
   - scientific agents
 abstract: >-
-  Replacing human judgments with a model judge can change a benchmark ranking even when the two graders agree on most responses. We study this effect in the Ramsey checkpoint experiment of Isogawa et al., which provides paired grades for 1,200 responses from three language models at four reasoning effort settings. The graders agree on 1,147 responses. At low effort, however, seven changes turn a four-pass lead for GPT-5.5 over GPT-5.4 into a three-pass deficit. We derive sharp bounds on the difference in pass rates under two ways of resolving disagreements. Selecting one grader per checkpoint preserves a strict ordering in eleven of twelve comparisons. Allowing each disputed response to be adjudicated separately preserves ten. At high effort, the second procedure admits a tie even though both graders favor GPT-5.5. Only thirteen of the 53 disputed responses can affect the unresolved comparisons. The bounds hold agreed grades fixed. A separate human review disagrees with both graders on two sampled responses, and allowing one adverse change to an agreed grade reduces the number of guaranteed strict comparisons to nine. These results identify which responses warrant review for a given ranking claim in this experiment.
+  A laboratory choosing an AI assistant faces a practical question when two graders disagree. Would resolving their disagreements change which assistant leads? Isogawa et al. published paired grades for 1,200 responses to five checkpoints in one quantum sensing experiment. The graders agreed on 1,147 responses, yet reversed the ordering of GPT-5.5 and GPT-5.4 at low effort. We apply finite-sample bounds to the three models with paired grades, holding agreements fixed. Our primary analysis uses the same grader for both models at each checkpoint. Eleven of twelve same-effort leads survive every such choice. In a sensitivity analysis that resolves each disputed reply separately, ten survive. At high effort, four changes cancel within one checkpoint. A hypothetical tie at eighteen passes each requires a pass on the unresolved case0088 and five other specific verdicts. Neither grader recorded a tie. Applying all 100 judgments from a separate author review preserves ten leads under individual resolution. Six flags mark uncertainty. In a separate stress test, allowing one adverse change to a shared grade per comparison reduces the ten guarantees to nine. These conditional bounds identify thirteen replies worth reviewing in this archive. They leave the scientific merits of the proposed experiments open.
 preferred-citation:
   type: report
   title: "Which Model Leads When the Grades Change?"
@@ -31,8 +31,8 @@ preferred-citation:
   institution:
     name: ScienceToStartup
   year: 2026
-  version: "2.0"
-  doi: "10.5281/zenodo.25707672"
+  version: "2.1"
+  doi: "10.5281/zenodo.25724697"
   url: "https://sciencetostartup.com/research/scientific-discovery/"
 references:
   - type: article
@@ -50,3 +50,22 @@ references:
         given-names: Paola
     year: 2026
     url: "https://arxiv.org/abs/2607.25145v1"
+
+  - type: software
+    title: "Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments"
+    authors:
+      - family-names: Isogawa
+        given-names: Takuya
+      - family-names: Okabe
+        given-names: Ryotaro
+      - family-names: Phadetsuwannukun
+        given-names: Nutdech
+      - family-names: Li
+        given-names: Mingda
+      - family-names: Cappellaro
+        given-names: Paola
+    year: 2026
+    version: "0.1.0"
+    commit: "6457379759c93a11527b83b5a5ef9f0ad97775e9"
+    repository-code: "https://github.com/takuyaisogawa/nv-autonomous-experiments"
+    url: "https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9"

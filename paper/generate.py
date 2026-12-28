@@ -162,15 +162,8 @@ def generate():
         return sum(lo>0 for (r,e,a,b),(lo,hi) in lookup.items() if rule==r)
 
     check([strict(r) for r in POLICIES]==[10,10,10,10,9,10],'policies')
-    # The added scenarios appear separately in the maintenance errata.
-    errata_file = ROOT/'ERRATA.md' if (ROOT/'ERRATA.md').exists() else ROOT/'README.md'
-    errata = errata_file.read_text(encoding='utf-8')
-    for rule in list(POLICIES)[:5]:
-        def label(e):
-            lo,hi=lookup[rule,e,MODELS[0],MODELS[1]]
-            return ('[%d, %d]'%(lo,hi)).replace('-','−')
-        line='| %s | %s | %d |'%(label('low'),label('high'),strict(rule))
-        check(errata.count(line)==1,'errata policy '+rule)
+    table('policy',[(POLICIES[r],interval(lookup[r,'low',MODELS[0],MODELS[1]]),
+                     interval(lookup[r,'high',MODELS[0],MODELS[1]]),strict(r)) for r in list(POLICIES)[:5]])
 
     cells={(e,m):counts([r for r in rows if (r['effort'],r['model'])==(e,m)]) for e,m in product(EFFORTS,MODELS)}
     t2,t4=[],[]
@@ -301,4 +294,4 @@ if __name__=='__main__':
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(expected)
         check(path.read_bytes()==expected, 'Mismatch with recomputation in '+name)
-    print('Verified 7 tables, 5 figures, 21 supports, 120 omissions and 72 review-policy rows')
+    print('Verified 8 tables, 5 figures, 21 supports, 120 omissions and 72 review-policy rows')

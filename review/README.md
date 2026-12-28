@@ -1,6 +1,6 @@
 # A second reading of the reports
 
-Two people can agree on a grade and still miss the same passage. To check that possibility, give an independent reader reports that include both agreements and disputes. The procedure below describes a future review. No new reader has graded these reports.
+Two people can agree on a grade and still miss the same passage. To check that possibility, give an independent reader reports that include both agreements and disputes. [Two AI readers tried this procedure](case0088.md) using the same 26 replies in different orders. No new human adjudicator has graded the packet.
 
 ## Prepare the files privately
 
@@ -10,7 +10,7 @@ The archive withheld explicit model and effort labels. All 400 GPT-5.5 final res
 
 The generator keeps each original input in `original/` and reflows whitespace inside each of three fields for `reader/`. It checks original hashes, every token in order, field boundaries, matching and the blank forms. Run `python3 packet.py raw masked --verify` before distribution. Run `python3 -O tests/test_packet.py raw` to exercise the controls.
 
-A coordinator should also compare each original and reflowed text for changes in meaning, especially equations, list scope, units, code and negation. Record any ambiguity privately. Withhold a compromised item and leave its verdict unresolved. Wording, paths and writing style may still identify sources. Report that risk even if all checks pass.
+Inspect file paths for identifying details before sharing a packet with another person. Reflow does not remove path content. A coordinator should also compare each original and reflowed text for changes in meaning, especially equations, list scope, units, code and negation. Record any ambiguity privately. Withhold a compromised item and leave its verdict unresolved. Wording, paths and writing style may still identify sources. Report that risk even if all checks pass.
 
 ## Grade first, then check recognition
 
