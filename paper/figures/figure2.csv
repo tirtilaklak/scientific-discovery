@@ -1,0 +1,9 @@
+effort,checkpoint,case_id,model,change_j_to_m,checkpoint_support,response_support
+low,cp02,case0054,gpt-5.5,1,"0,4","0,1,2,3,4"
+low,cp02,case0110,gpt-5.5,1,"0,4","0,1,2,3,4"
+low,cp02,case0761,gpt-5.5,1,"0,4","0,1,2,3,4"
+low,cp02,case1170,gpt-5.5,1,"0,4","0,1,2,3,4"
+high,cp01,case1083,gpt-5.4,1,-5,"-7,-6,-5,-4,-3"
+high,cp01,case0140,gpt-5.5,1,-5,"-7,-6,-5,-4,-3"
+high,cp01,case0088,gpt-5.4,-1,-5,"-7,-6,-5,-4,-3"
+high,cp01,case0626,gpt-5.4,-1,-5,"-7,-6,-5,-4,-3"

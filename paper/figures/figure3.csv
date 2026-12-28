@@ -1,0 +1,11 @@
+effort,checkpoint,manual,judge
+low,cp01,-1,-3
+low,cp02,4,0
+low,cp03,1,0
+low,cp04,0,0
+low,cp05,0,0
+high,cp01,-5,-5
+high,cp02,4,4
+high,cp03,5,3
+high,cp04,0,0
+high,cp05,0,0

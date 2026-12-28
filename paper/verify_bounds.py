@@ -56,7 +56,7 @@ def by_enumeration(triples, omitted=None):
     return sorted(set(totals))
 
 
-def main(file):
+def compute(file):
     check(hashlib.sha256(file.read_bytes()).hexdigest()==LEDGER, "Unexpected ledger")
     with file.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -122,9 +122,10 @@ def main(file):
     validation=Counter((r["manual"],r["judge"],r["review"]) for r in rows if r["review"])
     m=math.comb
     p=Fraction(sum(m(7,i)*m(1177,100-i) for i in range(4,8)),m(1184,100))
-    print(json.dumps(dict(stability=stability,validation={"".join(k):v for k,v in sorted(validation.items())},
-                          p_at_least_four=float(p),review_set=sorted(involved),comparisons=report,adjacent_effort=adjacent),indent=2))
+    return dict(stability=stability,validation={"".join(k):v for k,v in sorted(validation.items())},
+                          p_at_least_four=float(p),review_set=sorted(involved),comparisons=report,adjacent_effort=adjacent)
 
 
 if __name__=="__main__":
-    main(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"data"/"cases.csv")
+    file = Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"data"/"cases.csv"
+    print(json.dumps(compute(file),indent=2))

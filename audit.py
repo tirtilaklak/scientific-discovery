@@ -182,9 +182,43 @@ def summarize(rows):
             FILES[2]:write_csv(queue,COLUMNS),
             FILES[3]:(json.dumps(out,sort_keys=True,indent=2)+'\n').encode()}
 
+FLAGS = "data/review_flags.csv"
+FLAGS_SHA256 = "2ced1ceec709551dbf8949257800d912c9ee85f501864d879ee56ce57fb9a6e4"
+
+
+def flag_table(inputs, rows):
+    prefix = 'human_validation_100/'
+    source = json.loads(inputs[prefix+'human_original.json'])['records']
+    picked = json.loads(inputs[prefix+'selection.json'])['cases']
+    mapping = by_id(picked,'source_case_id')
+    sample = {r['case_id']:r['review'] for r in rows if r['review']!=''}
+    check(len(picked)==len(sample)==len(source)==100 and set(mapping)==set(sample), 'sample IDs')
+    check(set(by_id(picked,'review_id'))==set(source),'review IDs')
+    flags = []
+    for cid, grade in sorted(sample.items()):
+        rid = mapping[cid]['review_id']
+        record = source[rid]
+        check(type(record['flagged']) is bool and verdict(record)==grade, 'review '+cid)
+        flags.append(dict(case_id=cid,review_id=rid,flagged=int(record['flagged'])))
+    raw = write_csv(flags,('case_id','review_id','flagged'))
+    check(digest(raw)==FLAGS_SHA256, 'source flags')
+    return raw
+
+
+def check_rows(rows):
+    check(len(rows)==1200 and set(by_id(rows))=={'case%04d'%i for i in range(1,1201)}, 'case IDs')
+    check({(r['model'],r['effort'],r['checkpoint'],r['replicate']) for r in rows}
+          ==set(product(MODELS,EFFORTS,CP,range(1,21))), 'incomplete design')
+    for r in rows:
+        check(tuple(r)==COLUMNS and all(r[k] in (0,1) for k in ('manual','judge','development'))
+              and r['review'] in ('',0,1), 'case fields')
+        check(len(r['input_sha256'])==64 and set(r['input_sha256'])<=set('0123456789abcdef'), 'digest')
+
+
 def run(cache=None,fetch=False,build=False,root=ROOT):
     if cache:
-        rows = extract(checked_sources(cache,fetch))
+        inputs = checked_sources(cache,fetch)
+        rows = extract(inputs)
     else:
         raw = (root/FILES[0]).read_bytes()
         expect = (root/'data/cases.sha256').read_text().split()[0]
@@ -194,7 +228,14 @@ def run(cache=None,fetch=False,build=False,root=ROOT):
             for k in ['replicate','manual','judge','review','development']:
                 if r[k]!='':
                     r[k]=int(r[k])
+    check_rows(rows)
     outputs = summarize(rows)
+    check(digest(outputs[FILES[0]])=='6b04f1105c63bde818952f6a5d753ed3d9f1a7b97e3447df35ccbacc1c47aa61',
+          'unexpected frozen ledger')
+    if cache:
+        outputs[FLAGS] = flag_table(inputs, rows)
+    else:
+        check(digest((root/FLAGS).read_bytes())==FLAGS_SHA256, 'review flag table')
     for name,raw in outputs.items():
         if build:
             check(cache is not None,'build requires primary sources')

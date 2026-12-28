@@ -9,11 +9,52 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 audit.py
-      - run: python3 -O verify.py
-      - run: python3 tests/enumerate_completions.py . | cmp - tests/enum.json
-      - name: Recompute checkpoint bounds and adjacent effort comparisons
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check release identity and install PDF reader
         run: |
-          python3 paper/verify_bounds.py data/cases.csv > "$RUNNER_TEMP/ramsey-bounds.json"
-          cmp "$RUNNER_TEMP/ramsey-bounds.json" paper/bounds.json
-      - run: sha256sum --check SHA256SUMS
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Replay clean checkouts with and without automatic CRLF conversion
+        run: |
+          set -euo pipefail
+          for mode in true false; do
+            git clone --quiet --no-checkout --local -c core.autocrlf="$mode" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/tree-$mode"
+            (
+              cd "$RUNNER_TEMP/tree-$mode"
+              git checkout --quiet --detach "$GITHUB_SHA"
+              test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+              bash tests/replay.sh
+            )
+          done
+      - name: Compare local evidence with fresh pinned source files
+        run: |
+          set -euo pipefail
+          raw="$RUNNER_TEMP/upstream"
+          test ! -e "$raw"
+          python3 -BO audit.py --cache "$raw" --fetch
+          python3 -BO verify.py --cache "$raw"
+          python3 -BO tests/mutate.py . "$raw" > "$RUNNER_TEMP/mutations.json"
+          cmp "$RUNNER_TEMP/mutations.json" tests/mutation.json
+          python3 -BO tests/test_packet.py "$raw"
+          python3 -BO check_sources.py --cache "$raw" --fetch > "$RUNNER_TEMP/source.json"
+          python3 -BO tests/test_sources.py "$raw"
+          git diff --exit-code
+      - name: Rebuild derived files in the compact source distribution
+        run: |
+          set -euo pipefail
+          python3 -BO paper/package.py "$RUNNER_TEMP/archives"
+          unzip -q "$RUNNER_TEMP/archives/maintenance-source.zip" -d "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          rm data/cases.csv data/cases.sha256 data/review_flags.csv results/*.csv results/summary.json
+          rm paper/bounds.json paper/review_sensitivity.csv paper/figures/*.csv
+          python3 -BO audit.py --cache "$RUNNER_TEMP/upstream" --build
+          python3 -BO paper/generate.py --write
+          for f in data/* results/* paper/bounds.json paper/review_sensitivity.csv paper/figures/*.csv paper/paper.tex; do
+            cmp "$f" "$GITHUB_WORKSPACE/$f"
+          done

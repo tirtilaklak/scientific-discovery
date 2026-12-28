@@ -19,7 +19,7 @@ with TemporaryDirectory() as tmp:
     for f in ("data","results"):
         shutil.copytree(root/f,t/f)
     shutil.copy2(root/"sources.json", t/"sources.json")
-    assert mod.verify(t,upstream)["archive_files_checked"] == 9
+    if mod.verify(t,upstream)["archive_files_checked"] != 9: raise ValueError("baseline")
     def reject(name, cache=None):
         try:
             mod.verify(t, cache)
@@ -108,5 +108,5 @@ with TemporaryDirectory() as tmp:
         reject("modified source and pin "+k,testcache)
         restore("sources.json")
         shutil.copy2(upstream/rel,dest)
-    assert mod.verify(t,testcache)["verified"]
+    if not mod.verify(t,testcache)["verified"]: raise ValueError("restoration")
 print(json.dumps(dict(tests=len(checked),mutations_rejected=checked),indent=2))

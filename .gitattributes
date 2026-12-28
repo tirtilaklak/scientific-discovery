@@ -1,3 +1,7 @@
+# Use canonical LF on all platforms. Preserve upstream data and PDF bytes exactly.
+* text=auto eol=lf
+*.csv -text
 *.diff -text
-*.csv text eol=lf
-*.json text eol=lf
+*.pdf binary
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf
