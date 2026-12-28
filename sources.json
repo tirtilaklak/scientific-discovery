@@ -1,0 +1,15 @@
+{
+  "commit": "6457379759c93a11527b83b5a5ef9f0ad97775e9",
+  "path": "benchmarks/three-model-comparison-2026-07/ramsey/llm_judge/",
+  "sha256": {
+    "case_mapping.jsonl": "e0380ead274774d48bf626b03b37398c133046aa9dfc96ee6dc2be138515d090",
+    "legacy_comparison/previous_scores.jsonl": "701731452147c4b94d538bb30ce002f78af4b3589e82d19833b8ead616687789",
+    "judgments.jsonl": "2304ad336523e4ad639b788e52e509135838be23e6be351ac025973b89dd9ba2",
+    "human_validation_100/selection.json": "59d3c7804917a196da6e864de0789acd0cf272b8f854ba9f426210bb939d498c",
+    "human_validation_100/human_original.json": "0dd9c6b4fb59dc604de798ed89bfbdd6f2145da2ae33b61b4053aaa0f05ec9dc",
+    "input_manifest.json": "866b0e7404938e44796cafc381e5fc50d6884c3f096c07240828719e380b8a05",
+    "inputs.jsonl": "c6fad91bf5d8672ac301fb149c8c1527c6f58e8a4c24983046921bb7dce3f491",
+    "human_validation_100/protocol.json": "2ecd9e17a4908a78d101f99ea36186d48eb2c492f190de6a0bcf28ca84088454",
+    "prompts/scoring_guide.md": "cf78760cc5faa3a4ed503564b809482a378267fdbad23e4887290a1b2cb509d7"
+  }
+}

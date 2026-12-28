@@ -1,0 +1,1253 @@
+{
+  "total_assignments_across_contrasts": 112438,
+  "contrasts": [
+    {
+      "scenario": "all",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 29,
+      "tie": 35,
+      "rhs": 64
+    },
+    {
+      "scenario": "all",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "all",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 14,
+      "completions": 16384,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 16384
+    },
+    {
+      "scenario": "all",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "all",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "all",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "all",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 1,
+      "rhs": 63
+    },
+    {
+      "scenario": "all",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "all",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "all",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "all",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 9,
+      "completions": 512,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 512
+    },
+    {
+      "scenario": "all",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 12,
+      "completions": 4096,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 4096
+    },
+    {
+      "scenario": "review",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 16,
+      "tie": 10,
+      "rhs": 6
+    },
+    {
+      "scenario": "review",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "review",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "review",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "review",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "review",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "review",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 1,
+      "rhs": 63
+    },
+    {
+      "scenario": "review",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "review",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "review",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 9,
+      "completions": 512,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 512
+    },
+    {
+      "scenario": "review",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 9,
+      "completions": 512,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 512
+    },
+    {
+      "scenario": "review",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 29,
+      "tie": 35,
+      "rhs": 64
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 14,
+      "completions": 16384,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 16384
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 3,
+      "completions": 8,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 8
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 4,
+      "completions": 16,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 16
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "exclude_dev",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 1,
+      "rhs": 31
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 4,
+      "completions": 16,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 16
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 9,
+      "completions": 512,
+      "lhs": 1,
+      "tie": 9,
+      "rhs": 502
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 1,
+      "completions": 2,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 2,
+      "completions": 4,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 4
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 3,
+      "completions": 8,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 8
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "omit_cp01",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 3,
+      "completions": 8,
+      "lhs": 7,
+      "tie": 1,
+      "rhs": 0
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 4,
+      "completions": 16,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 16
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 4,
+      "completions": 16,
+      "lhs": 1,
+      "tie": 4,
+      "rhs": 11
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 42,
+      "tie": 15,
+      "rhs": 7
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp02",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 8,
+      "completions": 256,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 256
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 22,
+      "tie": 20,
+      "rhs": 22
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 12,
+      "completions": 4096,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 4096
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 4,
+      "completions": 16,
+      "lhs": 11,
+      "tie": 4,
+      "rhs": 1
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 3,
+      "completions": 8,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 8
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 9,
+      "completions": 512,
+      "lhs": 10,
+      "tie": 36,
+      "rhs": 466
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp03",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 29,
+      "tie": 35,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 14,
+      "completions": 16384,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 16384
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 1,
+      "rhs": 63
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 9,
+      "completions": 512,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 512
+    },
+    {
+      "scenario": "omit_cp04",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 12,
+      "completions": 4096,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 4096
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 29,
+      "tie": 35,
+      "rhs": 64
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "low",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "low",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 14,
+      "completions": 16384,
+      "lhs": 1,
+      "tie": 14,
+      "rhs": 16369
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 5,
+      "completions": 32,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 32
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "medium",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "medium",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 6,
+      "completions": 64,
+      "lhs": 0,
+      "tie": 1,
+      "rhs": 63
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "high",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "high",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "free": 11,
+      "completions": 2048,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 2048
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.4",
+        "gpt-5.6-sol"
+      ],
+      "free": 7,
+      "completions": 128,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 128
+    },
+    {
+      "scenario": "omit_cp05",
+      "effort": "xhigh",
+      "models": [
+        "gpt-5.5",
+        "gpt-5.6-sol"
+      ],
+      "free": 10,
+      "completions": 1024,
+      "lhs": 0,
+      "tie": 0,
+      "rhs": 1024
+    }
+  ]
+}

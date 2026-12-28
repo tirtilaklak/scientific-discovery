@@ -1,0 +1,53 @@
+{
+  "author_review": {
+    "contradicts_both": 2,
+    "covers_disputes": 6,
+    "matches_judge": 96,
+    "n": 100
+  },
+  "counts_manual_judge": {
+    "00": 888,
+    "01": 10,
+    "10": 43,
+    "11": 259
+  },
+  "development_changes": 9,
+  "disputes_in_unresolved": 13,
+  "judge": 269,
+  "low": {
+    "after": [
+      -3,
+      2
+    ],
+    "before": [
+      -3,
+      4
+    ],
+    "completion_counts_by_margin": {
+      "-1": 10,
+      "-2": 5,
+      "-3": 1,
+      "0": 10,
+      "1": 5,
+      "2": 1
+    },
+    "random_draw_all_7": 2.5177e-08,
+    "random_draw_at_least_4_of_7": 0.001377258977,
+    "reviewed": 2
+  },
+  "manual": 302,
+  "strict_at_three_point_minimum": 9,
+  "strict_by_scenario": {
+    "all": 10,
+    "exclude_dev": 11,
+    "omit_cp01": 10,
+    "omit_cp02": 9,
+    "omit_cp03": 9,
+    "omit_cp04": 10,
+    "omit_cp05": 9,
+    "review": 10
+  },
+  "strict_despite_one_shared_error_total": 9,
+  "strict_full_and_every_omission": 7,
+  "unit": "one archived response, one laboratory project"
+}

@@ -1,0 +1,729 @@
+{
+  "tests": 181,
+  "mutations_rejected": [
+    [
+      "contrast 1 column n_left",
+      "Contrast 1 n_left: expected 100, got 101.0"
+    ],
+    [
+      "contrast 2 column n_right",
+      "Contrast 2 n_right: expected 100, got 101.0"
+    ],
+    [
+      "contrast 3 column manual_left",
+      "Contrast 3 manual_left: expected 11, got 12.0"
+    ],
+    [
+      "contrast 4 column manual_right",
+      "Contrast 4 manual_right: expected 17, got 18.0"
+    ],
+    [
+      "contrast 5 column manual_pp",
+      "Contrast 5 manual_pp: expected 29.000000, got 29.000001"
+    ],
+    [
+      "contrast 6 column judge_left",
+      "Contrast 6 judge_left: expected 17, got 18.0"
+    ],
+    [
+      "contrast 7 column judge_right",
+      "Contrast 7 judge_right: expected 18, got 19.0"
+    ],
+    [
+      "contrast 8 column judge_pp",
+      "Contrast 8 judge_pp: expected 37.000000, got 37.000001"
+    ],
+    [
+      "contrast 9 column left_min",
+      "Contrast 9 left_min: expected 18, got 19.0"
+    ],
+    [
+      "contrast 10 column left_max",
+      "Contrast 10 left_max: expected 23, got 24.0"
+    ],
+    [
+      "contrast 11 column right_min",
+      "Contrast 11 right_min: expected 44, got 45.0"
+    ],
+    [
+      "contrast 12 column right_max",
+      "Contrast 12 right_max: expected 49, got 50.0"
+    ],
+    [
+      "contrast 13 column min_pp",
+      "Contrast 13 min_pp: expected -3.000000, got -2.999999"
+    ],
+    [
+      "contrast 14 column max_pp",
+      "Contrast 14 max_pp: expected 12.000000, got 12.000001"
+    ],
+    [
+      "contrast 15 column strict_lead",
+      "Contrast 15 strict_lead: expected 1, got 2.0"
+    ],
+    [
+      "contrast 16 column n_left",
+      "Contrast 16 n_left: expected 100, got 101.0"
+    ],
+    [
+      "contrast 17 column n_right",
+      "Contrast 17 n_right: expected 100, got 101.0"
+    ],
+    [
+      "contrast 18 column manual_left",
+      "Contrast 18 manual_left: expected 17, got 18.0"
+    ],
+    [
+      "contrast 19 column manual_right",
+      "Contrast 19 manual_right: expected 21, got 22.0"
+    ],
+    [
+      "contrast 20 column manual_pp",
+      "Contrast 20 manual_pp: expected 38.000000, got 38.000001"
+    ],
+    [
+      "contrast 21 column judge_left",
+      "Contrast 21 judge_left: expected 18, got 19.0"
+    ],
+    [
+      "contrast 22 column judge_right",
+      "Contrast 22 judge_right: expected 27, got 28.0"
+    ],
+    [
+      "contrast 23 column judge_pp",
+      "Contrast 23 judge_pp: expected 22.000000, got 22.000001"
+    ],
+    [
+      "contrast 24 column left_min",
+      "Contrast 24 left_min: expected 28, got 29.0"
+    ],
+    [
+      "contrast 25 column left_max",
+      "Contrast 25 left_max: expected 7, got 8.0"
+    ],
+    [
+      "contrast 26 column right_min",
+      "Contrast 26 right_min: expected 12, got 13.0"
+    ],
+    [
+      "contrast 27 column right_max",
+      "Contrast 27 right_max: expected 19, got 20.0"
+    ],
+    [
+      "contrast 28 column min_pp",
+      "Contrast 28 min_pp: expected 4.205318, got 4.205319"
+    ],
+    [
+      "contrast 29 column max_pp",
+      "Contrast 29 max_pp: expected 31.735725, got 31.735726"
+    ],
+    [
+      "contrast 30 column strict_lead",
+      "Contrast 30 strict_lead: expected 1, got 2.0"
+    ],
+    [
+      "contrast 31 column n_left",
+      "Contrast 31 n_left: expected 97, got 98.0"
+    ],
+    [
+      "contrast 32 column n_right",
+      "Contrast 32 n_right: expected 99, got 100.0"
+    ],
+    [
+      "contrast 33 column manual_left",
+      "Contrast 33 manual_left: expected 21, got 22.0"
+    ],
+    [
+      "contrast 34 column manual_right",
+      "Contrast 34 manual_right: expected 32, got 33.0"
+    ],
+    [
+      "contrast 35 column manual_pp",
+      "Contrast 35 manual_pp: expected 28.591837, got 28.591838000000003"
+    ],
+    [
+      "contrast 36 column judge_left",
+      "Contrast 36 judge_left: expected 27, got 28.0"
+    ],
+    [
+      "contrast 37 column judge_right",
+      "Contrast 37 judge_right: expected 0, got 1.0"
+    ],
+    [
+      "contrast 38 column judge_pp",
+      "Contrast 38 judge_pp: expected 7.500000, got 7.500001"
+    ],
+    [
+      "contrast 39 column left_min",
+      "Contrast 39 left_min: expected 0, got 1.0"
+    ],
+    [
+      "contrast 40 column left_max",
+      "Contrast 40 left_max: expected 0, got 1.0"
+    ],
+    [
+      "contrast 41 column right_min",
+      "Contrast 41 right_min: expected 19, got 20.0"
+    ],
+    [
+      "contrast 42 column right_max",
+      "Contrast 42 right_max: expected 25, got 26.0"
+    ],
+    [
+      "contrast 43 column min_pp",
+      "Contrast 43 min_pp: expected 8.750000, got 8.750001"
+    ],
+    [
+      "contrast 44 column max_pp",
+      "Contrast 44 max_pp: expected 42.500000, got 42.500001"
+    ],
+    [
+      "contrast 45 column strict_lead",
+      "Contrast 45 strict_lead: expected 1, got 2.0"
+    ],
+    [
+      "contrast 46 column n_left",
+      "Contrast 46 n_left: expected 80, got 81.0"
+    ],
+    [
+      "contrast 47 column n_right",
+      "Contrast 47 n_right: expected 80, got 81.0"
+    ],
+    [
+      "contrast 48 column manual_left",
+      "Contrast 48 manual_left: expected 19, got 20.0"
+    ],
+    [
+      "contrast 49 column manual_right",
+      "Contrast 49 manual_right: expected 7, got 8.0"
+    ],
+    [
+      "contrast 50 column manual_pp",
+      "Contrast 50 manual_pp: expected 7.500000, got 7.500001"
+    ],
+    [
+      "contrast 51 column judge_left",
+      "Contrast 51 judge_left: expected 4, got 5.0"
+    ],
+    [
+      "contrast 52 column judge_right",
+      "Contrast 52 judge_right: expected 12, got 13.0"
+    ],
+    [
+      "contrast 53 column judge_pp",
+      "Contrast 53 judge_pp: expected 27.500000, got 27.500001"
+    ],
+    [
+      "contrast 54 column left_min",
+      "Contrast 54 left_min: expected 12, got 13.0"
+    ],
+    [
+      "contrast 55 column left_max",
+      "Contrast 55 left_max: expected 18, got 19.0"
+    ],
+    [
+      "contrast 56 column right_min",
+      "Contrast 56 right_min: expected 44, got 45.0"
+    ],
+    [
+      "contrast 57 column right_max",
+      "Contrast 57 right_max: expected 47, got 48.0"
+    ],
+    [
+      "contrast 58 column min_pp",
+      "Contrast 58 min_pp: expected 2.500000, got 2.500001"
+    ],
+    [
+      "contrast 59 column max_pp",
+      "Contrast 59 max_pp: expected 30.000000, got 30.000001"
+    ],
+    [
+      "contrast 60 column strict_lead",
+      "Contrast 60 strict_lead: expected 1, got 2.0"
+    ],
+    [
+      "contrast 61 column n_left",
+      "Contrast 61 n_left: expected 80, got 81.0"
+    ],
+    [
+      "contrast 62 column n_right",
+      "Contrast 62 n_right: expected 80, got 81.0"
+    ],
+    [
+      "contrast 63 column manual_left",
+      "Contrast 63 manual_left: expected 10, got 11.0"
+    ],
+    [
+      "contrast 64 column manual_right",
+      "Contrast 64 manual_right: expected 15, got 16.0"
+    ],
+    [
+      "contrast 65 column manual_pp",
+      "Contrast 65 manual_pp: expected 18.750000, got 18.750001"
+    ],
+    [
+      "contrast 66 column judge_left",
+      "Contrast 66 judge_left: expected 15, got 16.0"
+    ],
+    [
+      "contrast 67 column judge_right",
+      "Contrast 67 judge_right: expected 13, got 14.0"
+    ],
+    [
+      "contrast 68 column judge_pp",
+      "Contrast 68 judge_pp: expected 31.250000, got 31.250001"
+    ],
+    [
+      "contrast 69 column left_min",
+      "Contrast 69 left_min: expected 13, got 14.0"
+    ],
+    [
+      "contrast 70 column left_max",
+      "Contrast 70 left_max: expected 19, got 20.0"
+    ],
+    [
+      "contrast 71 column right_min",
+      "Contrast 71 right_min: expected 33, got 34.0"
+    ],
+    [
+      "contrast 72 column right_max",
+      "Contrast 72 right_max: expected 37, got 38.0"
+    ],
+    [
+      "contrast 73 column min_pp",
+      "Contrast 73 min_pp: expected -3.750000, got -3.749999"
+    ],
+    [
+      "contrast 74 column max_pp",
+      "Contrast 74 max_pp: expected 15.000000, got 15.000001"
+    ],
+    [
+      "contrast 75 column strict_lead",
+      "Contrast 75 strict_lead: expected 1, got 2.0"
+    ],
+    [
+      "contrast 76 column n_left",
+      "Contrast 76 n_left: expected 80, got 81.0"
+    ],
+    [
+      "contrast 77 column n_right",
+      "Contrast 77 n_right: expected 80, got 81.0"
+    ],
+    [
+      "contrast 78 column manual_left",
+      "Contrast 78 manual_left: expected 17, got 18.0"
+    ],
+    [
+      "contrast 79 column manual_right",
+      "Contrast 79 manual_right: expected 21, got 22.0"
+    ],
+    [
+      "contrast 80 column manual_pp",
+      "Contrast 80 manual_pp: expected 47.500000, got 47.500001"
+    ],
+    [
+      "contrast 81 column judge_left",
+      "Contrast 81 judge_left: expected 18, got 19.0"
+    ],
+    [
+      "contrast 82 column judge_right",
+      "Contrast 82 judge_right: expected 27, got 28.0"
+    ],
+    [
+      "contrast 83 column judge_pp",
+      "Contrast 83 judge_pp: expected 27.500000, got 27.500001"
+    ],
+    [
+      "contrast 84 column left_min",
+      "Contrast 84 left_min: expected 27, got 28.0"
+    ],
+    [
+      "contrast 85 column left_max",
+      "Contrast 85 left_max: expected 7, got 8.0"
+    ],
+    [
+      "contrast 86 column right_min",
+      "Contrast 86 right_min: expected 10, got 11.0"
+    ],
+    [
+      "contrast 87 column right_max",
+      "Contrast 87 right_max: expected 17, got 18.0"
+    ],
+    [
+      "contrast 88 column min_pp",
+      "Contrast 88 min_pp: expected 3.750000, got 3.750001"
+    ],
+    [
+      "contrast 89 column max_pp",
+      "Contrast 89 max_pp: expected 35.000000, got 35.000001"
+    ],
+    [
+      "contrast 90 column strict_lead",
+      "Contrast 90 strict_lead: expected 1, got 2.0"
+    ],
+    [
+      "contrast 91 column n_left",
+      "Contrast 91 n_left: expected 80, got 81.0"
+    ],
+    [
+      "contrast 92 column n_right",
+      "Contrast 92 n_right: expected 80, got 81.0"
+    ],
+    [
+      "contrast 93 column manual_left",
+      "Contrast 93 manual_left: expected 21, got 22.0"
+    ],
+    [
+      "contrast 94 column manual_right",
+      "Contrast 94 manual_right: expected 32, got 33.0"
+    ],
+    [
+      "contrast 95 column manual_pp",
+      "Contrast 95 manual_pp: expected 21.250000, got 21.250001"
+    ],
+    [
+      "contrast 96 column judge_left",
+      "Contrast 96 judge_left: expected 25, got 26.0"
+    ],
+    [
+      "deleted comparison",
+      "Expected 96 contrasts"
+    ],
+    [
+      "replace comparison with duplicate",
+      "Contrast 96 scenario: expected omit_cp05, got all"
+    ],
+    [
+      "order changed",
+      "Contrast 1 right: expected gpt-5.5, got gpt-5.6-sol"
+    ],
+    [
+      "queued ID 1",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 2",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 3",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 4",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 5",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 6",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 7",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 8",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 9",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 10",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 11",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 12",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queued ID 13",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queue author label changed",
+      "Queue entries, order or membership"
+    ],
+    [
+      "queue truncated",
+      "Queue entries, order or membership"
+    ],
+    [
+      "forged ledger and receipt case_id",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt model",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt effort",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt checkpoint",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt replicate",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt manual",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt judge",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt review",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt development",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "forged ledger and receipt input_sha256",
+      "Ledger differs from the source reconstruction"
+    ],
+    [
+      "receipt only",
+      "Receipt"
+    ],
+    [
+      "summary author_review.contradicts_both",
+      "Summary author_review: expected {'n': 100, 'matches_judge': 96, 'covers_disputes': 6, 'contradicts_both': 2}"
+    ],
+    [
+      "summary author_review.covers_disputes",
+      "Summary author_review: expected {'n': 100, 'matches_judge': 96, 'covers_disputes': 6, 'contradicts_both': 2}"
+    ],
+    [
+      "summary author_review.matches_judge",
+      "Summary author_review: expected {'n': 100, 'matches_judge': 96, 'covers_disputes': 6, 'contradicts_both': 2}"
+    ],
+    [
+      "summary author_review.n",
+      "Summary author_review: expected {'n': 100, 'matches_judge': 96, 'covers_disputes': 6, 'contradicts_both': 2}"
+    ],
+    [
+      "summary counts_manual_judge.00",
+      "Summary counts_manual_judge: expected {'00': 888, '11': 259, '10': 43, '01': 10}"
+    ],
+    [
+      "summary counts_manual_judge.01",
+      "Summary counts_manual_judge: expected {'00': 888, '11': 259, '10': 43, '01': 10}"
+    ],
+    [
+      "summary counts_manual_judge.10",
+      "Summary counts_manual_judge: expected {'00': 888, '11': 259, '10': 43, '01': 10}"
+    ],
+    [
+      "summary counts_manual_judge.11",
+      "Summary counts_manual_judge: expected {'00': 888, '11': 259, '10': 43, '01': 10}"
+    ],
+    [
+      "summary development_changes",
+      "Summary development_changes: expected 9"
+    ],
+    [
+      "summary disputes_in_unresolved",
+      "Summary disputes_in_unresolved: expected 13"
+    ],
+    [
+      "summary judge",
+      "Summary judge: expected 269"
+    ],
+    [
+      "summary low.after.0",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.after.1",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.before.0",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.before.1",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.completion_counts_by_margin.-1",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.completion_counts_by_margin.-2",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.completion_counts_by_margin.-3",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.completion_counts_by_margin.0",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.completion_counts_by_margin.1",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.completion_counts_by_margin.2",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.random_draw_all_7",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.random_draw_at_least_4_of_7",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary low.reviewed",
+      "Summary low: expected {'reviewed': 2, 'before': [-3, 4], 'after': [-3, 2], 'completion_counts_by_margin': {'-3': 1, '-2': 5, '-1': 10, '0': 10, '1': 5, '2': 1}, 'random_draw_at_least_4_of_7': Decimal('0.001377258977'), 'random_draw_all_7': Decimal('2.5177E-8')}"
+    ],
+    [
+      "summary manual",
+      "Summary manual: expected 302"
+    ],
+    [
+      "summary strict_at_three_point_minimum",
+      "Summary strict_at_three_point_minimum: expected 9"
+    ],
+    [
+      "summary strict_by_scenario.all",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.exclude_dev",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.omit_cp01",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.omit_cp02",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.omit_cp03",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.omit_cp04",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.omit_cp05",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_by_scenario.review",
+      "Summary strict_by_scenario: expected {'all': 10, 'review': 10, 'exclude_dev': 11, 'omit_cp01': 10, 'omit_cp02': 9, 'omit_cp03': 9, 'omit_cp04': 10, 'omit_cp05': 9}"
+    ],
+    [
+      "summary strict_despite_one_shared_error_total",
+      "Summary strict_despite_one_shared_error_total: expected 9"
+    ],
+    [
+      "summary strict_full_and_every_omission",
+      "Summary strict_full_and_every_omission: expected 7"
+    ],
+    [
+      "summary unit",
+      "Summary unit: expected one archived response, one laboratory project"
+    ],
+    [
+      "true for 1",
+      "Unexpected boolean"
+    ],
+    [
+      "modified source case_mapping.jsonl",
+      "Source changed: case_mapping.jsonl"
+    ],
+    [
+      "modified source and pin case_mapping.jsonl",
+      "Source pins changed"
+    ],
+    [
+      "modified source legacy_comparison/previous_scores.jsonl",
+      "Source changed: legacy_comparison/previous_scores.jsonl"
+    ],
+    [
+      "modified source and pin legacy_comparison/previous_scores.jsonl",
+      "Source pins changed"
+    ],
+    [
+      "modified source judgments.jsonl",
+      "Source changed: judgments.jsonl"
+    ],
+    [
+      "modified source and pin judgments.jsonl",
+      "Source pins changed"
+    ],
+    [
+      "modified source human_validation_100/selection.json",
+      "Source changed: human_validation_100/selection.json"
+    ],
+    [
+      "modified source and pin human_validation_100/selection.json",
+      "Source pins changed"
+    ],
+    [
+      "modified source human_validation_100/human_original.json",
+      "Source changed: human_validation_100/human_original.json"
+    ],
+    [
+      "modified source and pin human_validation_100/human_original.json",
+      "Source pins changed"
+    ],
+    [
+      "modified source input_manifest.json",
+      "Source changed: input_manifest.json"
+    ],
+    [
+      "modified source and pin input_manifest.json",
+      "Source pins changed"
+    ],
+    [
+      "modified source inputs.jsonl",
+      "Source changed: inputs.jsonl"
+    ],
+    [
+      "modified source and pin inputs.jsonl",
+      "Source pins changed"
+    ],
+    [
+      "modified source human_validation_100/protocol.json",
+      "Source changed: human_validation_100/protocol.json"
+    ],
+    [
+      "modified source and pin human_validation_100/protocol.json",
+      "Source pins changed"
+    ],
+    [
+      "modified source prompts/scoring_guide.md",
+      "Source changed: prompts/scoring_guide.md"
+    ],
+    [
+      "modified source and pin prompts/scoring_guide.md",
+      "Source pins changed"
+    ]
+  ]
+}

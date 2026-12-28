@@ -1,0 +1,51 @@
+{
+  "python": "3.13.18",
+  "before": "AssertionError: Changed frozen file: README.md",
+  "matches_before": 34,
+  "matches_after": 35,
+  "other_hashes_unchanged": 34,
+  "after": {
+    "responses": 1200,
+    "judge_PASS": 269,
+    "human_agreement": {
+      "n": 100,
+      "agreement_count": 96,
+      "agreement_rate": 0.96,
+      "cohen_kappa": 0.9008428358948933,
+      "agreement_wilson_95ci": [
+        0.9016292856411208,
+        0.9843366960084523
+      ],
+      "confusion_matrix": {
+        "PASS_PASS": 26,
+        "PASS_FAIL": 3,
+        "FAIL_PASS": 1,
+        "FAIL_FAIL": 70
+      }
+    },
+    "previous_score_agreement": 1147,
+    "pass_counts": {
+      "gpt-5.4": [
+        7,
+        10,
+        16,
+        22
+      ],
+      "gpt-5.5": [
+        4,
+        17,
+        18,
+        27
+      ],
+      "gpt-5.6-sol": [
+        15,
+        36,
+        53,
+        44
+      ]
+    },
+    "original_capitalization_only_quote_flags": 1,
+    "sample_reproduced": true
+  },
+  "data_change_rejected": "AssertionError: Changed frozen file: judgments.jsonl"
+}

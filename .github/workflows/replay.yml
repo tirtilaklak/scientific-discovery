@@ -1,0 +1,15 @@
+name: Reproduce frozen analysis
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 audit.py
+      - run: python3 -O verify.py
+      - run: python3 tests/enumerate_completions.py . | cmp - tests/enum.json
+      - run: sha256sum --check SHA256SUMS

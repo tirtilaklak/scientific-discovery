@@ -1,0 +1,49 @@
+{
+  "full_name": "takuyaisogawa/nv-autonomous-experiments",
+  "default_branch": "main",
+  "has_issues": true,
+  "archived": false,
+  "allow_forking": true,
+  "pull_request_creation_policy": "all",
+  "open_issues_count": 0,
+  "checked_utc": "2026-12-28",
+  "head": "6457379759c93a11527b83b5a5ef9f0ad97775e9",
+  "contributing": null,
+  "issues": [
+    {
+      "number": 1,
+      "state": "closed",
+      "title": "Synchronize manuscript references and add figure reproduction",
+      "html_url": "https://github.com/takuyaisogawa/nv-autonomous-experiments/pull/1",
+      "author_association": "OWNER"
+    }
+  ],
+  "pulls": [
+    {
+      "number": 1,
+      "state": "closed",
+      "title": "Synchronize manuscript references and add figure reproduction",
+      "html_url": "https://github.com/takuyaisogawa/nv-autonomous-experiments/pull/1",
+      "author_association": "OWNER"
+    }
+  ],
+  "README.md": [
+    {
+      "sha": "95c8bfa3bb52e1a0cf3c63ca311d5670fcb56d55",
+      "date": "2026-10-29T18:28:28Z",
+      "link": "https://github.com/takuyaisogawa/nv-autonomous-experiments/commit/95c8bfa3bb52e1a0cf3c63ca311d5670fcb56d55"
+    },
+    {
+      "sha": "fa35eff4522aa20e51d75264cfdd69d62f6d2cb2",
+      "date": "2026-10-22T00:35:48Z",
+      "link": "https://github.com/takuyaisogawa/nv-autonomous-experiments/commit/fa35eff4522aa20e51d75264cfdd69d62f6d2cb2"
+    }
+  ],
+  "checksums.json": [
+    {
+      "sha": "fa35eff4522aa20e51d75264cfdd69d62f6d2cb2",
+      "date": "2026-10-22T00:35:48Z",
+      "link": "https://github.com/takuyaisogawa/nv-autonomous-experiments/commit/fa35eff4522aa20e51d75264cfdd69d62f6d2cb2"
+    }
+  ]
+}

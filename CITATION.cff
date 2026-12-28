@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Cite this sensitivity analysis and the original archive by Isogawa and colleagues separately."
+title: "Which Model Leads When the Grades Change?"
+type: software
+version: "1.0.0"
+date-released: 2026-12-28
+authors:
+  - family-names: Ozdem
+    given-names: Musa Emin
+    affiliation: ScienceToStartup
+    orcid: "https://orcid.org/0009-0002-9130-9101"
+repository-code: "https://github.com/tirtilaklak/scientific-discovery"
+url: "https://sciencetostartup.com/research/scientific-discovery/"
+license: MIT
+keywords:
+  - scientific discovery
+  - evaluation
+  - Ramsey checkpoint benchmark
+  - sensitivity analysis
+  - scientific agents
+abstract: "Musa Emin Ozdem directed this AI-assisted project. Codex developed and ran the analysis of paired grades from 1,200 responses. Ten of twelve recorded leads survive all resolutions of disagreements with agreed grades fixed."
+references:
+  - type: article
+    title: "Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments"
+    authors:
+      - family-names: Isogawa
+        given-names: Takuya
+      - family-names: Okabe
+        given-names: Ryotaro
+      - family-names: Phadetsuwannukun
+        given-names: Nutdech
+      - family-names: Li
+        given-names: Mingda
+      - family-names: Cappellaro
+        given-names: Paola
+    year: 2026
+    url: "https://arxiv.org/abs/2607.25145v1"
