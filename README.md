@@ -1,27 +1,34 @@
 # Which Model Leads When the Grades Change?
 
+### Ranking Stability in the Ramsey Checkpoint Benchmark
+
 **Musa Emin Ozdem · ScienceToStartup · Scientific Discovery · 28 December 2026**
 
-**AI-assisted technical report 1.1 · Unrefereed** · [DOI 10.5281/zenodo.25706643](https://doi.org/10.5281/zenodo.25706643) · [PDF](paper/paper.pdf) · [BibTeX](paper/citation.bib)
+**AI-assisted technical report 2.0 · Unrefereed** · [DOI 10.5281/zenodo.25707672](https://doi.org/10.5281/zenodo.25707672) · [PDF](paper/paper.pdf) · [BibTeX](paper/citation.bib) · [Source and numerical supplement](https://zenodo.org/records/25707672/files/report-source.zip?download=1)
 
 [Research page](https://sciencetostartup.com/research/scientific-discovery/) · [Try the decision](https://sciencetostartup.com/research/scientific-discovery/demo/) · [Paired grades](data/cases.csv) · [Hugging Face](https://huggingface.co/datasets/muse26/ramsey-checkpoint-grades) · [Results](results/contrasts.csv) · [Cite](CITATION.cff)
 
-A model earns eleven passes. Its competitor earns seven. A later judge reads the same reports and puts the first model behind, four to seven. What would a physicist need to read to check the order?
+In a quantum sensing experiment, GPT-5.5 earned eleven passes at low reasoning effort and GPT-5.4 earned seven. A model judge read the same replies and put GPT-5.5 behind, four to seven. Which replies would a physicist need to review to settle the comparison?
 
 Isogawa and colleagues released the manual and model grades for 1,200 responses to one scientific problem. Their [original paper](https://arxiv.org/abs/2607.25145v1) describes the experiment. Their [later archive](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9/benchmarks/three-model-comparison-2026-07/ramsey/llm_judge) reports the agreement counts, regraded cells and a separate 100-response review by one author. This secondary analysis identifies which comparisons those disagreements can change.
 
 ## Which leads survive review?
 
-Hold each agreement fixed and let a disputed response earn either grade. For each model the lowest possible count is the number of shared passes. The highest is that number plus every disputed verdict. Subtract the competitor's maximum from the model's minimum to check a strict lead. One hundred responses per side makes a pass worth one percentage point here.
+The manual and model grades agreed on 1,147 of 1,200 replies. Holding those agreements fixed, we compared two ways of resolving the 53 disputes. A checkpoint is a snapshot of the experimental record, taken after a measurement and before its interpretation.
 
-| Effort | GPT-5.5 minus GPT-5.4, manual | Later judge | Possible difference in passes |
-| --- | ---: | ---: | ---: |
-| Low | +4 | −3 | −3 to +4 |
-| Medium | +4 | +7 | +3 to +8 |
-| High | +4 | +2 | 0 to +6 |
-| Extra high | +14 | +5 | +4 to +15 |
+- **One grader per checkpoint.** Choose the manual or automated scores for all replies to the same record. Across all 32 choices for five checkpoints, eleven of twelve comparisons retain a strict lead.
+- **One decision per response.** Let a reviewer adjudicate each dispute individually. Ten of twelve comparisons retain a strict lead. Thirteen disputed replies can affect the other two comparisons.
 
-**With agreed grades held fixed, GPT-5.6 Sol remains ahead of both models at all four settings.** Ten of twelve comparisons guarantee a strict lead. Seven do so even after removing any one checkpoint.
+| Effort | Manual | Model judge | One grader per checkpoint | Individual decisions |
+| --- | ---: | ---: | --- | --- |
+| Low | +4 | −3 | −3 through +4 | −3 through +4 |
+| Medium | +4 | +7 | +4 through +7 | +3 through +8 |
+| High | +4 | +2 | +2 or +4 | 0 through +6 |
+| Extra high | +14 | +5 | +5, +9, +10 or +14 | +4 through +15 |
+
+Each entry gives GPT-5.5 passes minus GPT-5.4 passes, with 100 replies per side. At high effort, both published score sheets favor GPT-5.5. Individual adjudication admits a tie at eighteen passes apiece. The checkpoint policy rules out that tie because four opposed grade changes within the first checkpoint cancel one another.
+
+**GPT-5.6 Sol retains the highest count at all four effort settings under both policies.** Requiring a strict lead to survive the removal of any one checkpoint as well leaves eight strict comparisons under the checkpoint policy and seven under individual adjudication. The [numerical supplement](paper/bounds.json) includes all twelve same-effort pairs, plus a separate analysis of nine changes in reasoning effort within a model.
 
 Agreement can hide a shared mistake. In the original team's separate review of 100 responses, the reviewer disagreed with both earlier grades twice. If one agreed grade can also change against the leader, nine of the twelve comparisons still guarantee a strict lead in the full archive.
 
@@ -29,12 +36,15 @@ These data describe repeated attempts from one project. They cannot rank model q
 
 ## Reproduce the study
 
-Python 3.9 or later suffices for the analysis. Run these commands from the repository root. The first three are offline and use only the Python standard library.
+Python 3.9 or later suffices for the analysis. Run these commands from the repository root. The commands below run offline with the Python standard library and the system file comparison utility.
 
 ```sh
 python3 audit.py
 python3 verify.py
 python3 tests/enumerate_completions.py . > completions-local.json
+cmp completions-local.json tests/enum.json
+python3 paper/verify_bounds.py data/cases.csv > bounds-local.json
+cmp bounds-local.json paper/bounds.json
 ```
 
 To reconstruct the ledger from the source archive, install curl and use a new empty cache. Downloads use the pinned revision and expected digests. Previous downloads are never silently replaced.
@@ -48,7 +58,7 @@ python3 check_sources.py --cache raw --tree raw/tree.json --fetch > checks-local
 
 The first command matches the two grades, sample mapping and input hashes to every released row. The second uses a separate implementation and integer generating functions to check all 96 comparisons and the summary. The third corrupts temporary copies. The fourth fetches the broader source set, including original score CSVs. It checks the manual labels, rationales, available response histories, human sample and upstream digests. GitHub applies rate limits to tree requests. Omit `--tree raw/tree.json` to use the fixed note-map digest offline after downloading the files.
 
-The [saved results](tests/) include 181 rejected mutations and 112,438 possible assignments enumerated across the comparisons. These are test cases. They are neither additional model runs nor a probability distribution. Use `python3 audit.py --cache raw --build` only in a scratch copy to overwrite its derived tables. Build the paper with `cd paper && tectonic paper.tex`. The [LaTeX source](paper/paper.tex) includes [abstract.txt](paper/abstract.txt).
+The [saved results](tests/) include 181 rejected mutations and 112,438 possible assignments enumerated across the comparisons. These counts refer to test cases across repeated calculations on the same replies. Use `python3 audit.py --cache raw --build` only in a scratch copy to overwrite its derived tables. Build the paper with `cd paper && tectonic paper.tex`. Keep [version.tex](paper/version.tex) and [abstract.txt](paper/abstract.txt) beside [paper.tex](paper/paper.tex). The [build notes](paper/BUILD.md) explain the versioned input files and the calculation behind each figure and table in the numerical supplement.
 
 ## How to read the files
 
@@ -58,6 +68,7 @@ The [saved results](tests/) include 181 rejected mutations and 112,438 possible 
 | [contrasts.csv](results/contrasts.csv) | Three model pairs × four efforts × eight scenarios. Right minus left, in percentage points. Manual and judge columns retain the grading procedures. The review scenario fixes author-reviewed rows first, even where the two previous labels agree. The development exclusion compares unequal cell sizes using rates. |
 | [queue.csv](results/queue.csv) | The 13 distinct disputes involved in the two unresolved full-archive comparisons. This file reveals grades. Keep it away from a new reviewer. |
 | [summary.json](results/summary.json) | Aggregate counts, exact margin tests, checkpoint sensitivity and sampling calculations. Keys 01 and 10 refer to manual then judge, in that order. |
+| [bounds.json](paper/bounds.json) | Attainable margins for each grading policy, per-checkpoint contributions, minima under omission, nine adjacent effort comparisons, sample counts and the review list. Recompute with [verify_bounds.py](paper/verify_bounds.py). |
 | [sources.json](sources.json) | Required paths in the pinned upstream repository and byte-level SHA-256 values. |
 
 ## Review a result without revealing earlier grades
@@ -72,10 +83,12 @@ The [upstream reproduction note](upstream/EVIDENCE.md) documents a stale README 
 
 **Credit.** Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro created the [experiment and source archive](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). Their [data license](https://github.com/takuyaisogawa/nv-autonomous-experiments/blob/6457379759c93a11527b83b5a5ef9f0ad97775e9/LICENSE) is CC BY 4.0. This project joined and recoded the labels and produced new sensitivity tables. [Software and data licenses](LICENSE).
 
-**Author review.** Musa Emin Ozdem directed the project, reviewed the report and takes responsibility for its conditional findings. He accepts holding agreed grades fixed for the main comparison, with the caveat that both graders can make the same mistake. The one-grade sensitivity check shows how that assumption affects the result.
+## Version history and responsibility
 
-OpenAI Codex selected the comparison, performed the analysis and checks, and drafted the report. All human grades come from the original team. No external peer review or independent human code review is claimed.
+Musa Emin Ozdem directed the project and reviewed [report 1.1](https://doi.org/10.5281/zenodo.25706643) on 28 December 2026 UTC. He accepted the primary assumption of fixed agreed grades with the explicit qualification that agreement does not establish correctness. He took responsibility for the interpretation and publication of those conditional results.
 
-**What changed in report 1.1.** The report adds the DOI and records the author's review and responsibility for the interpretation. The analysis code, data and results are unchanged from [v1.0.0](https://github.com/tirtilaklak/scientific-discovery/tree/v1.0.0).
+At his request, OpenAI Codex prepared [report 2.0](https://doi.org/10.5281/zenodo.25707672). The expanded edition adds sharp bounds for groups of responses, the checkpoint policy, a separate comparison of adjacent reasoning effort settings and an executable numerical supplement. The [original analysis](https://github.com/tirtilaklak/scientific-discovery/tree/v1.0.0), 1,200 cases and original result files remain unchanged. The earlier author review did not cover the extensions.
+
+Codex selected the comparisons, processed the public records, implemented and ran the checks, and drafted the manuscript and figures. All human grades come from the original team. The report has not undergone external peer review.
 
 **Replication invitation.** If your lab has a second checkpoint experiment with paired grades, [open a replication issue](https://github.com/tirtilaklak/scientific-discovery/issues/new) with the sample structure, scoring rules, counts of stable comparisons and disputed cases, and the result of checking a separate sample of agreements. Please omit private data and unpublished responses.

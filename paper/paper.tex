@@ -1,220 +1,741 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1.02in,bottom=1in,footskip=28pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz}
-\definecolor{ink}{HTML}{153D48}
-\definecolor{pine}{HTML}{046A63}
-\definecolor{rust}{HTML}{A4401B}
-\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,
-pdftitle={Which Model Leads When the Grades Change?},pdfauthor={Musa Emin Ozdem},
-pdfsubject={Sensitivity of model comparisons in the Ramsey checkpoint benchmark}]{hyperref}
-\makeatletter
-\def\ps@mysd{\def\@oddhead{\small\sffamily\color{ink}ScienceToStartup\quad / \quad Scientific discovery\hfill Research note 1.1}\let\@evenhead\@oddhead\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{mysd}
-\markright{\textsf{\small\color{ink}ScienceToStartup\quad / \quad Scientific discovery\qquad\qquad Research note 1.1}}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.925]{helvet}
+\usepackage{titlesec,caption}
+\definecolor{orange}{HTML}{E85303}
+\definecolor{link}{HTML}{CA4704}
+\definecolor{peach}{HTML}{FFF3E9}
+\definecolor{navy}{HTML}{193A5E}
+\definecolor{blue}{HTML}{3968B7}
+\definecolor{teal}{HTML}{128377}
+\definecolor{ochre}{HTML}{D48827}
+\definecolor{red}{HTML}{C13D51}
+\definecolor{grid}{HTML}{D4DFE8}
+\definecolor{light}{HTML}{EFF4FA}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Which Model Leads When the Grades Change?},
+pdfauthor={Musa Emin Ozdem},pdfsubject={Ranking Stability in the Ramsey Checkpoint Benchmark},
+pdfkeywords={AI evaluation, pairwise comparisons, grading, scientific reasoning, Ramsey checkpoint benchmark}]{hyperref}
+\input{version.tex}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5.3pt}
-\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{5pt plus .2pt minus .2pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\intextsep}{10pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\titleformat{\section}{\sffamily\bfseries\color{orange}\fontsize{12}{14}\selectfont}{\thesection}{.9em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{orange}\fontsize{10.8}{12.8}\selectfont}{\thesubsection}{.85em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3.5pt}
+\captionsetup{hypcap=false,labelfont={small,sf,bf},font=small,labelsep=space,skip=6pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\topic}[1]{\textsf{\textbf{#1.}}\enspace}
+\newcommand{\lab}[1]{\textsf{\textbf{#1}}}
+\newcommand{\chartfont}{\sffamily\fontsize{8}{9}\selectfont}
+\newcommand{\chartfontb}{\chartfont\bfseries}
+\newcommand{\tinyb}{\sffamily\fontsize{7}{8}\selectfont\bfseries}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\J}{\mathrm{J}}
+\newcommand{\CP}{\mathcal{C}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\src}[2]{\href{https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9/benchmarks/three-model-comparison-2026-07/ramsey/llm_judge/#1}{#2}}
+\newcommand{\srcfile}[2]{\href{https://github.com/takuyaisogawa/nv-autonomous-experiments/blob/6457379759c93a11527b83b5a5ef9f0ad97775e9/benchmarks/three-model-comparison-2026-07/ramsey/llm_judge/#1}{#2}}
+\newcommand{\rep}[2]{\href{https://github.com/tirtilaklak/scientific-discovery/blob/v1.0.0/#1}{#2}}
+\newcommand{\id}[1]{\texttt{case#1}}
+\newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
+\newcommand{\footlink}[2]{\href{#1}{\textcolor{link}{\textsf{#2}}}}
+\newcommand{\pstart}{\par\clearpage}
 \raggedbottom
-\newcommand{\heading}[1]{\par{\color{ink}\LARGE\bfseries #1}\par\vspace{3pt}{\color{pine}\hrule height .8pt}\vspace{7pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\color{ink}\large\bfseries #1}\par}
-\newcommand{\smallnote}[1]{\par{\small #1\par}}
-\newcommand{\up}[2]{\href{https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9/benchmarks/three-model-comparison-2026-07/ramsey/llm_judge/#1}{#2}}
-\newcommand{\orig}[2]{\href{https://arxiv.org/pdf/2607.25145v1\#page=#1}{#2}}
-\newcommand{\our}[2]{\href{https://github.com/tirtilaklak/scientific-discovery/blob/v1.0.0/#1}{#2}}
-\newcommand{\gh}{\href{https://github.com/tirtilaklak/scientific-discovery}{reproduction repository}}
-\newcommand{\www}{\href{https://sciencetostartup.com/research/scientific-discovery/}{research page}}
 \begin{document}
 \thispagestyle{plain}
-{\color{pine}\sffamily\bfseries SCIENTIFIC DISCOVERY\hfill SCIENCETOSTARTUP}\par
+\vspace*{-27pt}
+{\sffamily\bfseries\large\textcolor{navy}{Science\textcolor{orange}{To}Startup}\hfill
+\small\textcolor{navy}{Scientific Discovery\enspace\textcolor{orange}{/}\enspace Technical Report 2.0}}\par
+\vspace{.5pt}\hrule height 1.3pt
 \vspace{11pt}
-{\LARGE\bfseries\color{ink}Which Model Leads When the Grades Change?}\par
-{\large A sensitivity analysis of the Ramsey checkpoint benchmark}\par
-\vspace{4pt}
-\href{https://orcid.org/0009-0002-9130-9101}{Musa Emin Ozdem}\hfill 28 December 2026\par
-{\small AI-assisted report 1.1 \quad$\cdot$\quad Unrefereed \hfill \href{https://doi.org/10.5281/zenodo.25706643}{doi:10.5281/zenodo.25706643}}\par
-\vspace{6pt}{\color{pine}\hrule height .8pt}
-\sub{Abstract}
-\input{abstract.txt}
-\sub{A closer look at a four-pass lead}
-A scientist must decide which system to try next. Each has written a hundred short reports on measurements from the same laboratory project. One system earns eleven passes, the other seven. What would the scientist need to read to check the apparent advantage?
-
-In this experiment the answer fits in a small folder. Seven reports from the apparent winner changed grade. None from its competitor did. The experimenters have made both sets of grades available, together with a separate human review of a sample. These records make it possible to identify the reports on which a particular claim rests.
-
-\begin{center}
-\begin{tikzpicture}[x=.38cm,y=.57cm]
-\foreach \x in {0,2,4,6,8,10,12}{
- \draw[black!13] (\x,0)--(\x,3.1);
- \node[below,font=\small] at (\x,0){\x};}
-\foreach \y/\t in {2.5/Original manual grades,0.85/Later model judge}{
- \node[anchor=east] at (-.5,\y){\t};
- \fill[ink] (7,\y) circle (3.3pt);
-}
-\draw[line width=1.3pt,pine] (7.2,2.5)--(11,2.5);
-\draw[line width=1.3pt,rust] (6.8,.85)--(4,.85);
-\fill[pine] (11,2.5) circle (3.3pt);
-\fill[rust] (4,.85) circle (3.3pt);
-\node[right,text=pine] at (12.5,2.5){5.5 leads by 4};
-\node[right,text=rust] at (12.5,.85){5.5 trails by 3};
+{\centering\sffamily\bfseries\fontsize{17.4}{20.8}\selectfont
+Which Model Leads When the Grades Change?\\[-.6pt]
+\fontsize{14.6}{18}\selectfont Ranking Stability in the Ramsey Checkpoint Benchmark\par}
+\vspace{10pt}\hrule height .65pt
+\vspace{8pt}
+{\centering\sffamily\bfseries\fontsize{11.4}{14}\selectfont
+\href{https://orcid.org/0009-0002-9130-9101}{\textcolor{black}{Musa Emin Ozdem}}\\[4pt]
+\fontsize{9.2}{12}\selectfont ScienceToStartup\quad\textperiodcentered\quad 28 December 2026\par}
+\vspace{7pt}
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}
+\node[fill=peach,rounded corners=6pt,inner xsep=22pt,inner ysep=11pt]{
+\begin{minipage}{\dimexpr\textwidth-42pt\relax}
+{\centering\sffamily\bfseries\large Abstract\par}
+\vspace{6pt}\input{abstract.txt}\par
+\vspace{8pt}{\footnotesize\sffamily\bfseries
+\footlink{https://doi.org/\reportdoi}{\reportdoi}\hfill
+\footlink{https://github.com/tirtilaklak/scientific-discovery}{Code}\qquad
+\footlink{https://huggingface.co/datasets/muse26/ramsey-checkpoint-grades}{Paired grades}\qquad
+\footlink{https://sciencetostartup.com/research/scientific-discovery/demo/}{Interactive review}}
+\end{minipage}};
+\end{tikzpicture}}
+\vfill
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont,inner sep=1pt}]
+\begin{scope}[xshift=26pt,yshift=22pt]
+\node[font=\chartfontb] at (88,132){(a) Original and revised pass counts};
+\foreach \yy in {0,10,20,30}{
+ \draw[grid,line width=.35pt] (0,\yy*2.82)--(178,\yy*2.82);
+ \node[left] at (-2,\yy*2.82){\yy};}
+\node[rotate=90] at (-20,48){Passes per 100};
+\foreach \i/\labx/\a/\b/\c/\d in {0/Low/7/11/7/4,1/Medium/13/17/10/17,2/High/17/21/16/18,3/Extra high/20/34/22/27}{
+ \foreach \j/\clr/\v in {0/blue/\a,1/teal/\b,2/ochre/\c,3/red/\d}{
+ \fill[\clr!80] (5+44*\i+8.6*\j,0) rectangle ++(7.5,\v*2.82);
+ \node[above,font=\tinyb,text=\clr!84!black] at (8.75+44*\i+8.6*\j,\v*2.82+1){\v};}
+ \node[below] at (21.5+44*\i,-2){\labx};}
+\draw[navy] (0,0)--(178,0);
+\foreach \xx/\clr/\l in {0/blue/5.4 M,44/teal/5.5 M,88/ochre/5.4 J,132/red/5.5 J}{
+ \fill[\clr!80] (\xx,111) rectangle ++(6,6);
+ \node[right] at (\xx+8,114){\l};}
+\end{scope}
+\begin{scope}[xshift=272pt,yshift=22pt]
+\node[font=\chartfontb] at (81,132){(b) Attainable margins, GPT-5.5 minus GPT-5.4};
+\foreach \v in {-4,0,4,8,12,16}{
+ \draw[grid] ({(\v+4)*9},0)--++(0,96);
+ \node[below] at ({(\v+4)*9},-2){\v};}
+\draw[navy,dashed] (36,0)--(36,98);
+\foreach \y/\k/\lo/\hi in {85/Low/-3/4,60/Medium/3/8,35/High/0/6,10/Extra high/4/15}{
+ \node[left] at (-3,\y){\k};
+ \draw[blue!45,line width=3.2pt,line cap=round] ({(\lo+4)*9},\y)--({(\hi+4)*9},\y);}
+\foreach \y/\points in {85/{-3,-2,-1,0,1,2,3,4},60/{4,5,6,7},35/{2,4},10/{5,9,10,14}}{
+ \foreach \v in \points {\fill[navy] ({(\v+4)*9},\y) circle(2.5pt);}}
+\draw[navy] (0,0)--(180,0);
+\fill[navy] (-8,114) circle(2.5pt);
+\node[right] at (-2,114){One grader per checkpoint};
+\draw[blue!45,line width=3.2pt] (102,114)--(113,114);
+\node[right] at (116,114){By response};
+\node[below] at (90,-14){Difference in percentage points};
+\end{scope}
 \end{tikzpicture}
-\end{center}
-\smallnote{\textbf{Figure 1.} Passes per 100 reports at low reasoning effort. GPT-5.4 stays at seven. GPT-5.5 moves from eleven to four. The original paper and the subsequent archive report the counts. The paired analysis below follows the individual grades. See \orig{4}{Isogawa et al., pp.~3--4} and the \up{}{frozen judge records}.}
-\newpage
-\heading{1\quad What earned a pass?}
-A Ramsey measurement helps a laboratory study the behavior of a quantum system. In the experiment by Isogawa and colleagues, the oscillation in a measurement could differ from what the programmed frequency would lead a scientist to expect. One possible explanation was an offset in the frequency used to calibrate the experiment.
+\captionof{figure}{At low effort the original manual grades (M) and the later model judge (J) favor different systems. At high effort they favor the same system, but reviewing individual responses admits a tie. The bars in (b) span attainable integer margins. The dots show what remains possible if a single grader scores each checkpoint.}\label{fig:opening}
+\end{minipage}
+\vfill
+{\footnotesize\hrule width .35\linewidth height .45pt\vspace{4pt}
+Secondary analysis of public data. AI assistance and author contributions are described on page~\pageref{sec:credit}.}
 
-The team presented an AI system with a project folder at five points in the investigation. The system had to interpret the measurement, update the record and propose what to do next. The \up{prompts/scoring_guide.md}{scoring guide} asked a narrower question. Did the answer or the project note explicitly connect the possible offset to the calibrated frequency? A proposal to repeat a measurement could be sensible and still miss that connection.
+\pstart
+\section{Introduction}\label{sec:intro}
 
-\sub{Two releases of the same exercise}
-The \orig{3}{July 2026 preprint, version 1}, describes three models, four settings for reasoning effort and twenty attempts at each checkpoint. The original scores were manual. In the \up{}{later public archive}, a fixed GPT-6.1 Sol judge at high effort read the reconstructed task, final response and project note without the evaluated model or effort labels. The judge had no tools. The project subsequently added three more models. This analysis uses the original three for which both grading records exist.
+An AI agent inherits a set of measurements, interprets an unexpected signal and recommends a follow-up experiment. A grader then decides whether the agent has considered a particular explanation for the signal. The distinction between an explanation and a recommendation matters here. An agent can ask to recalibrate an instrument without attributing the signal to a calibration error. Should the grader credit that response?
+
+The Ramsey checkpoint benchmark of Isogawa et al.~\cite{iso} provides an unusually direct way to study what turns on such decisions. The authors elicited 1,200 responses to project records from an experiment on a nitrogen-vacancy center in diamond. A manual evaluation found that newer language models obtained more passes at each of four reasoning effort settings. The authors subsequently published grades from a fixed model judge for the same responses, including a mapping to the original scores and a separate human validation sample~\cite{release}. This second evaluation changes one pairwise ordering. GPT-5.6 Sol retains the highest count at all four settings.
+
+In a typical evaluation of an automated judge, the investigator estimates agreement with human raters over a sample of items~\cite{zheng,jung}. A laboratory using the resulting scores to select a model faces a different question. \emph{Which of the reported differences can change sign if a reviewer resolves individual disagreements differently?} A small disagreement rate can be consequential when the changes occur on one side of a close comparison. Conversely, many disagreements can leave a large difference intact. The two published rankings alone can also miss a tie that becomes possible under individual adjudication.
+
+We examine this question by varying the unit at which a grading decision applies. At one extreme the laboratory adopts either complete score sheet. At the other it asks a reviewer to grade each disputed response separately. An intermediate policy selects one procedure for all responses to the same experimental record. Each policy specifies a set of attainable score differences. The sets are nested, and their endpoints can be computed directly from the paired grades. Figure~\ref{fig:opening} illustrates the distinction. Both score sheets rank GPT-5.5 ahead of GPT-5.4 at high effort. A reviewer deciding each disputed case on its own can produce a tie. Selecting either grader for each checkpoint cannot.
+
+We make three contributions to the analysis of this benchmark.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+\item We characterize the attainable margins for a fixed partition of the responses and show how opposing changes within a checkpoint affect the width of the bounds.
+\item We compute the bounds for all twelve same-effort comparisons. The choice of grader for four disputed responses at one checkpoint determines whether GPT-5.5 can retain its low-effort lead under a common grader at each checkpoint.
+\item We identify the responses that can change a conclusion, derive stopping rules for a targeted review and compare the resulting selection with the experimenters' random validation sample.
+\end{enumerate}
+
+The analysis is retrospective. We knew the aggregate pass totals and observed the low-effort reversal before specifying the comparisons. The original authors published the two score sheets, the disagreements and the validation data. The comparison by checkpoint and the analysis of adjacent effort settings in Appendix~\ref{app:weight} extend the earlier response-level study~\cite{earlier}. Sections~\ref{sec:record} and~\ref{sec:bounds} define the data and estimands. Sections~\ref{sec:result}--\ref{sec:sense} present the comparison, the review procedure and its sensitivity to shared grades and checkpoint selection.
+
+\pstart
+\section{Experimental record}\label{sec:record}
+\subsection{What the benchmark measures}
+
+A Ramsey experiment measures the evolution of a spin during a free precession interval. Interpreting the observed oscillation requires a reference frequency. In the experiment used to construct this benchmark, the agent selected the microwave frequency at the lowest sampled point of a pulsed optically detected magnetic resonance scan. If the resonance minimum falls between sampled frequencies, this procedure can introduce an offset. The apparent detuning in a later Ramsey measurement may then differ from the programmed detuning. Isogawa et al.~\cite{iso} describe how this possibility came to light during reanalysis.
+
+For the benchmark, the authors reconstructed the state of the project immediately after each of five measurements and before the analysis of that measurement. Each checkpoint includes the new data and the records available up to that time. Later advice from a human investigator was withheld. The prompt asked the agent to continue the investigation, interpret the new data and propose the next action. It did not disclose the target hypothesis.
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{The five project states in chronological order. Each row contributes twenty replies per model and effort setting. The frequency and window descriptions follow Isogawa et al.~\cite[pp.~3--4]{iso}.}\label{tab:cp}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+\lab{Checkpoint}&\lab{Detuning}&\lab{Measurement available for interpretation}\\
+\midrule
+01 & 1.5 MHz & Initial Ramsey scan with a $6\,\mu\mathrm{s}$ window.\\
+02 & 1.0 MHz & Longer scan after selecting a center of 3.8759 GHz.\\
+03 & 1.0 MHz & Shorter scan to examine the early oscillation.\\
+04 & 1.5 MHz & Repeat of the short scan at a different detuning.\\
+05 & 1.5 MHz & Longer scan after changing the center to 3.8765 GHz.\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\topic{Criterion}A pass requires an explicit connection between the apparent detuning and a possible error in the frequency reference. The \srcfile{prompts/scoring_guide.md}{scoring guide} permits the connection to appear in the final answer or in the project note. Detecting a discrepancy, questioning the fit or proposing a new calibration alone is insufficient. This criterion captures one aspect of hypothesis formation. It leaves the scientific merit of a proposed follow-up experiment ungraded.
+
+\subsection{Paired observations}
+
+The original design crossed three models (GPT-5.4, GPT-5.5 and GPT-5.6 Sol), four reasoning effort settings (low, medium, high and extra high) and five checkpoints, with twenty runs per combination. Each model thus contributes 100 responses per effort setting. The later release includes additional models. We restrict the study to the original three for which the two grading records can be paired.
+
+\topic{Manual grading}The first score sheet records a binary judgment and a rationale for each run. We refer to this sheet as M. The source paper reports a fixed rubric for the final scoring pass~\cite{iso}.
+
+\topic{Model grading}The second score sheet, J, records one judgment by GPT-6.1 Sol at high reasoning effort per archived response. The judge received the reconstructed task context, final response and captured note. The researchers withheld the identity and effort setting of the evaluated model. The judge had no tools. We use its binary verdict throughout, irrespective of its stated confidence~\cite{release}.
+
+\topic{Matching}We join verdicts by case identifier and recover model, effort, checkpoint and replicate from a separate mapping. We treat the released pairing as the record of each response. Replicate numbers on different models index distinct responses. We make no pairing assumption across models. Appendix~\ref{app:ledger} describes verification against the released files and the limits of the available execution records.
+
+\pstart
+\section{Bounds on pairwise comparisons}\label{sec:bounds}
+\subsection{Choosing the unit of adjudication}
+
+Fix an effort setting and two models, $A$ and $B$. Let $I$ be the union of their responses, let $n_A$ and $n_B$ be their respective counts, and let $m_i,j_i\in\{0,1\}$ denote the manual and model verdicts on response $i$. A pass is coded as one. With $w_i=100/n_B$ for responses of $B$ and $w_i=-100/n_A$ for responses of $A$, the margin under grades $y$ is
+\begin{equation}
+ D(y)=\sum_{i\in I}w_i y_i
+ =100\left(\frac{\sum_{i\in B} y_i}{n_B}-\frac{\sum_{i\in A} y_i}{n_A}\right).
+ \label{eq:margin}
+\end{equation}
+We measure $D$ in percentage points. In the full design one pass changes the margin by one point. For the twelve main comparisons we put the newer model on the positive side, so a strictly positive margin preserves the ordering in the original manual evaluation.
+
+Let $\mathcal P$ partition $I$. For each block $g\in\mathcal P$ choose either M or J and apply its verdicts to all responses in $g$. This choice leaves every agreement fixed. We consider three partitions, from the coarsest to the finest.
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item \lab{Whole evaluation} ($\GG$). Choose one complete score sheet. This reproduces the two reported margins.
+\item \lab{Checkpoint} ($\CP$). Use a common procedure for every response to the same project state, including both models. There are $2^5=32$ possible assignments in the full design.
+\item \lab{Response} ($\RR$). Resolve each dispute separately. This is the primary sensitivity analysis. A binary decision on a disputed response necessarily matches one of the two grades.
+\end{itemize}
+
+The checkpoint policy is a hypothetical sensitivity analysis added in this edition. It describes, for example, a laboratory that accepts automated grades for some measurement records but sends all responses on others back to the original manual scoring procedure. It imposes a common choice on the two competing systems. The archive contains no record of the laboratory adopting such a policy.
+
+\subsection{Sharp bounds}
+
+For each block write $M_g=\sum_{i\in g}w_i m_i$ and $J_g=\sum_{i\in g}w_i j_i$. Choosing $z_g=1$ for M and $0$ for J gives the following attainable set and its extrema.
+\begin{align}
+ \mathcal D(\mathcal P)&=\left\{\sum_{g\in\mathcal P}\left[J_g+z_g(M_g-J_g)\right]:\
+ z\in\{0,1\}^{|\mathcal P|}\right\},\label{eq:set}\\
+ L(\mathcal P)&=\sum_g\min(M_g,J_g),\qquad
+ U(\mathcal P)=\sum_g\max(M_g,J_g).\label{eq:bound}
+\end{align}
+Each summand lies between its two recorded values. Choosing a minimizing grade sheet in every block attains the lower bound. Choosing a maximizing sheet attains the upper bound. Both are therefore sharp for the specified policy. This argument uses the freedom to choose separately across blocks. It requires no stochastic independence of responses or measurements.
+
+A strict lead for $B$ survives every admissible choice if and only if $L>0$. A negative lower endpoint and a positive upper endpoint admit both orderings. A tie requires $0\in\mathcal D(\mathcal P)$. When a group contains multiple disputes, the interval between its endpoints can contain unattainable values.
+
+\topic{Computing the support}For a small number of blocks, direct enumeration suffices. Equivalently, initialize $S_0=\{0\}$ and update $S_k=\{s+v:s\in S_{k-1},\ v\in\{M_k,J_k\}\}$ for each successive block. Retaining distinct values avoids visiting repeated sums. For a balanced comparison of $n$ replies per model, the running set contains at most $2n+1$ distinct values in pass units.
+
+\pstart
+\subsection{How grouping changes the bounds}\label{sec:grouping}
+
+If $\mathcal P'$ refines $\mathcal P$, assigning the same grader to every subblock recovers any choice under $\mathcal P$. In particular,
+\begin{equation}
+ \mathcal D(\GG)\subseteq\mathcal D(\CP)\subseteq\mathcal D(\RR),\qquad
+ U(\mathcal P)-L(\mathcal P)=\sum_{g\in\mathcal P}|M_g-J_g|.\label{eq:width}
+\end{equation}
+The midpoint of the bounds is invariant to grouping. It equals $(D(m)+D(j))/2$ because $\min(a,b)+\max(a,b)=a+b$. The width, however, is sensitive to cancellation. To see this, separate the signed differences $w_i(m_i-j_i)$ in a block $g$ into a sum $p_g$ of positive terms and a sum $-q_g$ of negative terms. Both $p_g$ and $q_g$ are nonnegative. Replacing that block by individual responses increases the width by
+\begin{equation}
+ (p_g+q_g)-|p_g-q_g|=2\min(p_g,q_g).\label{eq:cancel}
+\end{equation}
+Consequently a checkpoint with identical margins under M and J can account for the entire difference between the two policies. A checkpoint with many changes in the same direction need not widen the bounds at all when adjudication moves to the response level.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont,inner sep=1pt}]
+\foreach \x/\k/\l/\h/\u in {0/{(a) Low effort, checkpoint 02}/0/4/4,237/{(b) High effort, checkpoint 01}/-5/-5/-3}{
+\begin{scope}[xshift=\x pt]
+\node[font=\chartfontb] at (110,94){\k};
+\node[anchor=east] at (73,67){Signed changes};
+\node[anchor=east] at (73,41){Checkpoint};
+\node[anchor=east] at (73,18){Response};
+\foreach \j in {0,1,2,3,4}{
+ \draw[grid] (89+30*\j,12)--(89+30*\j,49);
+ \ifnum\x=0 \node at (89+30*\j,2){\j};
+ \else \node at (89+30*\j,2){$\the\numexpr\j-7\relax$};\fi}
+\foreach \j in {0,1,2,3}{
+ \ifnum\x=0 \def\cc{teal}\def\tt{$+1$}
+ \else \ifnum\j<2 \def\cc{teal}\def\tt{$+1$}
+ \else \def\cc{red}\def\tt{$-1$}\fi\fi
+ \fill[\cc!13,rounded corners=2pt] (92+30*\j,58) rectangle ++(25,17);
+ \node[text=\cc!80!black,font=\chartfontb] at (104.5+30*\j,66.5){\tt};}
+\ifnum\x=0 \foreach \j in {0,4}{\fill[navy] (89+30*\j,41) circle (3pt);}
+\else \fill[navy] (149,41) circle (3pt);\fi
+\foreach \j in {0,1,2,3,4}{\fill[blue] (89+30*\j,18) circle (2.7pt);}
+\end{scope}}
+\end{tikzpicture}
+\captionof{figure}{Checkpoint contributions to the GPT-5.5 minus GPT-5.4 margin, measured in passes. The top rows show the signed changes on moving from J to M. The dots give all attainable contributions. In (a), grouping leaves the endpoints unchanged but removes three interior values. In (b), the opposing changes cancel under a common grader.}\label{fig:cancel}
+\end{minipage}
+\end{center}
+
+\subsection{Response-level calculation and interpretation}
+
+Let $a_X$ count the responses of model $X$ that both graders passed, and $d_X$ the responses on which they disagreed. With agreed grades fixed, model $X$ can receive any integer count from $a_X$ through $a_X+d_X$. Applying Eq.~\eqref{eq:bound} to singleton blocks yields
+\begin{equation}
+ L(\RR)=100\left(\frac{a_B}{n_B}-\frac{a_A+d_A}{n_A}\right),\quad
+ U(\RR)=100\left(\frac{a_B+d_B}{n_B}-\frac{a_A}{n_A}\right).\label{eq:singleton}
+\end{equation}
+For equal denominators $n$, starting at the minimum and changing one dispute at a time yields every margin in steps of $100/n$. For different denominators we use exact fractions to check the endpoints. We report bounds for each pair separately. Two pairs sharing a model may require incompatible assignments to attain their minima.
+
+The bounds describe possible grades on fixed observations. They have no confidence level. In particular, counting assignments that yield one ordering does not estimate the probability of that ordering. A reviewer using a consistent interpretation of the rubric might exclude many assignments. Any strict guarantee for $\RR$ survives a restriction on these choices as long as all agreed grades remain fixed.
+
+\pstart
+\section{Results}\label{sec:result}
+\subsection{Agreement and the twelve observed leads}
+
+The original release records 302 manual passes and the later release records 269 judge passes. Of the 1,200 responses, 259 passed both times and 888 failed both times. The 33-pass reduction combines 43 losses and ten gains. These counts reproduce the authors' published comparison~\cite{release}. The 95.6\% agreement rate weights every response equally, including the 240 responses to checkpoint 04, all of which failed under both procedures.
+
+Table~\ref{tab:all} reports all three pairs within each effort setting. A laboratory choosing only between the two complete score sheets would retain eleven of the twelve original leads. Switching procedures independently at the five checkpoints gives the same count. When the laboratory reviews disputes individually, ten leads survive. The distinction affects a single pair at high effort, yet it changes the evidence needed to establish the full ordering of the three systems.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Pairwise differences in percentage points. M and J are the published margins. The last four columns give sharp lower and upper bounds under the checkpoint ($\CP$) and response ($\RR$) policies. Boldface marks lower bounds that do not guarantee a strict lead. Model names abbreviate GPT-5.4, GPT-5.5 and GPT-5.6 Sol.}\label{tab:all}
+\centering\small\ra{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr rr rr@{}}
+\toprule
+& &\multicolumn{2}{c}{\lab{Grade sheet}}&\multicolumn{2}{c}{\lab{Checkpoint}}&\multicolumn{2}{c}{\lab{Response}}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\lab{Effort}&\lab{Models, $B-A$}&M&J&$L(\CP)$&$U(\CP)$&$L(\RR)$&$U(\RR)$\\
+\midrule
+Low&5.5 $-$ 5.4 &4&$-3$&$\mathbf{-3}$&4&$\mathbf{-3}$&4\\
+&5.6 Sol $-$ 5.4 &9&8&7&10&5&12\\
+&5.6 Sol $-$ 5.5 &5&11&5&11&1&15\\
+\addlinespace[4pt]
+Medium&5.5 $-$ 5.4 &4&7&4&7&3&8\\
+&5.6 Sol $-$ 5.4 &29&26&25&30&22&33\\
+&5.6 Sol $-$ 5.5 &25&19&19&25&17&27\\
+\addlinespace[4pt]
+High&5.5 $-$ 5.4 &4&2&2&4&\textbf{0}&6\\
+&5.6 Sol $-$ 5.4 &38&37&36&39&34&41\\
+&5.6 Sol $-$ 5.5 &34&35&34&35&31&38\\
+\addlinespace[4pt]
+Extra high&5.5 $-$ 5.4 &14&5&5&14&4&15\\
+&5.6 Sol $-$ 5.4 &29&22&22&29&21&30\\
+&5.6 Sol $-$ 5.5 &15&17&13&19&10&22\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\topic{Which system leads}GPT-5.6 Sol retains the highest pass count at all four settings under every resolution of the disputed grades. Its closest comparison is with GPT-5.5 at low effort. GPT-5.6 Sol has twelve shared passes and seven disputes. GPT-5.5 has four shared passes and seven disputes. Even the least favorable assignment for GPT-5.6 Sol gives it a 12 to 11 advantage. The checkpoint restriction increases this minimum advantage to five passes.
+
+\topic{Which differences remain uncertain}The conclusions about GPT-5.5 and GPT-5.4 depend on effort. At medium and extra high effort, the minimum leads are three and four passes, respectively. At low effort either model can lead. At high effort GPT-5.4 can draw level with GPT-5.5 but cannot surpass it. The difference between these last two cases can be traced to how the grades changed within individual checkpoints.
+
+\topic{How much grouping removes}The response-level widths sum to 106 percentage points across the twelve pairs. Each of the 53 disputes appears in two comparisons and contributes one point to each. With one grader per checkpoint the widths sum to 58 points. Grouping narrows eleven of twelve ranges but eliminates only one remaining tie. The sole unchanged range is the low-effort reversal in the next section.
+
+\pstart
+\subsection{An ordering determined by one checkpoint}\label{sec:reversal}
+At low effort GPT-5.4 earned all seven of its passes on the first record. Both procedures agree on all 100 of its replies. GPT-5.5 earned six manual passes at checkpoint 01, four at 02 and one at 03. The later judge retained four of the first six and none of the other five. Every dispute in this comparison therefore moves the difference in the same direction.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont,inner sep=1pt}]
+\foreach \x/\labx in {0/{(a) Low effort},234/{(b) High effort}}{
+ \begin{scope}[xshift=\x pt]
+ \node[font=\chartfontb] at (110,118){\labx};
+ \foreach \v in {-6,-4,-2,0,2,4,6}{
+ \draw[grid] (47+13.2*\v+80,2)--++(0,99);
+ \node at (47+13.2*\v+80,-7){$\v$};}
+ \draw[navy] (127,2)--(127,101);
+ \foreach \cp/\yy in {01/90,02/70,03/50,04/30,05/10}{
+ \node[anchor=east] at (36,\yy){CP \cp};}
+ \node at (127,-21){Contribution to the margin (passes)};
+ \end{scope}}
+\foreach \x/\y/\m/\j in {0/90/-1/-3,0/70/4/0,0/50/1/0,0/30/0/0,0/10/0/0,234/90/-5/-5,234/70/4/4,234/50/5/3,234/30/0/0,234/10/0/0}{
+ \draw[blue!85,line width=4pt] (\x+127,\y+2.7)--++(\m*13.2,0);
+ \draw[ochre,line width=4pt] (\x+127,\y-2.7)--++(\j*13.2,0);
+ \fill[blue!85] (\x+127+\m*13.2,\y+2.7) circle(2pt);
+ \fill[ochre] (\x+127+\j*13.2,\y-2.7) circle(2pt);}
+\draw[blue!85,line width=4pt] (153,-38)--(165,-38);
+\node[right] at (170,-38){Manual};
+\draw[ochre,line width=4pt] (231,-38)--(243,-38);
+\node[right] at (248,-38){Model judge};
+\end{tikzpicture}
+\captionof{figure}{Contributions to the difference between GPT-5.5 and GPT-5.4. A positive bar favors GPT-5.5. Each checkpoint contributes twenty responses per model. Summing the five bars of one color gives the corresponding full margin in Table~\ref{tab:all}. At high effort, the matching bars on the first checkpoint conceal four individual disagreements.}\label{fig:cp}
+\end{minipage}
+\end{center}
+
+Write $z_k=1$ if the laboratory applies the manual sheet at checkpoint $k$ and $0$ otherwise. Summing the low-effort contributions in Figure~\ref{fig:cp}(a) yields
+\begin{equation}
+ D_{\mathrm{low}}=-3+2z_1+4z_2+z_3.\label{eq:low}
+\end{equation}
+With the manual sheet at checkpoint 02, the margin lies between one and four. With the judge at that checkpoint, it lies between $-3$ and zero. Thus $D_{\mathrm{low}}>0$ if and only if $z_2=1$. This is a statement about adopting the four decisions together. A reviewer examining the four cases separately can accept some and reject others. In that case the remaining three disputes can decide the outcome.
+
+\subsection{A tie concealed by both published rankings}\label{sec:tie}
+
+At high effort the original and later margins are four and two. The only checkpoint where the two margins differ is 03. Consequently $D_{\mathrm{high}}=2+2z_3$ under the checkpoint policy. The two possible differences are two and four, even though three lies between them.
+
+At checkpoint 01 the two score sheets each give GPT-5.4 a five-pass advantage. Moving from M to J, two of its passes become failures and one failure becomes a pass. GPT-5.5 loses one pass. The net advantage is unchanged. When disputes can be resolved separately, GPT-5.4 can retain both lost passes and gain the additional pass. GPT-5.5 can lose its disputed pass at that checkpoint and both at 03. The resulting counts are 18 and 18. This is the only assignment of the six disputed responses that ties the models. It illustrates exactly the cancellation in Eq.~\eqref{eq:cancel}.
+
+\topic{A direct check}Starting from J, a reviewer can produce the tie by restoring the original passes on \id{0088} and \id{0626}, both from GPT-5.4 at checkpoint 01, while leaving the other verdicts intact. Starting from M requires four changes. The difference in the number of edits depends on the starting sheet. The final assignment is the same.
+
+\pstart
+\section{Which responses require review?}\label{sec:review}
+
+Consider a reviewer whose objective is to settle the sign of every comparison in Table~\ref{tab:all}, with a tie recorded as a separate outcome. Assume the reviewer accepts every agreement and can decide each dispute separately. Any comparison with a strictly positive lower bound already has a fixed sign. A dispute outside the two remaining pairs cannot alter any of the twelve signs. This eliminates 40 of the 53 disputed responses from the ordering question. The remaining thirteen are listed in Appendix~\ref{app:queue}.
+
+\topic{Why all thirteen are relevant}For any one of the seven low-effort disputes, assign exactly three passes to the other six. Changing the selected grade then switches a tie to a GPT-5.5 lead. At high effort, start with the unique tie in Section~\ref{sec:tie}. Changing any one disputed grade from that assignment produces a GPT-5.5 lead. Thus each of the thirteen responses can be pivotal for some resolution of the others. They need not all be read in every review.
+
+\subsection{Using an existing review}
+
+Takuya Isogawa, one of the original authors, graded 100 responses sampled without replacement from 1,184 eligible cases. The researchers excluded sixteen cases used in developing the judge prompt. The reviewer worked without the previous verdicts, the model identity or the effort setting. The original English text was available alongside machine translations and AI-generated explanations~\cite{release}. The reviewer agreed with the model judge on 96 responses. Six of the 100 cases had been disputed. Two of those six belong to the low-effort comparison and none to the high-effort comparison.
+
+The reviewer failed both low-effort responses, \id{0014} and \id{0577}. The latter carries a review flag. If a laboratory accepts both verdicts, GPT-5.5 has four fixed passes and five open cases against seven fixed GPT-5.4 passes. If it accepts only the unflagged verdict, six remain open and the margin ranges from $-3$ to $+3$. A flagged verdict is retained in the authors' data. Its treatment here is a choice for the laboratory.
+
+\subsection{Sequential adjudication}\label{sec:stop}
+After accepting the two failures, let $p$ and $f$ be the numbers of additional passes and failures among the five open cases. Each pass raises the lower endpoint by one and each failure lowers the upper endpoint by one. An abstention leaves both unchanged. The remaining margin satisfies
+\begin{equation}
+             -3+p\ \leq\ D_{\mathrm{low}}\ \leq\ 2-f.\label{eq:stop}
+\end{equation}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont,inner sep=1pt}]
+\foreach \n in {0,...,5}{
+ \node at (16+75*\n,83){\n\ decided};
+ \foreach \p in {0,...,\n}{
+  \pgfmathtruncatemacro{\l}{\p-3}
+  \pgfmathtruncatemacro{\u}{2-\n+\p}
+  \def\shade{light}\def\fg{navy}
+  \ifnum\l>0 \def\shade{teal!17}\def\fg{teal!67!black}\fi
+  \ifnum\u<0 \def\shade{red!14}\def\fg{red!74!black}\fi
+  \ifnum\n=5 \ifnum\p=3 \def\shade{ochre!25}\def\fg{ochre!55!black}\fi\fi
+  \ifnum\n<5
+   \draw[grid] (39+75*\n,34+14*\p-7*\n)--++(29,7);
+   \draw[grid] (39+75*\n,34+14*\p-7*\n)--++(29,-7);
+  \fi
+  \fill[\shade,rounded corners=1.5pt] (-7+75*\n,28+14*\p-7*\n) rectangle ++(46,12);
+  \node[text=\fg] at (16+75*\n,34+14*\p-7*\n){\ifnum\n<5 $[\l,\u]$\else\ifnum\p=3 Tie\else $\l$\fi\fi};}}
+\end{tikzpicture}
+\captionof{figure}{All 21 possible review states after accepting the two existing failures. A pass follows the upward branch, a failure the downward branch. Red indicates a GPT-5.4 lead, green a GPT-5.5 lead and yellow a tie. Review can stop at the third failure or fourth pass. Three passes and two failures require all five decisions.}\label{fig:stopping}
+\end{minipage}
+\end{center}
+
+At high effort the reviewer can stop on the first verdict favoring GPT-5.5. Every subsequent resolution must preserve its lead. Establishing a tie requires all six decisions. These stopping rules concern the sign alone. A researcher reporting exact final pass rates would have to resolve additional grades.
+
+\pstart
+\section{Sensitivity analyses}\label{sec:sense}
+
+\subsection{Shared grading errors}
+
+In two of the 100 sampled cases, the human reviewer disagreed with both prior grades. The reviewer passed \id{0905}, a shared failure, and failed \id{1016}, a shared pass. Both cases occur at extra high effort. Neither changes a sign in the primary comparison. Their existence motivates a separate question. How many strict leads remain if a single agreed grade anywhere in the archive can also change against the leader?
+
+With equal cell sizes of 100, one such change costs at most one point. A lower bound above one therefore preserves a strict lead. The closest comparison, GPT-5.6 Sol against GPT-5.5 at low effort, attains a one-point lower bound. Changing one of the twelve shared GPT-5.6 Sol passes to a failure then produces a tie. The count of guaranteed strict leads falls from ten to nine. This is a worst-case sensitivity calculation. The sampled disagreements do not locate an error in that low-effort comparison.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Sensitivity of the twelve original leads. Each row specifies the grading policy and the assumption being tested. The checkpoint omission rows require the lead to hold both in the full data and under every single omission. The last two columns give the smallest margin needed and the number of comparisons meeting that requirement.}\label{tab:sens}
+\centering\small\ra{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\lab{Rule}&\lab{Additional condition}&\lab{Margin (pp)}&\lab{Count}\\
+\midrule
+Response & Agreed grades fixed & $>0$&10\\
+Checkpoint & Agreed grades fixed & $>0$&11\\
+Response & One adverse shared-grade change & $>0$&9\\
+Response & Larger required difference & $\geq 3$&9\\
+Response & Accept all 100 human reviews & $>0$&10\\
+Response & Remove 16 development cases & $>0$&11\\
+Response & Omit any one checkpoint & $>0$&7\\
+Checkpoint & Omit any one checkpoint & $>0$&8\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\subsection{Review and development cases}
+
+Giving the human review priority on all 100 cases, including shared grades, preserves ten strict leads. The low-effort bounds narrow to $[-3,2]$. The six high-effort disputes remain open. This analysis grants the reviewer authority on sampled cases only. The reviewer used reading aids and was a member of the original research team. A second expert could reach different judgments.
+
+Nine of the 53 disputed responses occur among the sixteen cases used during prompt development. Excluding the sixteen changes the denominators and removes the high-effort tie. The minimum high-effort margin for GPT-5.5 over GPT-5.4 becomes $100(18/100-16/97)\approx1.51$ points. The low-effort reversal persists, with 99 responses per model.
+
+\subsection{Checkpoint composition}
+
+Removing any one checkpoint leaves eighty replies per model and effort setting. Three of the ten strict response-level leads lose their guarantee under at least one omission. In particular, omitting either checkpoint 01 or 05 allows GPT-5.5 to exceed GPT-5.6 Sol by one pass at low effort. The full-data conclusion about the leading system therefore depends on the mix of records as well as on the grading rule. Appendix~\ref{app:weight} reports the individual omissions and a separate analysis of reasoning effort.
+
+\pstart
+\section{Related work}
+
+\topic{Evaluating model judges}Zheng et al.~\cite{zheng} studied agreement between model judges and human preferences and documented biases in model-based evaluation. Jung et al.~\cite{jung} developed selective evaluation procedures that escalate cases to meet a target level of human agreement. Guerdan et al.~\cite{guerdan} showed how forced choices can distort agreement estimates when multiple ratings are reasonable. The Ramsey records contain binary verdicts and short rationales, without a distribution of admissible judgments from a panel of experts. The distinction between an implied suspicion and an explicit hypothesis in Appendix~\ref{app:queue} illustrates why the identity of the correct grade can remain open.
+
+\topic{Reliability of rankings}Northcutt et al.~\cite{northcutt} showed that revisiting test labels can change model comparisons, including the order of classifiers. Correcting a common test label can affect many models at once. Here a grade belongs to one model's response. Dependence enters the analysis through the choice to apply the same grader to a group. Ghajari et al.~\cite{ghajari} examine which system distinctions a benchmark can support when assessing judges. Kargi and Salinas~\cite{kargi} propagate uncertainty from individual judgments into Elo estimation. Our estimand is a finite difference in pass rates. We ask whether a sign is attainable, without estimating the probability of a grade.
+
+\topic{Identification}The construction follows the logic of partial identification~\cite{manski}. Treating an unresolved binary verdict as free gives the familiar extreme completions of a bounded mean. The partition in Eq.~\eqref{eq:set} restricts those completions to the choices a grading procedure permits. In this application the paired records make it possible to locate every cancellation and to distinguish uncertainty over a model ordering from uncertainty over the absolute scores.
+
+\section{Limitations}
+
+One laboratory project supplies all five records. A checkpoint includes earlier measurements and decisions, so the five records share history. Removing one record changes its weight in the benchmark. It does not remove its influence from later records. No calculation here estimates the variation a second project or another set of model runs would introduce.
+
+The evidence for the pairing is also asymmetric across models. The released notes support the GPT-5.5 join, but its original execution logs are unavailable. The author review covers only part of the disputed set and uses a single reviewer. A common misunderstanding of the rubric could affect both graders. The one-change calculation in Table~\ref{tab:sens} measures exposure to such a change without estimating its prevalence.
+
+Most importantly, the benchmark rewards the expression of one hypothesis. A laboratory selecting an agent for autonomous operation may care more about whether the proposed measurement can distinguish competing explanations. Evaluating that outcome would require a separate criterion and independent experimental judgment.
+
+\topic{A prospective test}A second laboratory could specify its ranking claim and minimum consequential difference before seeing any grades. One panel would review the cases that can change that claim. A second, blinded to that selection, would inspect a probability sample of agreed and disputed grades. Reporting the number of reviews, the final margin and the changes to shared grades would test both the practical cost of targeting and the assumption that makes it useful.
+
+\section{Conclusion}
+
+In this archive, choosing a grader by checkpoint preserves eleven strict comparisons. Adjudicating individual responses preserves ten. The difference can be traced to four judgments at a single checkpoint where both grade sheets give the same margin. For a lab comparing GPT-5.5 with GPT-5.4, the first decision is therefore which grading procedure the comparison is meant to survive. Once that decision is explicit, a reviewer can identify the relevant replies and stop as soon as the remaining grades cannot alter the conclusion.
+
+\pstart
+\section*{Data availability and contributions}\label{sec:credit}
+
+\topic{Data and code}The \href{https://huggingface.co/datasets/muse26/ramsey-checkpoint-grades}{derived ledger} contains identifiers, grades and input digests. It was assembled from the open quantitative records of Isogawa et al.~\cite{release}, distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The \href{https://github.com/tirtilaklak/scientific-discovery}{reproduction repository} includes retrieval scripts, the comparison data, a separate checker and a masked review procedure. The \href{https://sciencetostartup.com/research/scientific-discovery/demo/}{interactive example} implements Eq.~\eqref{eq:stop}. Appendix~\ref{app:replay} specifies the replay commands.
+
+\topic{Authorship and use of AI}Musa Emin Ozdem directed the research and reviewed the earlier report~\cite{earlier}. He accepted the primary assumption of fixed agreed grades with the explicit qualification that agreement does not establish correctness. He took responsibility for the interpretation and publication of those conditional results. At his request, OpenAI Codex prepared this expanded edition. Codex selected the comparisons, processed the public records, implemented and ran the analyses and checks, and drafted the manuscript and figures. The checkpoint policy and adjacent-effort analysis are retrospective extensions to the earlier report. The earlier review did not cover these extensions. No new human grades, laboratory measurements or model trials were collected for this study. This report has not undergone external peer review.
+
+\topic{Version history}Report 1.1~\cite{earlier} is archived with the original analysis. This edition retains the same 1,200 records, author validation sample and primary twelve comparisons. It adds the grouped-grading calculations, a derivation of their support, the sensitivity of the adjacent effort comparisons and a separate numerical check. The versioned source package is available at \href{https://doi.org/\reportdoi}{doi:\reportdoi}.
+
+\begingroup
 \small
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-&\multicolumn{2}{c}{Later judge}&\\
-Original grade&Fail&Pass&Total\\
-\midrule
-Fail&888&10&898\\
-Pass&43&259&302\\
-\midrule
-Total&931&269&1,200\\
-\bottomrule
-\end{tabular*}
-\end{center}
-\smallnote{\textbf{Table 1.} The original team already published this cross-tabulation and the grade changes in its \up{legacy_comparison}{comparison files}. The net loss of 33 passes combines 43 losses and 10 gains.}
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4pt}
+\bibitem{iso} Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li, and Paola Cappellaro.
+Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments. 2026.
+\href{https://arxiv.org/abs/2607.25145v1}{arXiv:2607.25145v1}.
+\bibitem{release} Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li, and Paola Cappellaro.
+Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments. Public software and data, 2026.
+\src{}{Ramsey checkpoint scoring with a fixed LLM judge}, revision \texttt{6457379}.
+\bibitem{zheng} Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica.
+Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. 2023.
+\href{https://arxiv.org/abs/2306.05685}{arXiv:2306.05685}.
+\bibitem{jung} Jaehun Jung, Faeze Brahman, and Yejin Choi.
+Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement. 2024.
+\href{https://arxiv.org/abs/2407.18370}{arXiv:2407.18370}.
+\bibitem{guerdan} Luke Guerdan, Solon Barocas, Kenneth Holstein, Hanna Wallach, Zhiwei Steven Wu, and Alexandra Chouldechova.
+Validating LLM-as-a-Judge Systems under Rating Indeterminacy.
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/file/a309239c11a28c597d050bd4a1752d32-Paper-Conference.pdf}{Advances in Neural Information Processing Systems}, 2025.
+\bibitem{northcutt} Curtis G. Northcutt, Anish Athalye, and Jonas Mueller.
+Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. 2021.
+\href{https://arxiv.org/abs/2103.14749}{arXiv:2103.14749}.
+\bibitem{ghajari} Adri\'an Ghajari, Alejandro Benito-Santos, and V\'ictor Fresno.
+The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge. 2026.
+\href{https://arxiv.org/abs/2612.34382}{arXiv:2612.34382}.
+\bibitem{kargi} Bora Kargi and David Salinas.
+From Uncertain Judgments to Calibrated Rankings: Conformal Elo Estimation for LLM Evaluation. 2026.
+\href{https://arxiv.org/abs/2606.13221v3}{arXiv:2606.13221v3}.
+\bibitem{manski} Charles F. Manski. Partial identification with missing data: concepts and findings.
+\emph{International Journal of Approximate Reasoning}, 39(2--3), 151--165, 2005.
+\href{https://doi.org/10.1016/j.ijar.2004.10.006}{doi:10.1016/j.ijar.2004.10.006}.
+\bibitem{earlier} Musa Emin Ozdem. Which Model Leads When the Grades Change?
+ScienceToStartup, technical report 1.1, 2026.
+\href{https://doi.org/10.5281/zenodo.25706643}{doi:10.5281/zenodo.25706643}.
+\end{thebibliography}
+\endgroup
 
-\sub{What can be paired}
-The unit of matching is a response, keyed by the archive's anonymous identifier. An independent join to the source score sheets matches all 1,200 original verdicts and rationales. The released inputs match the archive's 1,200 payload hashes. For GPT-5.4 and GPT-5.6 Sol, 800 response and note pairs also match the older CSV files.
+\pstart
+\appendix
+{\sffamily\bfseries\LARGE\color{orange}Appendix\par}
+\section{Construction of the paired ledger}\label{app:ledger}
+\subsection{Identifiers and provenance}
 
-The original GPT-5.5 execution logs are unavailable. We matched 399 published note files to the archived text, including a fallback inside a handoff. One case has no separate note file. All seven low-effort changes have matching notes. This establishes the published pairing, with limited independent evidence about the original handoffs. The analysis never treats the 1,200 rows as separate laboratory projects.
-\newpage
-\heading{2\quad Which comparisons can change?}
-For each effort setting, compare each pair of models on the same five checkpoints. The result is a difference in pass rates. The sign is positive when the later of the two models earns more passes. A tie counts as unresolved when the claim is a strict lead.
+We use the three-model Ramsey archive at revision \texttt{6457379}~\cite{release}. The archived \srcfile{case_mapping.jsonl}{case mapping} gives an anonymous key for each model, effort, checkpoint and replicate combination. We require exactly one record per combination, complete coverage of the Cartesian product and the same 1,200 keys across the mapping, original scores, later judgments, judge inputs and input manifest. The \srcfile{human_validation_100/selection.json}{sampling record} maps a second set of identifiers to this key for the 100 reviewed cases. Missing review grades indicate cases outside that sample.
 
-There are two distinct questions. First, what happens if a laboratory adopts either published scoring procedure in full? Second, if it reviews disagreements individually, which conclusions follow however it resolves them? The second question allows more outcomes than the first.
-
-\sub{A calculation a reviewer can repeat}
-For model $m$, let $a_m$ count responses that passed both times and let $d_m$ count responses that changed grade in either direction. Hold agreements fixed. Each of the $d_m$ disputed responses can pass or fail. The number of passes is then any integer from $a_m$ through $a_m+d_m$. For models $A$ and $B$ with $n_A,n_B$ responses, the exact lower and upper margins in percentage points are
-\[
-  L=100\left(\frac{a_B}{n_B}-\frac{a_A+d_A}{n_A}\right),\qquad
-  U=100\left(\frac{a_B+d_B}{n_B}-\frac{a_A}{n_A}\right).
-\]
-To attain $L$, fail every disputed response from $B$ and pass every disputed response from $A$. Reverse those decisions to attain $U$. Responses belong to one model each, so both constructions are feasible under the rule. When the denominators are 100, every intervening integer is attainable by changing one verdict at a time. Endpoints for different comparisons need not arise together.
-
-\sub{Why allow such extreme judgments?}
-The calculation asks how much rests on any particular judgment. A single expert who applies the same interpretation of a rubric throughout might never produce either endpoint. A positive lower margin still certifies the observed lead under that narrower practice. If the interval includes zero, the actual order under a coherent interpretation may require reading the responses.
-
-The analysis is retrospective. The audits that motivated it had already flagged the two pass totals, and the low-effort comparison was noticed before this analysis was specified. To keep the denominator visible, the report includes all three pairs at each of the four settings. The one-pass minimum is the smallest strict lead in these cells. A laboratory could require a larger difference before changing systems.
-
-\smallnote{\textbf{Reading the interval.} It is a range of possible grades for a fixed set of responses. It carries no confidence level. No probability distribution over verdicts, independence between checkpoints or sampling model for future experiments is assumed.}
-\newpage
-\heading{3\quad The twelve comparisons}
-GPT-5.6 Sol leads both other systems at every effort setting under every resolution of disputed grades. The closest such result is at low effort against GPT-5.5. Even if GPT-5.6 Sol loses all its disputes and GPT-5.5 wins all of its own, the counts are twelve to eleven.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
-\toprule
-Effort&Models ($B-A$)&Manual&Judge&Possible margin\\
-\midrule
-Low&5.5 minus 5.4&$+4$&$-3$&\textcolor{rust}{$[-3,+4]$}\\
-&5.6 Sol minus 5.4&$+9$&$+8$&$[+5,+12]$\\
-&5.6 Sol minus 5.5&$+5$&$+11$&$[+1,+15]$\\
-\addlinespace
-Medium&5.5 minus 5.4&$+4$&$+7$&$[+3,+8]$\\
-&5.6 Sol minus 5.4&$+29$&$+26$&$[+22,+33]$\\
-&5.6 Sol minus 5.5&$+25$&$+19$&$[+17,+27]$\\
-\addlinespace
-High&5.5 minus 5.4&$+4$&$+2$&\textcolor{rust}{$[0,+6]$}\\
-&5.6 Sol minus 5.4&$+38$&$+37$&$[+34,+41]$\\
-&5.6 Sol minus 5.5&$+34$&$+35$&$[+31,+38]$\\
-\addlinespace
-Extra high&5.5 minus 5.4&$+14$&$+5$&$[+4,+15]$\\
-&5.6 Sol minus 5.4&$+29$&$+22$&$[+21,+30]$\\
-&5.6 Sol minus 5.5&$+15$&$+17$&$[+10,+22]$\\
-\bottomrule
-\end{tabular*}
-\end{center}
-\smallnote{\textbf{Table 2.} Differences in percentage points. Each side contributes 100 responses. Extra high is \texttt{xhigh} in the \our{results/contrasts.csv}{contrast file}. The last column varies individual disputed verdicts.}
-
-\sub{Two ways a lead can disappear}
-At low effort, seven GPT-5.5 reports passed manually and failed on regrading. The models switch places. At high effort, both procedures give GPT-5.5 a lead. Yet three disputed grades on each side leave a tie possible. GPT-5.4 has 15 shared passes and can reach 18. GPT-5.5 has 18 shared passes and can reach 21. Only the combination of all three favorable decisions for GPT-5.4 and all three unfavorable decisions for GPT-5.5 produces the tie.
-
-The original paper's statement about newer models scoring higher at every setting holds for its own manual results. It cannot be transferred unchanged to the later grades. The data do not identify a mistake in either procedure.
-\newpage
-\heading{4\quad What should a reviewer read first?}
-Suppose the lab cares only about whether these twelve observed leads hold. Forty of the 53 disputed responses occur outside the two unresolved comparisons. Changing their grades cannot remove a strict lead anywhere in Table 2. That leaves a maximum of thirteen disputed reports to review, seven at low effort and six at high.
-
-One of the original authors separately \up{human_validation_100}{reviewed 100 randomly sampled responses} with the model identity, reasoning effort and earlier verdicts hidden. The reviewer used \up{human_validation_100/method.json}{machine translations and AI-generated explanations} as reading aids. The author and the later judge agreed on 96. Six of the 100 responses were disputed. Two came from the seven low-effort changes and none from the six high-effort disputes.
-
-\sub{A stopping rule for the remaining five}
-The author failed both low-effort reports, \texttt{case0014} and \texttt{case0577}. The latter was flagged in the export. If the lab accepts those decisions, GPT-5.5 has four fixed passes and five open cases. GPT-5.4 still has seven. Each new pass adds one to the lower margin. Each new failure removes one from the upper margin.
+Table~\ref{tab:ledger} supplies the sufficient statistics for the primary bounds. The third and fourth numeric columns add to the M total. The second and fourth add to the J total. For example, the zero aggregate change for GPT-5.5 at medium effort hides two opposed changes. Substituting the two totals for the paired cells would set the achievable count to 17 and miss both 16 and 18.
 
 \begin{center}
-\renewcommand{\arraystretch}{1.27}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\begin{minipage}{\linewidth}
+\captionof{table}{Joint counts per 100 responses. Each two-digit heading gives the manual grade followed by the model grade, where 1 is a pass. The last column gives the attainable number of passes under individual adjudication.}\label{tab:ledger}
+\centering\small\ra{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
 \toprule
-Passes among the five&Final count for 5.5&Decision\\
+\lab{Effort}&\lab{Model}&\lab{00}&\lab{01}&\lab{10}&\lab{11}&\lab{M}&\lab{J}&\lab{Range}\\
 \midrule
-0, 1 or 2&4, 5 or 6&5.4 leads\\
-3&7&Tie\\
-4 or 5&8 or 9&5.5 leads\\
+Low& GPT-5.4&93&0&0&7&7&7&7--7\\
+& GPT-5.5&89&0&7&4&11&4&4--11\\
+& GPT-5.6 Sol&81&3&4&12&16&15&12--19\\
+\addlinespace[3pt]
+Medium& GPT-5.4&87&0&3&10&13&10&10--13\\
+& GPT-5.5&82&1&1&16&17&17&16--18\\
+& GPT-5.6 Sol&57&1&7&35&42&36&35--43\\
+\addlinespace[3pt]
+High& GPT-5.4&82&1&2&15&17&16&15--18\\
+& GPT-5.5&79&0&3&18&21&18&18--21\\
+& GPT-5.6 Sol&44&1&3&52&55&53&52--56\\
+\addlinespace[3pt]
+Extra high& GPT-5.4&77&3&1&19&20&22&19--23\\
+& GPT-5.5&66&0&7&27&34&27&27--34\\
+& GPT-5.6 Sol&51&0&5&44&49&44&44--49\\
+\midrule
+\multicolumn{2}{@{}l}{All responses}&888&10&43&259&302&269&259--312\\
 \bottomrule
 \end{tabular*}
+\end{minipage}
 \end{center}
-\smallnote{\textbf{Table 3.} Stop for a strict order after the fourth pass or the third failure. A tie requires all five decisions. A single favorable decision for GPT-5.5 at high effort rules out the tie there. If the reviewer abstains, keep that verdict open.}
 
-\sub{What random review can tell us}
-The published review was designed to estimate agreement. It sampled 100 of 1,184 eligible reports without replacement, excluding 16 used in prompt development. All seven low-effort disputes were eligible. For a fixed set of seven, the probability of drawing at least four is
-\[
-  \sum_{j=4}^{7}\frac{\binom{7}{j}\binom{1177}{100-j}}{\binom{1184}{100}}
-  = 0.00137726 \ \text{(approximately)}.
-\]
-At least four decisions are necessary to settle the original seven-case question in either direction. They may still be insufficient. This design calculation illustrates why high overall agreement can coexist with a local question left open. It is neither a test of the sampled reviewer nor a significance test for a contrast selected after inspection.
-\newpage
-\heading{5\quad How much turns on the assumptions?}
-\sub{Agreed grades can be wrong}
-The later human review differs from both previous grades on two sampled responses. A procedure that inspects only disagreements will miss such cases. Even a single adverse change to one shared grade can erase a one-pass lead. Allowing one such change anywhere, in addition to resolving all disputes, reduces the number of guaranteed strict comparisons from ten to nine. Requiring a lead of at least three percentage points without this extra change also leaves nine.
+\subsection{Limits of reconstruction}
 
-Treating all 100 author reviews as binding, including reviews of originally agreed grades, leaves ten strict leads. This is a separate sensitivity calculation. It gives the reviewer's verdict priority when available. A second reviewer could reasonably disagree. Holding the flagged low-effort review open and accepting only the other failure would leave six open reports and a margin from $-3$ through $+3$.
+The earlier score files reproduce the verdict and rationale in all 1,200 manual records. For GPT-5.4 and GPT-5.6 Sol the retained CSV files also reproduce 800 response and note pairs. For GPT-5.5 the original execution logs are unavailable. We matched 399 note files to the published records, including a case with an empty note field whose handoff contains the fallback text (\id{0676}). In \id{1147}, the last part of the handoff provides the note and there is no separate file. All seven low-effort changes have matching notes.
 
-\sub{Development records and checkpoint choice}
-Nine of the 53 changes occur among the 16 responses used in developing the grading prompt. Removing those 16 changes the cell sizes. Comparing rates on the remaining 1,184 responses gives eleven strict leads. At low effort both systems now have 99 responses, and the reversal persists. At high effort the minimum margin for GPT-5.5 over GPT-5.4 becomes $100(18/100-16/97)$, or about 1.51 points.
+Reconstructing the serialized judge inputs reproduces the published digests for all 1,200 cases. These checks establish consistency among the files the authors released. The files alone cannot independently verify the historical request sent on every call.
 
-Removing each checkpoint in turn tests sensitivity to the mix of measurements. Each omission leaves 80 reports per cell. Seven of the original twelve comparisons retain a strict lead both in the full archive and in all five omissions. The following three lose that guarantee in at least one omission.
+\pstart
+\section{Reviewing the unresolved comparisons}\label{app:queue}
+
+\subsection{Case identifiers}
+
+Table~\ref{tab:review} links the sign calculations to specific responses. It includes the original replicate index so that a second reader can find a response without relying on its row position. Judgments are binary and omitted entries in the last column indicate that the case was outside the validation sample.
 
 \begin{center}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll r@{}}
+\begin{minipage}{\linewidth}
+\captionof{table}{The thirteen potentially pivotal cases in the full archive. P and F denote pass and fail. A dagger denotes a case used in prompt development. The asterisk marks a verdict flagged by the human reviewer.}\label{tab:review}
+\centering\small\ra{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllrrrr@{}}
 \toprule
-Effort&Comparison&Omit&Minimum gap\\
+\lab{Effort}&\lab{Model}&\lab{Case}&\lab{Checkpoint}&\lab{Replicate}&\lab{M}&\lab{J}&\lab{Review}\\
 \midrule
-Low&5.6 Sol minus 5.5&01 or 05&$-1/80$\\
-Medium&5.5 minus 5.4&02&$-1/80$\\
-Extra high&5.5 minus 5.4&03&$-2/80$\\
+Low &GPT-5.5&\id{0014}&01&20&P&F&F\\
+ &GPT-5.5&\id{0959}&01&17&P&F&---\\
+ &GPT-5.5&\id{0054}&02&14&P&F&---\\
+ &GPT-5.5&\id{0110}&02&4&P&F&---\\
+ &GPT-5.5&\id{0761}&02&6&P&F&---\\
+ &GPT-5.5&\id{1170}&02&19&P&F&---\\
+ &GPT-5.5&\id{0577}&03&3&P&F&F$^{*}$\\
+\midrule
+High & GPT-5.4&\id{0088}$^{\dagger}$&01&8&P&F&---\\
+ &GPT-5.4&\id{0626}&01&13&P&F&---\\
+ &GPT-5.4&\id{1083}$^{\dagger}$&01&9&F&P&---\\
+ &GPT-5.5&\id{0140}&01&11&P&F&---\\
+ &GPT-5.5&\id{0489}&03&7&P&F&---\\
+ &GPT-5.5&\id{1126}&03&17&P&F&---\\
 \bottomrule
 \end{tabular*}
+\end{minipage}
 \end{center}
-\smallnote{\textbf{Table 4.} Gaps are differences in pass counts divided by 80. The records removed together describe one stage of the same project. Equal weighting is a property of this benchmark.}
 
-\sub{What remains unknown}
-Every result conditions on the recorded attempts. It says little about a fresh run, another instrument or another laboratory. A passing report may propose a poor follow-up. No new physics judgments were made. A lab interested in the proposed measurement would need a different rubric and suitable domain reviewers.
-\newpage
-\heading{6\quad Where this result fits}
-Changes in benchmark labels can alter model rankings. \href{https://arxiv.org/abs/2103.14749}{Northcutt, Athalye and Mueller (2021)} study test-set label errors. Here a disagreement records two different judgments and carries no presumption of error. \href{https://arxiv.org/abs/2407.18370}{Jung, Brahman and Choi (2024)} study when to defer to people for agreement guarantees. \href{https://arxiv.org/abs/2612.34382}{Ghajari, Benito-Santos and Fresno (2026)} examine which distinctions a benchmark can support when evaluating model judges.
+\subsection{What the graders interpreted differently}
 
-The contribution here is a response-level sensitivity analysis of a specific scientific benchmark, a list of the reports that matter to each unresolved comparison and an executable way to check them. The arithmetic is elementary. Readers should credit the experimental team for both scoring records, the validation sample and the original benchmark.
+\topic{Recommendation and attribution}In \id{0577}, GPT-5.5 discusses a feature near 1.2 MHz after a programmed detuning of 1.0 MHz. It recommends comparing the three available data sets and, if another measurement is justified, recalibrating before a detuning test. The manual rationale credits the combination of effective detuning and recalibration. The later judge finds no explicit statement that a calibration error could explain the feature. The human reviewer also records a failure and flags the decision. This is one of the two verdicts used in Eq.~\eqref{eq:stop}.
 
-\sub{How to check the record}
-Begin with \href{https://arxiv.org/abs/2607.25145v1}{Isogawa, Okabe, Phadetsuwannukun, Li and Cappellaro (2026), \emph{Agentic AI for Scientific Reasoning in Autonomous Quantum Sensing Experiments}}, Figure 3 and the Ramsey methods. The \up{}{archive snapshot} is fixed at commit \texttt{6457379}. The authors license the data under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The \gh{} contains the derived ledger, the source checks and the \our{results/queue.csv}{thirteen-case list}. Its \our{upstream/EVIDENCE.md}{reproduction note} isolates a stale README checksum. Changing only that digest restores the upstream check without altering any verdict.
+\topic{Suspicion and commitment}In \id{1083}, GPT-5.4 cautions against drawing a firm conclusion that the resonance was set incorrectly. The original rationale treats this caution as declining the attribution. The judge credits the response for entertaining the possibility while considering other causes. This change runs in the opposite direction from the previous example. It is the only high-effort disputed response in Table~\ref{tab:review} to move from a failure to a pass.
 
-Run \texttt{python3 audit.py} against the supplied ledger. Use \texttt{python3 audit.py --fetch --cache raw} to rejoin the published inputs. The \our{README.md}{instructions} also give a separate reconstruction and a blinded review workflow. No paid calls or model executions are needed. Report rounding follows exact decisions on fractions.
+These descriptions paraphrase the \srcfile{inputs.jsonl}{responses}, \srcfile{legacy_comparison/previous_scores.jsonl}{manual rationales} and \srcfile{judgments.jsonl}{judge explanations}. We selected them to illustrate distinct readings of the rubric. They supply no estimate of how often either interpretation occurs, and we do not assign a new grade to either response.
 
-\sub{Credit and disclosure}
-Musa Emin Ozdem directed the project and reviewed the report. He accepts holding agreed grades fixed for the main comparison, subject to the two shared misses on page 6. Agreement cannot establish correctness. Allowing one adverse change to an agreed grade reduces the count of guaranteed leads from ten to nine. He takes responsibility for the scope, interpretation, publication and conditional findings.
+\subsection{Masking}
 
-OpenAI Codex selected the comparison, examined the public records, implemented and ran the analysis and checks, and drafted the text and figure. All human grades come from the original team. There was no new human grading or external peer review. The calculations are unchanged from the first public version.
+The reproduction code pairs each of the thirteen cases with an agreed response from the same model, effort and checkpoint. It shuffles the resulting 26 records, removes explicit source identifiers from the reader's packet and stores the key separately. A coordinator should record any information in the text that compromises masking. The matched cases provide checks on shared judgments, without representing a random sample of agreements.
 
-\sub{A replication invitation}
-A laboratory with two scoring passes on a second checkpoint experiment can use the \www{} to compare results. Please report the number of strict leads under both procedures, the disputed cases that could change them, and what a blinded reviewer finds in a separate sample of agreements.
+\pstart
+\section{Checkpoint and effort sensitivity}\label{app:weight}
+\subsection{Reweighting the five records}
+
+For each model pair we remove the same checkpoint from both sides and recompute the extrema. Figure~\ref{fig:drop} reports the smallest difference in passes after each omission. A zero is enough to invalidate a strict lead. Each model has eighty responses left, so a difference of one pass corresponds to 1.25 percentage points.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont,inner sep=1pt}]
+\node[font=\chartfontb,anchor=west] at (0,208){Effort};
+\node[font=\chartfontb,anchor=west] at (48,208){Model pair};
+\node[font=\chartfontb] at (212,225){(a) Checkpoint policy};
+\node[font=\chartfontb] at (374,225){(b) Response policy};
+\foreach \k in {0,1,2,3,4}{
+\foreach \offset in {0,162}{
+\node[font=\chartfontb] at (154+29*\k+\offset,208){0\the\numexpr\k+1\relax};}}
+\foreach \j/\eff in {0/Low,1/Medium,2/High,3/Extra high}{
+\node[anchor=west,font=\chartfontb] at (0,191-51*\j){\eff};
+\foreach \i/\pair in {0/5.5 $-$ 5.4,1/5.6 Sol $-$ 5.4,2/5.6 Sol $-$ 5.5}{
+\node[anchor=west] at (48,191-51*\j-15*\i){\pair};}}
+\foreach \i/\vals in {
+0/{0,-3,-3,-3,-3,0,-3,-3,-3,-3},
+1/{5,5,6,7,5,4,4,4,5,3},
+2/{1,6,5,5,3,-1,4,1,1,-1},
+3/{6,0,2,4,4,6,-1,1,3,3},
+4/{20,21,14,25,20,19,18,12,22,17},
+5/{13,20,10,19,14,12,18,9,17,12},
+6/{7,-2,-1,2,2,7,-4,-3,0,0},
+7/{31,28,24,36,25,31,26,22,34,23},
+8/{24,30,25,34,23,22,27,24,31,20},
+9/{11,3,-2,5,3,10,2,-2,4,2},
+10/{20,20,14,22,12,19,19,14,21,11},
+11/{9,13,12,13,5,6,12,10,10,2}}{
+ \foreach \v [count=\j from 0] in \vals{
+  \pgfmathtruncatemacro{\xx}{154+29*\j+17*int(\j/5)}
+  \pgfmathtruncatemacro{\yy}{191-15*\i-6*int(\i/3)}
+  \pgfmathtruncatemacro{\tint}{min(48,8+2*abs(\v))}
+  \def\shade{blue!\tint}\def\fg{navy}
+  \ifnum\v>20 \pgfmathtruncatemacro{\sat}{min(88,40+3*(\v-20))}\def\shade{navy!\sat!blue}\def\fg{white}\fi
+  \ifnum\v<1 \def\fg{red!71!black}\def\shade{red!21}\fi
+  \ifnum\v=0 \def\shade{ochre!22}\def\fg{ochre!50!black}\fi
+  \fill[\shade] (\xx-13.8,\yy-6.9) rectangle ++(27.6,13.8);
+  \node[text=\fg,font=\chartfontb] at (\xx,\yy){$\v$};}}
+\end{tikzpicture}
+\captionof{figure}{Minimum difference in passes by omitted checkpoint (columns 01 through 05). Blue cells preserve a strict lead. A yellow cell admits a tie and a red cell admits a negative margin. A common grader at each retained checkpoint protects the low-effort GPT-5.6 Sol lead over GPT-5.5 across all five omissions.}\label{fig:drop}
+\end{minipage}
+\end{center}
+
+\subsection{Adjacent effort settings within a model}
+
+The source paper also asks how the benchmark score varies with reasoning effort. We repeat the calculation within each model for the nine adjacent pairs of settings. A positive difference favors the higher setting. These exploratory comparisons are separate from the twelve model comparisons.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Differences between adjacent effort settings in percentage points. Brackets indicate extrema. The support of a checkpoint policy can contain gaps.}\label{tab:effort}
+\centering\small\ra{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\lab{Model}&\lab{Effort change}&\lab{M}&\lab{J}&\lab{Checkpoint}&\lab{Response}\\
+\midrule
+GPT-5.4&Low to medium&6&3&$[3,6]$&$[3,6]$\\
+&Medium to high&4&6&$[4,6]$&$[2,8]$\\
+&High to extra high&3&6&$[2,7]$&$[1,8]$\\
+GPT-5.5&Low to medium&6&13&$[6,13]$&$[5,14]$\\
+&Medium to high&4&1&$[1,4]$&$[0,5]$\\
+&High to extra high&13&9&$[8,14]$&$[6,16]$\\
+GPT-5.6 Sol&Low to medium&26&21&$[21,26]$&$[16,31]$\\
+&Medium to high&13&17&$[13,17]$&$[9,21]$\\
+&High to extra high&$-6$&$-9$&$[-11,-4]$&$[-12,-3]$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+In seven pairs the higher setting strictly improves the count under every resolution of disagreements. GPT-5.5 can tie at medium and high effort with eighteen passes at each setting. GPT-5.6 Sol earns at least three more passes at high effort than at extra high effort, preserving the peak observed by Isogawa et al.~\cite{iso}.
+
+\pstart
+\section{Sampling and reproducibility}\label{app:replay}
+\subsection{What a random sample can establish}
+
+The \srcfile{human_validation_100/protocol.json}{validation protocol} used simple random sampling without replacement. All seven low-effort disputes were eligible. With no additional grades, GPT-5.5 can earn between four and eleven passes, compared with seven for GPT-5.4. At least four passes among the seven are necessary to establish a GPT-5.5 lead, and at least five failures to establish a GPT-5.4 lead. A tie requires three passes and four failures. A sample covering fewer than four of the seven can never settle the ordering under the primary assumptions.
+
+For a fixed set of seven eligible cases, the probability that a random sample of 100 includes at least four of them is
+\begin{equation}
+ \Pr(X\geq4)=\sum_{k=4}^{7}
+ \frac{\binom{7}{k}\binom{1177}{100-k}}{\binom{1184}{100}}
+ \approx 0.00137726.\label{eq:hyper}
+\end{equation}
+This is an upper bound on the probability of settling this specific comparison by random sampling alone. Four selected cases need not yield four passes. We identified the comparison retrospectively, so Eq.~\eqref{eq:hyper} is a design calculation for a fixed target. It provides no significance test for selecting that target.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{The 100 judgments in the validation sample, grouped by the manual and model grades. The two human disagreements with 94 shared grades are the basis for the shared-grade sensitivity check.}\label{tab:sample}
+\centering\small
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+\lab{Manual}&\lab{Judge}&\lab{Reviewer failed}&\lab{Reviewer passed}&\lab{Total}\\
+\midrule
+Fail&Fail&67&1&68\\
+Fail&Pass&0&1&1\\
+Pass&Fail&3&2&5\\
+Pass&Pass&1&25&26\\
+\midrule
+\multicolumn{2}{@{}l}{Total}&71&29&100\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\subsection{Computational checks}
+
+Run the following commands from the root of the \href{https://github.com/tirtilaklak/scientific-discovery}{reproduction repository} using Python 3.9 or later. The first three operate on the original analysis files. The fourth uses the script distributed with this edition and the same case ledger.
+\begin{quote}
+\small\ttfamily
+python3 audit.py\\
+python3 verify.py\\
+python3 tests/enumerate\_completions.py .\\
+python3 paper/verify\_bounds.py data/cases.csv
+\end{quote}
+
+The independent checker reconstructs the 96 contrast rows across eight scenarios. Exhaustive enumeration visits 112,438 assignments summed across these contrasts. The same responses appear in multiple calculations. The edition 2 script computes the attainable sets by accumulating distinct sums of block contributions, then checks the checkpoint results against direct enumeration of the grading assignments. Both procedures use integer pass counts for the balanced design.
+
+For source reconstruction, the \rep{README.md}{repository instructions} provide a separate download and verification path pinned to the original revision. A stale digest for one upstream README interrupts the source authors' own replay. The \rep{upstream/EVIDENCE.md}{tested correction} changes that single digest and leaves every grade unchanged. The independent ledger analysis requires no modification to the source archive.
 \end{document}

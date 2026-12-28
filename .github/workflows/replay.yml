@@ -12,4 +12,8 @@ jobs:
       - run: python3 audit.py
       - run: python3 -O verify.py
       - run: python3 tests/enumerate_completions.py . | cmp - tests/enum.json
+      - name: Recompute checkpoint bounds and adjacent effort comparisons
+        run: |
+          python3 paper/verify_bounds.py data/cases.csv > "$RUNNER_TEMP/ramsey-bounds.json"
+          cmp "$RUNNER_TEMP/ramsey-bounds.json" paper/bounds.json
       - run: sha256sum --check SHA256SUMS

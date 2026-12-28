@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Cite technical report 1.1 for this analysis. Cite the original archive by Isogawa and colleagues separately."
+message: "Cite technical report 2.0 for this analysis. Cite the original archive by Isogawa and colleagues separately."
 title: "Which Model Leads When the Grades Change?"
 type: software
-version: "1.0.0"
+version: "report-v2.0"
 date-released: 2026-12-28
 authors:
   - family-names: Ozdem
@@ -18,7 +18,8 @@ keywords:
   - Ramsey checkpoint benchmark
   - sensitivity analysis
   - scientific agents
-abstract: "Musa Emin Ozdem directed the project and reviewed the report. OpenAI Codex analyzed paired grades from 1,200 responses. Ten of twelve recorded leads survive all resolutions of disagreements with agreed grades fixed. Nine survive if one agreed grade can also change against the leader."
+abstract: >-
+  Replacing human judgments with a model judge can change a benchmark ranking even when the two graders agree on most responses. We study this effect in the Ramsey checkpoint experiment of Isogawa et al., which provides paired grades for 1,200 responses from three language models at four reasoning effort settings. The graders agree on 1,147 responses. At low effort, however, seven changes turn a four-pass lead for GPT-5.5 over GPT-5.4 into a three-pass deficit. We derive sharp bounds on the difference in pass rates under two ways of resolving disagreements. Selecting one grader per checkpoint preserves a strict ordering in eleven of twelve comparisons. Allowing each disputed response to be adjudicated separately preserves ten. At high effort, the second procedure admits a tie even though both graders favor GPT-5.5. Only thirteen of the 53 disputed responses can affect the unresolved comparisons. The bounds hold agreed grades fixed. A separate human review disagrees with both graders on two sampled responses, and allowing one adverse change to an agreed grade reduces the number of guaranteed strict comparisons to nine. These results identify which responses warrant review for a given ranking claim in this experiment.
 preferred-citation:
   type: report
   title: "Which Model Leads When the Grades Change?"
@@ -30,8 +31,8 @@ preferred-citation:
   institution:
     name: ScienceToStartup
   year: 2026
-  version: "1.1"
-  doi: "10.5281/zenodo.25706643"
+  version: "2.0"
+  doi: "10.5281/zenodo.25707672"
   url: "https://sciencetostartup.com/research/scientific-discovery/"
 references:
   - type: article
