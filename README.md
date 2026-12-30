@@ -18,6 +18,8 @@ The original agent considered a possible calibration offset after the first meas
 
 [Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/five-papers-left-to-mark)
 
+[Which 100 summaries should an editor check?](followup/transfer/README.md) tests the review rule on a separate archive of 1,600 news summaries. At the strict threshold, random disagreements recovered more expert rankings than prioritizing the system with the most open comparisons.
+
 OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
 
 [Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)

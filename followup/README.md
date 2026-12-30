@@ -33,6 +33,8 @@ Seven of the 13 matched agreements belong to those 101. A uniform sample of 13 a
 
 Run `python3 -BO followup/control_risk.py` to check every flip and list the seven cases. Keep that output with the coordinator.
 
+[Which 100 summaries should an editor check?](transfer/README.md) tests the review rule on a separate archive of 1,600 news summaries. At the strict threshold, random disagreements recovered more expert rankings than prioritizing the system with the most open comparisons.
+
 ## Prepare a masked reading
 
 Run from the repository root with Python 3.9 or later. The first command checks the two CSVs offline. Use `--write` to regenerate them. The remaining commands use the pinned upstream files. Skip the fetch if you already have the verified cache.
