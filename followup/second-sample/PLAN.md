@@ -1,0 +1,19 @@
+# Ramsey second sample · version 1
+
+Musa Emin Ozdem · 30 December 2026 · Local prospective plan
+
+Two independent physicists will assess whether a report connects a Ramsey frequency mismatch to a possible calibration error. We want to know whether a shared grade survives a second reading when a single reversal could remove a comparison’s guaranteed lead. Here “guaranteed” applies only to the two recorded grades on each dispute, with other agreements fixed.
+
+## Selection fixed before drawing
+
+1. Verify every input against sources.json. For each of the 12 comparisons compute the smallest and largest possible pass differences by allowing either grade separately on every disputed report. For every comparison that excludes zero, flag any agreement whose reversal alone would admit zero. Verify 101 distinct flags. Exclude the source author's sample of 100 and both sides of the existing 13 pairs. Seven flags appear in each earlier set and two overlap, leaving 89. Do not change either earlier study.
+2. Write a local UTC lock with the plan and input hashes. Commit to one fresh 32-byte secret by its SHA-256 digest before sampling. Rank IDs by HMAC-SHA256 with this secret and UTF-8 label, slash and ID. Break ties by ID. Take the first 13 under label target, without replacement. No redraws. Each has inclusion probability 13/89 under random ordering.
+3. Use other unflagged agreements from the same two models at the same effort, with the same exclusions. Match without replacement. In each pass visit remaining targets in draw order. First take matches on both model and checkpoint. Next keep checkpoint, then model, then use any remaining eligible report. Within each pass prefer the same shared grade when available. Break remaining ties by rank under label foil/targetID. Keep a count for each tier. These controls help mask selection. They cannot identify a causal effect.
+4. Mix all 26 in rank order under label order. Reader B receives the reverse order so each report appears once early and once late. Give each reader separate opaque codes. Withhold earlier grades, model labels, pair links, selection status and direction of influence. Give readers only their own reading materials. Remove local temporary directory names. Preserve filenames and all three text fields. Stop for masking or meaning problems. Never replace a case.
+5. Freeze both independent grade sheets and baselines before releasing recognition forms. Ask about prior exposure, recognition of a report or its grade, source and effort guesses, perceived selection and direction, confidence and clues. Freeze both forms before the analyst receives the key. Exclude a whole pair if either reader reports possible or definite recognition on either item. No rescore after sealing.
+
+## Decision and limits
+
+Keep each report as one observation. Count both confirming the earlier grade, both challenging it, split decisions and any UNSURE separately in each group. Show the number excluded. Report correct selection guesses and unknown guesses descriptively. Withhold grade outcomes below five retained pairs or if either reader withdraws. No pooling with earlier studies. Do not use these counts to estimate an archive-wide error rate.
+
+For the affected comparison keep every original dispute open. First change only retained grades both readers challenge, including controls. Then allow either grade on any retained agreement challenged by at least one reader or marked UNSURE. Report both intervals alongside the original. Keep unexamined and excluded agreements fixed in these scenarios. Also show the effect of allowing every unexamined or excluded flagged agreement in the 89 to vary. A possible tie removes the strict lead. Agreement between readers does not establish truth. Publish null or adverse results on the same terms. This local record has no independent timestamp or external registration.

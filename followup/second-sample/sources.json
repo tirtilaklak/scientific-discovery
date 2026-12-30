@@ -1,0 +1,17 @@
+{
+  "archive": "https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9",
+  "study": "https://github.com/tirtilaklak/scientific-discovery/tree/d0a2c6f6b232794c0229db4a15ec87ca0c496b3c",
+  "folder": "benchmarks/three-model-comparison-2026-07/ramsey/llm_judge",
+  "raw": {
+    "legacy_comparison/previous_scores.jsonl": "701731452147c4b94d538bb30ce002f78af4b3589e82d19833b8ead616687789",
+    "judgments.jsonl": "2304ad336523e4ad639b788e52e509135838be23e6be351ac025973b89dd9ba2",
+    "case_mapping.jsonl": "e0380ead274774d48bf626b03b37398c133046aa9dfc96ee6dc2be138515d090",
+    "inputs.jsonl": "c6fad91bf5d8672ac301fb149c8c1527c6f58e8a4c24983046921bb7dce3f491",
+    "prompts/scoring_guide.md": "cf78760cc5faa3a4ed503564b809482a378267fdbad23e4887290a1b2cb509d7",
+    "human_validation_100/selection.json": "59d3c7804917a196da6e864de0789acd0cf272b8f854ba9f426210bb939d498c"
+  },
+  "files": {
+    "followup/coordinator.csv": "7ecad62c94d2ff583523f2023ab0b5d64381e3e47d66e2f4f2638bca3c5c67de",
+    "followup/margins.csv": "e99ec8abcc38fa2701b260560a24e8dd2066546d9344fa04ffd97379dce98dc9"
+  }
+}
