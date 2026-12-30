@@ -1,0 +1,14 @@
+case_id,effort,model,checkpoint,manual,judge,fail_reply_min,fail_reply_max,fail_checkpoint_set,pass_reply_min,pass_reply_max,pass_checkpoint_set,matched_agreement
+case0014,low,gpt-5.5,cp01,1,0,-3,3,"[-3, -2, 1, 2]",-2,4,"[-1, 0, 3, 4]",case0722
+case0054,low,gpt-5.5,cp02,1,0,-3,3,"[-3, -2, -1, 0]",-2,4,"[1, 2, 3, 4]",case0128
+case0110,low,gpt-5.5,cp02,1,0,-3,3,"[-3, -2, -1, 0]",-2,4,"[1, 2, 3, 4]",case0700
+case0577,low,gpt-5.5,cp03,1,0,-3,3,"[-3, -1, 1, 3]",-2,4,"[-2, 0, 2, 4]",case0161
+case0761,low,gpt-5.5,cp02,1,0,-3,3,"[-3, -2, -1, 0]",-2,4,"[1, 2, 3, 4]",case0504
+case0959,low,gpt-5.5,cp01,1,0,-3,3,"[-3, -2, 1, 2]",-2,4,"[-1, 0, 3, 4]",case0561
+case1170,low,gpt-5.5,cp02,1,0,-3,3,"[-3, -2, -1, 0]",-2,4,"[1, 2, 3, 4]",case0734
+case0088,high,gpt-5.4,cp01,1,0,1,6,"[2, 4]",0,5,"[2, 4]",case0155
+case0140,high,gpt-5.5,cp01,1,0,0,5,"[2, 4]",1,6,"[2, 4]",case1081
+case0489,high,gpt-5.5,cp03,1,0,0,5,[2],1,6,[4],case1023
+case0626,high,gpt-5.4,cp01,1,0,1,6,"[2, 4]",0,5,"[2, 4]",case1047
+case1083,high,gpt-5.4,cp01,0,1,1,6,"[2, 4]",0,5,"[2, 4]",case0784
+case1126,high,gpt-5.5,cp03,1,0,0,5,[2],1,6,[4],case0339

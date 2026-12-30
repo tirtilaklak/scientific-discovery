@@ -14,6 +14,16 @@ Isogawa and colleagues released the manual and model grades for 1,200 responses 
 
 The original agent considered a possible calibration offset after the first measurement. At checkpoint 03, the microwave frequency stayed at 3.8759 GHz. The team programmed 1 MHz by changing the phase of the second pulse with the delay. Later human advice concerned reanalysis of the final run after a new calibration. The task prompt omitted the grading target. The available files included clues, such as a ±0.5 MHz allowance at the first checkpoint. The source links are on page 3 of [the report](paper/paper.pdf).
 
+## A masked review packet and uncertainty in the margins
+
+[Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/five-papers-left-to-mark)
+
+OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
+
+[Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)
+
+[SWE-CI](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [SREGym](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [RSIBench](https://sciencetostartup.com/research/recursive-self-improvement/) · [Ramsey checkpoints](https://sciencetostartup.com/research/scientific-discovery/) · [WebArena-Pro](https://sciencetostartup.com/research/computer-use/) · [DuplexWorld-Omni](https://sciencetostartup.com/research/multimodal-agents/) · [DivEMT and QE4PE](https://sciencetostartup.com/research/economically-valuable-knowledge-work/) · [MMLU-Pro debate](https://sciencetostartup.com/research/multi-agent-calibration/)
+
 ## Which leads survive review?
 
 The manual and model grades agreed on 1,147 of 1,200 replies. Holding those agreements fixed, we compared two ways of resolving the 53 disputes. A checkpoint is a snapshot of the experimental record, taken after a measurement and before its interpretation.
@@ -112,7 +122,7 @@ The two published totals and low-effort reversal were known before specifying th
 
 The [upstream reproduction note](upstream/EVIDENCE.md) documents a stale README digest and the one-line [proposed correction](https://github.com/takuyaisogawa/nv-autonomous-experiments/pull/2). It leaves all score files untouched. The optional patch test runs the checked upstream reproduction program in a temporary copy and requires Git and Python 3.10 or newer.
 
-**Credit.** Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro created the [experiment and source archive](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). Their [data license](https://github.com/takuyaisogawa/nv-autonomous-experiments/blob/6457379759c93a11527b83b5a5ef9f0ad97775e9/LICENSE) is CC BY 4.0. This project joined and recoded the labels and produced new sensitivity tables. [Software and data licenses](LICENSE).
+**Credit.** Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro created the [experiment and source archive](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). Their [data license](https://github.com/takuyaisogawa/nv-autonomous-experiments/blob/6457379759c93a11527b83b5a5ef9f0ad97775e9/LICENSE) is CC BY 4.0. This project joined and recoded the labels and produced new sensitivity tables. [Software and data licenses](NOTICE.md).
 
 ## Version history and responsibility
 
@@ -129,3 +139,5 @@ Report 2.1 corrects the chronology, credits prior methods, distinguishes dissent
 ## Replication invitation
 
 If your lab has a second checkpoint experiment with paired grades, [open a replication issue](https://github.com/tirtilaklak/scientific-discovery/issues/new) with the sample structure, scoring rules, counts of stable comparisons and disputed cases, and the result of checking a separate sample of agreements. Please omit private data and unpublished responses.
+
+[Software license](LICENSE) · [Rights and attribution for other materials](NOTICE.md)
