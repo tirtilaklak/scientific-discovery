@@ -4,6 +4,10 @@
 
 **Musa Emin Ozdem · ScienceToStartup · Scientific Discovery · 28 December 2026**
 
+**[Try the three-case study](https://sciencetostartup.com/research/tools/review-study/science/)** Which model, if either, is ahead? Adults can volunteer once, before reading the solution. Sharing answers is optional. [Study plan](followup/experiment/protocol.md)
+
+**[Test on an outside dataset](followup/external/README.md)** On 390 matched TriviaQA questions, reviewing every disagreement between two judges still put three models in order, with 294, 289 and 287 passes. Human graders gave each model 282.
+
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/grades/)** Could the models still tie? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
 **AI-assisted technical report 2.1 · Unrefereed** · [DOI 10.5281/zenodo.25724697](https://doi.org/10.5281/zenodo.25724697) · [PDF](paper/paper.pdf) · [BibTeX](paper/citation.bib) · [Source and numerical supplement](https://zenodo.org/records/25724697/files/report-source.zip?download=1)

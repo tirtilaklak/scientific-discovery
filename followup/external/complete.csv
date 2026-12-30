@@ -1,0 +1,9 @@
+first,second,sample,model,missing,n000,n001,n010,n011,n100,n101,n110,n111
+GPT-4,Llama3-70B,TriviaQA400,gpt-4t,0,16,0,6,9,2,4,11,352
+GPT-4,Llama3-70B,TriviaQA400,llama2-13b-base,0,85,4,10,1,4,1,11,284
+GPT-4,Llama3-70B,TriviaQA400,llama2-13b-chat,0,68,1,25,64,55,2,26,159
+GPT-4,Llama3-70B,TriviaQA400,llama2-70b-base,0,44,2,5,9,3,3,14,320
+GPT-4,Llama3-70B,TriviaQA400,llama2-70b-chat,0,83,1,14,5,1,2,13,281
+GPT-4,Llama3-70B,TriviaQA400,llama2-7b-base,0,128,3,13,3,2,3,6,242
+GPT-4,Llama3-70B,TriviaQA400,mistral-7B,0,98,2,5,5,3,3,7,277
+GPT-4,Llama3-70B,TriviaQA400,mistral-7b-chat,0,126,8,12,9,2,4,18,221
