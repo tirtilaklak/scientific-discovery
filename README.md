@@ -4,6 +4,8 @@
 
 **Musa Emin Ozdem · ScienceToStartup · Scientific Discovery · 28 December 2026**
 
+**[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/grades/)** Could the models still tie? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
+
 **AI-assisted technical report 2.1 · Unrefereed** · [DOI 10.5281/zenodo.25724697](https://doi.org/10.5281/zenodo.25724697) · [PDF](paper/paper.pdf) · [BibTeX](paper/citation.bib) · [Source and numerical supplement](https://zenodo.org/records/25724697/files/report-source.zip?download=1)
 
 [Research page](https://sciencetostartup.com/research/scientific-discovery/) · [Try the decision](https://sciencetostartup.com/research/scientific-discovery/demo/) · [Paired grades](data/cases.csv) · [Hugging Face](https://huggingface.co/datasets/muse26/ramsey-checkpoint-grades) · [Results](results/contrasts.csv) · [Cite](CITATION.cff)
@@ -143,3 +145,9 @@ Report 2.1 corrects the chronology, credits prior methods, distinguishes dissent
 If your lab has a second checkpoint experiment with paired grades, [open a replication issue](https://github.com/tirtilaklak/scientific-discovery/issues/new) with the sample structure, scoring rules, counts of stable comparisons and disputed cases, and the result of checking a separate sample of agreements. Please omit private data and unpublished responses.
 
 [Software license](LICENSE) · [Rights and attribution for other materials](NOTICE.md)
+
+## Source check · 30 December 2026
+
+The archive contains 53 disputes. Across all 32 ways to choose one grader per checkpoint, 11 of 12 comparisons retained their leader. At low effort the GPT-5.5 margin over GPT-5.4 ranged from −3 to +4.
+
+[Original source](https://github.com/takuyaisogawa/nv-autonomous-experiments/blob/6457379759c93a11527b83b5a5ef9f0ad97775e9/benchmarks/three-model-comparison-2026-07/ramsey/llm_judge/legacy_comparison/comparison.json) · [Check the calculation](https://sciencetostartup.com/research/tools/evidence/#scientific-discovery) · [Study plan](https://sciencetostartup.com/research/tools/participate/protocol/)
