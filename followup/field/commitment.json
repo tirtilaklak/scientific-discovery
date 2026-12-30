@@ -1,0 +1,14 @@
+{
+  "curator/cases.json": "61692053b8faa6af242d8864ea921a6bc737ab192f0ec3fe6eae6785f8e82d86",
+  "curator/cases.py": "f66bdc7837e3de7475173b3b523fb53cbec93aad7b68062ff5eb2b5419296ab2",
+  "curator/verify.py": "1fe6fdcb56a3f0de0b8ba2202225fcc9ee1b4f7a257849f339d67d36654bd4cd",
+  "field.js": "0af804444e57dbbaf60f199f3bded88a6021d67e27d211240493a02fafda23a8",
+  "plan.md": "7fe452ef6b51ba611d57c96b25926d7a7addc59cbcd48a4b39ab98e271a52afe",
+  "replay/Ozdem-Replay-1.0.zip": "68ff396a2953640ea9bdb10e8718b499b2b2c3646127928e2a6a74cae0bfd716",
+  "science/bank.json": "5eb94989a4abd20e568618463839fc25975dc2f9e1290af1a5d34526653fea5a",
+  "science/schedules.json": "8977ad7de116d0a216a14afa86eff5e6b53dba18945b4bcca88e3e57fd95e1e9",
+  "share.js": "6eafcdf735d3e25e0662f9448fc71ecdc43a392369532b7a46ee5774dd877ec8",
+  "validate.js": "9710482fb6adbdea87625695e55ad74217792fdb98993f7254bffae5fec2a147",
+  "withdraw.js": "d428b7b8c2a80739401b316dccf92651c28d7593425dd56658161705f91af2a4",
+  "withheld/science-key.json": "952d6ea24a446e03b2cd94c59ca71a485311bf15e1516085cc646de6c0747f91"
+}

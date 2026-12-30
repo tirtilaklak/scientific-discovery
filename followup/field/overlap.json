@@ -1,0 +1,79 @@
+{
+  "upstream": "6457379759c93a11527b83b5a5ef9f0ad97775e9",
+  "source_team_reviewer_count": 1,
+  "role": "One author with expertise in NV experiments",
+  "reported_aids": [
+    "Japanese machine translations displayed with English",
+    "AI-generated explanations of the responses during grading"
+  ],
+  "planned_blinding": [
+    "v6 verdict",
+    "v6 rationale",
+    "v6 confidence",
+    "old verdict",
+    "old rationale",
+    "evaluated model",
+    "reasoning effort",
+    "source case mapping"
+  ],
+  "judge_outputs_hidden_until_finalized": true,
+  "all_agreements": {
+    "all": 1147,
+    "eligible_for_original_draw": 1140,
+    "reviewed": 94,
+    "reviewed_flagged": 5,
+    "contradicts_both": 2,
+    "agrees_with_judge": 92
+  },
+  "all_disputes": {
+    "all": 53,
+    "eligible_for_original_draw": 44,
+    "reviewed": 6,
+    "reviewed_flagged": 1,
+    "contradicts_both": 0,
+    "agrees_with_judge": 4
+  },
+  "single_change_can_remove_lead": {
+    "all": 101,
+    "eligible_for_original_draw": 100,
+    "reviewed": 7,
+    "reviewed_flagged": 0,
+    "contradicts_both": 0,
+    "agrees_with_judge": 7
+  },
+  "matched_agreements": {
+    "all": 13,
+    "eligible_for_original_draw": 13,
+    "reviewed": 3,
+    "reviewed_flagged": 0,
+    "contradicts_both": 0,
+    "agrees_with_judge": 3
+  },
+  "selected_disputes": {
+    "all": 13,
+    "eligible_for_original_draw": 11,
+    "reviewed": 2,
+    "reviewed_flagged": 1,
+    "contradicts_both": 0,
+    "agrees_with_judge": 2
+  },
+  "selected_disputes_low": {
+    "all": 7,
+    "eligible_for_original_draw": 7,
+    "reviewed": 2,
+    "reviewed_flagged": 1,
+    "contradicts_both": 0,
+    "agrees_with_judge": 2
+  },
+  "selected_disputes_high": {
+    "all": 6,
+    "eligible_for_original_draw": 4,
+    "reviewed": 0,
+    "reviewed_flagged": 0,
+    "contradicts_both": 0,
+    "agrees_with_judge": 0
+  },
+  "matched_pairs_with_both_reviewed": 1,
+  "matched_pairs_with_one_reviewed": 3,
+  "matched_pairs_with_neither_reviewed": 9
+}

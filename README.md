@@ -4,6 +4,8 @@
 
 **Musa Emin Ozdem · ScienceToStartup · Scientific Discovery · 28 December 2026**
 
+**[Field study for physicists](https://sciencetostartup.com/research/tools/field-review/physics/)** If you work in magnetic resonance or quantum sensing, grade two masked reports against the original rubric. Expect about 2,000 words plus instructions. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
+
 **[Try the three-case study](https://sciencetostartup.com/research/tools/review-study/science/)** Which model, if either, is ahead? Adults can volunteer once, before reading the solution. Sharing answers is optional. [Study plan](followup/experiment/protocol.md)
 
 **[Test on an outside dataset](followup/external/README.md)** On 390 matched TriviaQA questions, reviewing every disagreement between two judges still put three models in order, with 294, 289 and 287 passes. Human graders gave each model 282.
