@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
-from secrets import SystemRandom
+from secrets import SystemRandom, token_hex
 from tempfile import TemporaryDirectory
 
 from verify import ROOT, check, verify
@@ -23,6 +23,10 @@ INSTRUCTIONS = (
 CODES = ['R%02d' % i for i in range(1, 27)]
 
 
+def reading_codes(prefix):
+    return [prefix + code for code in CODES]
+
+
 def check_or_create(cache, destination, create=False):
     pairs = verify()
     data, records, queue, rubric = prepare(cache)
@@ -36,18 +40,32 @@ def check_or_create(cache, destination, create=False):
         check(not destination.resolve().is_relative_to(ROOT), 'choose a location outside the repository')
         SystemRandom().shuffle(ids)
         destination.mkdir(mode=0o700, exist_ok=False)
-        key_file.write_text(json.dumps(dict(zip(CODES, ids)), indent=2) + '\n', encoding='utf-8')
+        codes = reading_codes(token_hex(6) + '-')
+        key_file.write_text(json.dumps(dict(zip(codes, ids)), indent=2) + '\n', encoding='utf-8')
+    check(not key_file.is_symlink(), 'key symlink')
     key = json.loads(key_file.read_text(encoding='utf-8'))
-    check(sorted(key) == CODES and sorted(key.values()) == sorted(ids), 'bad key')
-    reader = {'instructions.txt': INSTRUCTIONS, 'rubric.txt': rubric, 'scores.csv': form(FIELDS, CODES),
+    # Keep original unprefixed packets verifiable. New returns must carry a packet code.
+    check(isinstance(key, dict) and len(key) == 26, 'key size')
+    prefix = min(key)[:-3]
+    check(not prefix or re.fullmatch('[0-9a-f]{12}-', prefix), 'packet code')
+    codes = reading_codes(prefix)
+    check(sorted(key) == codes and sorted(key.values()) == sorted(ids), 'bad key')
+    reader = {'instructions.txt': INSTRUCTIONS, 'rubric.txt': rubric, 'scores.csv': form(FIELDS, codes),
               'baseline.txt': 'Prior exposure\n\nAids\n\nScoring criterion\n'}
-    for code in CODES:
+    for code in codes:
         body = render(records[key[code]]['input'])
         check(not re.search(r'\b(?:case\d{4}|gpt[- ]?5|openai|judge|verdict|manual_grade|'
                             r'low effort|high effort|reasoning_effort)|/Users/|/home/', body, re.I),
               'possible source or label cue in ' + code)
         reader[code + '.txt'] = body
-    after = {'instructions.txt': AFTER, 'guesses.csv': form(GUESSES, CODES)}
+    if prefix:
+        reader['instructions.txt'] = (
+            'Work alone and avoid external lookups, including the source links below. '
+            'Keep the full filename stem in the packet column. Enter a positive number '
+            'of minutes per item. Write NONE if you see no alternative or uncertainty. '
+            'For UNSURE, describe what prevents a decision. Return baseline.txt and scores.csv.\n'
+            + INSTRUCTIONS)
+    after = {'instructions.txt': AFTER, 'guesses.csv': form(GUESSES, codes)}
     for section, files in [('reader', reader), ('after-grading', after)]:
         base = destination / section
         if create:
@@ -58,14 +76,15 @@ def check_or_create(cache, destination, create=False):
         for name, content in files.items():
             path = base / name
             check(not path.is_symlink() and path.read_bytes() == content.encode(), 'altered ' + name)
+    return key
 
 
 def test(cache):
     with TemporaryDirectory() as tmp:
         folder = Path(tmp) / 'packet'
-        check_or_create(cache, folder, True)
+        key = check_or_create(cache, folder, True)
         reader = folder / 'reader'
-        for name in ('key.json', 'scores.csv', 'R01.txt', 'rubric.txt'):
+        for name in ('key.json', 'scores.csv', min(key) + '.txt', 'rubric.txt'):
             path = reader / name
             saved = path.read_bytes() if path.exists() else None
             path.write_bytes((folder / 'key.json').read_bytes())

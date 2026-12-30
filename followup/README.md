@@ -25,6 +25,14 @@ For each sheet, draw 20 times with replacement within each model, effort and che
 
 These are pointwise sensitivity intervals under the empirical model. They assume exchangeable attempts within each cell. Shared run effects could make them too narrow. A cell with no observed passes can never produce one in this calculation. The intervals have no guaranteed coverage for future attempts and say nothing about new experiments. They do not account for grading errors or simultaneous comparisons.
 
+## Which agreements could cost a lead?
+
+We flipped each of the 1,147 shared grades separately and let all 53 disputes vary. **101 single changes would remove a guaranteed lead.** All affect GPT-5.6 Sol against GPT-5.5 at low effort. Each would lower the minimum margin from one pass to zero. A tie would then be possible. None of these changes is an observed error.
+
+Seven of the 13 matched agreements belong to those 101. A uniform sample of 13 agreements across the archive would include 1.14 on average. Drawing the same number per selected cell as our packet would include 6.56 on average. The choice of cells explains most of the difference. Each expectation adds the fraction of vulnerable agreements in the eligible pool for each draw. This comparison measures which grades the packet covers. It says nothing about how often a physicist would change them or how long review takes.
+
+Run `python3 -BO followup/control_risk.py` to check every flip and list the seven cases. Keep that output with the coordinator.
+
 ## Prepare a masked reading
 
 Run from the repository root with Python 3.9 or later. The first command checks the two CSVs offline. Use `--write` to regenerate them. The remaining commands use the pinned upstream files. Skip the fetch if you already have the verified cache.
@@ -33,8 +41,11 @@ Run from the repository root with Python 3.9 or later. The first command checks 
 python3 -B followup/verify.py
 python3 -B audit.py --cache raw --fetch
 python3 -B followup/prepare.py raw --test
-python3 -B followup/prepare.py raw ../private-reading
-python3 -B followup/prepare.py raw ../private-reading --verify
+python3 -BO followup/test_reviews.py raw
+for d in ../A ../B; do
+    python3 -B followup/prepare.py raw "$d"
+    python3 -B followup/prepare.py raw "$d" --verify
+done
 ```
 
 The draw pairs each of the 13 selected disputes with a distinct agreement in the same model, effort and checkpoint cell. The script takes disputes in case order and chooses the first unused agreement in SHA-256 order of `ramsey-matched-20261230-v1/` followed by the case ID. This reproducible sample covers only the affected cells. For each reader, use a fresh destination to shuffle the 26 reports privately. Only the coordinator should see the case list and key.
@@ -42,6 +53,20 @@ The draw pairs each of the 13 selected disputes with a distinct agreement in the
 1. Check the reflowed equations and file paths against the pinned inputs. Withhold any compromised item. Give readers only `reader/` and ask them to avoid external lookups. The reports are public and wording may identify a source.
 2. Have physicists score separately. Record valid alternatives and time even when a grade is uncertain. Freeze each score sheet with its timestamp and digest before releasing `after-grading/`. Freeze source guesses before opening the key. Preserve disagreements and leave uncertain grades open.
 3. Report challenges to shared grades separately. Two graders could both miss a sound explanation in a project note. If correcting shared grades changes a lead, expand to a random sample across all cells and withdraw any claim that reviewing disputes suffices. Thirteen matched agreements cannot establish an overall error rate.
+
+## Audit two returns privately
+
+Use the coded packets above. Keep each blank packet intact. Save each reader’s `baseline.txt` and `scores.csv` in a new `returned/` folder beside that reader’s key. Check that each baseline addresses all three prompts. Run the first command before releasing either follow-up form. Add each completed `guesses.csv` to the corresponding `returned/` folder before running the next two commands.
+
+```sh
+python3 -B followup/reviews.py scores ../A ../B
+python3 -B followup/reviews.py guesses ../A ../B
+python3 -B followup/reviews.py audit ../A ../B --cache raw
+```
+
+Keep the timestamped hash receipts separately. They detect changes against the saved copies. They cannot establish who graded a report or whether readers worked independently. Inspect reasons and alternative explanations alongside the quoted text. Examine recognition guesses separately.
+
+The audit uses **individual decisions**. Only matching PASS or FAIL decisions fix a dispute in this sensitivity analysis. The first set of margins keeps shared grades fixed. The second allows either grade on each agreement that either reader contested or marked UNSURE. Check `decisions_at_risk` before relying on a lead. A fixed zero is a tie. An interval containing zero and another value stays open. The audit never changes the published ledger or primary checkpoint analysis.
 
 No new expert decisions or timing data are available. To test whether targeting saves time, use a different experiment. Compare targeted and random review at equal time budgets against a separate full expert review. Report unresolved comparisons and disagreements among experts alongside the number of correct decisions.
 
