@@ -16,6 +16,8 @@ Isogawa and colleagues released the manual and model grades for 1,200 responses 
 
 The original agent considered a possible calibration offset after the first measurement. At checkpoint 03, the microwave frequency stayed at 3.8759 GHz. The team programmed 1 MHz by changing the phase of the second pulse with the delay. Later human advice concerned reanalysis of the final run after a new calibration. The task prompt omitted the grading target. The available files included clues, such as a ±0.5 MHz allowance at the first checkpoint. The source links are on page 3 of [the report](paper/paper.pdf).
 
+**[New analysis · Which checkpoint should the lab settle first?](followup/decision/README.md)** · [Reproduce offline](followup/decision/check.py)
+
 ## A masked review packet and uncertainty in the margins
 
 [Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/five-papers-left-to-mark)

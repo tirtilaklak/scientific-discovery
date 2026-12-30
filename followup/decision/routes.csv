@@ -1,0 +1,97 @@
+goal,assignment,adaptive_order,smallest_sets
+leaders,JJJJJ,-,-
+leaders,JJJJM,-,-
+leaders,JJJMJ,-,-
+leaders,JJJMM,-,-
+leaders,JJMJJ,-,-
+leaders,JJMJM,-,-
+leaders,JJMMJ,-,-
+leaders,JJMMM,-,-
+leaders,JMJJJ,-,-
+leaders,JMJJM,-,-
+leaders,JMJMJ,-,-
+leaders,JMJMM,-,-
+leaders,JMMJJ,-,-
+leaders,JMMJM,-,-
+leaders,JMMMJ,-,-
+leaders,JMMMM,-,-
+leaders,MJJJJ,-,-
+leaders,MJJJM,-,-
+leaders,MJJMJ,-,-
+leaders,MJJMM,-,-
+leaders,MJMJJ,-,-
+leaders,MJMJM,-,-
+leaders,MJMMJ,-,-
+leaders,MJMMM,-,-
+leaders,MMJJJ,-,-
+leaders,MMJJM,-,-
+leaders,MMJMJ,-,-
+leaders,MMJMM,-,-
+leaders,MMMJJ,-,-
+leaders,MMMJM,-,-
+leaders,MMMMJ,-,-
+leaders,MMMMM,-,-
+within,JJJJJ,21,12 23
+within,JJJJM,21,12 23
+within,JJJMJ,21,12 23
+within,JJJMM,21,12 23
+within,JJMJJ,21,12
+within,JJMJM,21,12
+within,JJMMJ,21,12
+within,JJMMM,21,12
+within,JMJJJ,2,2
+within,JMJJM,2,2
+within,JMJMJ,2,2
+within,JMJMM,2,2
+within,JMMJJ,2,2
+within,JMMJM,2,2
+within,JMMMJ,2,2
+within,JMMMM,2,2
+within,MJJJJ,213,23
+within,MJJJM,213,23
+within,MJJMJ,213,23
+within,MJJMM,213,23
+within,MJMJJ,213,123
+within,MJMJM,213,123
+within,MJMMJ,213,123
+within,MJMMM,213,123
+within,MMJJJ,2,2
+within,MMJJM,2,2
+within,MMJMJ,2,2
+within,MMJMM,2,2
+within,MMMJJ,2,2
+within,MMMJM,2,2
+within,MMMMJ,2,2
+within,MMMMM,2,2
+all,JJJJJ,12,12 23
+all,JJJJM,12,12 23
+all,JJJMJ,12,12 23
+all,JJJMM,12,12 23
+all,JJMJJ,12,12
+all,JJMJM,12,12
+all,JJMMJ,12,12
+all,JJMMM,12,12
+all,JMJJJ,123,123
+all,JMJJM,123,123
+all,JMJMJ,123,123
+all,JMJMM,123,123
+all,JMMJJ,123,123
+all,JMMJM,123,123
+all,JMMMJ,123,123
+all,JMMMM,123,123
+all,MJJJJ,123,23
+all,MJJJM,123,23
+all,MJJMJ,123,23
+all,MJJMM,123,23
+all,MJMJJ,123,123
+all,MJMJM,123,123
+all,MJMMJ,123,123
+all,MJMMM,123,123
+all,MMJJJ,123,123
+all,MMJJM,123,123
+all,MMJMJ,123,123
+all,MMJMM,123,123
+all,MMMJJ,123,123
+all,MMMJM,123,123
+all,MMMMJ,123,123
+all,MMMMM,123,123

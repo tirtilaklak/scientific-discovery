@@ -1,0 +1,13 @@
+goal,rule,order,sum_queries,assignments,average,maximum
+leaders,adaptive,,0,32,0.0,0
+leaders,best_fixed,12345,0,32,0.0,0
+leaders,most_disputes,12354,0,32,0.0,0
+leaders,chronological,12345,0,32,0.0,0
+within,adaptive,,56,32,1.75,3
+within,best_fixed,21345,56,32,1.75,3
+within,most_disputes,12354,72,32,2.25,3
+within,chronological,12345,72,32,2.25,3
+all,adaptive,,88,32,2.75,3
+all,best_fixed,12345,88,32,2.75,3
+all,most_disputes,12354,88,32,2.75,3
+all,chronological,12345,88,32,2.75,3

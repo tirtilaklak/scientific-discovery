@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Check the decision analysis
+        run: python -B followup/decision/check.py
       - name: Check release identity and install PDF reader
         run: |
           set -euo pipefail
