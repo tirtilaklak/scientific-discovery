@@ -1,0 +1,13 @@
+effort,left,right,left_min,left_max,leader,margin,target,all_agreed,target_min,uniform_min
+low,gpt-5.4,gpt-5.5,-4,3,open,,,,,
+low,gpt-5.4,gpt-5.6-sol,-12,-5,gpt-5.6-sol,5,105,193,47,87
+low,gpt-5.5,gpt-5.6-sol,-15,-1,gpt-5.6-sol,1,101,186,96,177
+medium,gpt-5.4,gpt-5.5,-8,-3,gpt-5.5,3,103,195,65,123
+medium,gpt-5.4,gpt-5.6-sol,-33,-22,gpt-5.6-sol,22,122,189,15,23
+medium,gpt-5.5,gpt-5.6-sol,-27,-17,gpt-5.6-sol,17,117,190,18,30
+high,gpt-5.4,gpt-5.5,-6,0,open,,,,,
+high,gpt-5.4,gpt-5.6-sol,-41,-34,gpt-5.6-sol,34,134,193,10,15
+high,gpt-5.5,gpt-5.6-sol,-38,-31,gpt-5.6-sol,31,131,193,11,17
+xhigh,gpt-5.4,gpt-5.5,-15,-4,gpt-5.5,4,104,189,55,99
+xhigh,gpt-5.4,gpt-5.6-sol,-30,-21,gpt-5.6-sol,21,121,191,15,25
+xhigh,gpt-5.5,gpt-5.6-sol,-22,-10,gpt-5.6-sol,10,110,188,28,48

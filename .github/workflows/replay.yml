@@ -18,6 +18,10 @@ jobs:
           python -B followup/experiment/test_reference.py
       - name: Check the decision analysis
         run: python -B followup/decision/check.py
+      - name: Verify agreement audit
+        run: |
+          python3 -BO followup/agreement-audit/audit.py
+          python3 -BO followup/agreement-audit/test_audit.py
       - name: Check release identity and install PDF reader
         run: |
           set -euo pipefail

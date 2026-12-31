@@ -8,6 +8,8 @@
 
 **[Field study for physicists](https://sciencetostartup.com/research/tools/field-review/physics/)** If you work in magnetic resonance or quantum sensing, grade two masked reports against the original rubric. Expect about 2,000 words plus instructions. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
+**[How many agreed grades should a lab check?](followup/agreement-audit/)** One changed grade could erase the narrowest Ramsey lead. To have a 95% chance of finding a single adverse change in a fixed random sample, check at least 96 of the 101 grades that could hurt the leader.
+
 **[Check a separate sample of 26 Ramsey reports](followup/second-sample/)** Two physicists can examine 13 potentially decisive agreements and 13 controls. The controls match checkpoint and effort, but the models differ. The original volunteer study stays separate. [Record your own calculation before comparing counts](followup/replay/).
 
 **[Try the three-case study](https://sciencetostartup.com/research/tools/review-study/science/)** Which model, if either, is ahead? Adults can volunteer once, before reading the solution. Sharing answers is optional. [Study plan](followup/experiment/protocol.md)
