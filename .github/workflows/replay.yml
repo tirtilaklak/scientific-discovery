@@ -18,6 +18,10 @@ jobs:
           python -B followup/experiment/test_reference.py
       - name: Check the decision analysis
         run: python -B followup/decision/check.py
+      - name: Verify physics grades
+        run: |
+          python3 -BO followup/physics-grades/check.py
+          python3 -BO followup/physics-grades/grid.py
       - name: Verify agreement audit
         run: |
           python3 -BO followup/agreement-audit/audit.py

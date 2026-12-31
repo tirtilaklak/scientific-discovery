@@ -1,0 +1,9 @@
+# Does the ranking depend on who grades which questions?
+
+Musa Emin Ozdem · ScienceToStartup · 30 December 2026 Pacific time
+
+An exploratory check using published scores only. Before recording this plan we read Chevalier et al. (2024), Tables 1, 2, 5 and 6, inspected the public grade file and saw the matching physics order. We saw a different ordering in the life science column. This plan has no external timestamp. We have no new reviews of Ramsey reports.
+
+* Use all four tutors in both Tables 5 and 6. Use the 174 physics questions in Table 1 for the main comparison. Check all five domain columns separately as a sensitivity test. Give each question equal weight. Treat a printed percentage as its stated value plus or minus 0.05 percentage points. Permit any score in [0, 100]. This conservative relaxation avoids guessing whether the underlying grades were rounded, averaged or restricted to a grid.
+* Compare using either published column for the whole domain with using the human column for a subset of questions. Use the same subset for every model. For every pair and number of switches, calculate the sharp extremes over all question scores compatible with the two published means per model. Reverse the starting panel and repeat. Report how many pairwise leads remain guaranteed when a reader delegates seven or 26 questions, along with the first count at which a strict lead could be lost. Include the complete range. Verify small examples by exhaustive enumeration.
+* Check how sensitive the comparison is to treating the means as exact. Treat the two tables as hypothetical grading schedules. If the answers or runs differ, grade differences and response differences cannot be separated. Do not estimate an actual reversal rate. Audit the announced grade file separately for matching columns, malformed records and agreement with the claims one could make from the tables. Do not redistribute answer text, reviewer details or individual grades.
