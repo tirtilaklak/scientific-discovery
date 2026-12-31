@@ -4,6 +4,8 @@
 
 **Musa Emin Ozdem · ScienceToStartup · Scientific Discovery · 28 December 2026**
 
+[NIH contributors to the paper](CREDITS.md)
+
 **[Field study for physicists](https://sciencetostartup.com/research/tools/field-review/physics/)** If you work in magnetic resonance or quantum sensing, grade two masked reports against the original rubric. Expect about 2,000 words plus instructions. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
 **[Check a separate sample of 26 Ramsey reports](followup/second-sample/)** Two physicists can examine 13 potentially decisive agreements and 13 controls. The controls match checkpoint and effort, but the models differ. The original volunteer study stays separate. [Record your own calculation before comparing counts](followup/replay/).

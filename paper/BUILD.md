@@ -42,6 +42,6 @@ For a new retrieval use the [full repository instructions](https://github.com/ti
 
 ## Versions and credit
 
-The [first analysis](https://github.com/tirtilaklak/scientific-discovery/tree/v1.0.0), [report 1.1](https://doi.org/10.5281/zenodo.25706643) and [report 2.0](https://doi.org/10.5281/zenodo.25707672) retain their identifiers. The review of 1.1 preceded the additional analyses in reports 2.0 and 2.1. The correction notice and AI contributions are on page 11.
+The [first analysis](https://github.com/tirtilaklak/scientific-discovery/tree/v1.0.0), [report 1.1](https://doi.org/10.5281/zenodo.25706643) and [report 2.0](https://doi.org/10.5281/zenodo.25707672) retain their identifiers. The review of 1.1 preceded the additional analyses in reports 2.0 and 2.1. Page 11 has the correction notice and contribution statement. Pages 18–20 list the individual credits.
 
 Takuya Isogawa, Ryotaro Okabe, Nutdech Phadetsuwannukun, Mingda Li and Paola Cappellaro supplied the [original records](https://github.com/takuyaisogawa/nv-autonomous-experiments/tree/6457379759c93a11527b83b5a5ef9f0ad97775e9). The ledger selects three paired models, joins published scores and recodes verdicts. Credit their [paper](https://arxiv.org/abs/2607.25145v1) separately. The paper, documentation and derived data use CC BY 4.0. Software uses the MIT License. See LICENSE at the archive root.

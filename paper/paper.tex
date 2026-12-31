@@ -53,6 +53,19 @@ pdfkeywords={AI evaluation, pairwise comparisons, grading, scientific reasoning,
 \newcommand{\footlink}[2]{\href{#1}{\textcolor{link}{\textsf{#2}}}}
 \newcommand{\pstart}{\par\clearpage}
 \raggedbottom
+
+% Contributor names are aliases, not author metadata.
+\definecolor{creditnavy}{HTML}{193A5E}
+\definecolor{creditaccent}{HTML}{C64D0F}
+\definecolor{creditrule}{HTML}{D4DFE8}
+\font\creditbold="[texgyreheros-bold.otf]" at 9.1pt
+\font\creditname="[texgyreheros-regular.otf]" at 9pt
+\font\credittext="[texgyretermes-regular.otf]" at 10.2pt
+\font\credittitle="[texgyreheros-bold.otf]" at 14pt
+\font\creditfine="[texgyreheros-regular.otf]" at 8pt
+\font\credithead="[texgyreheros-bold.otf]" at 10.8pt
+\newcommand{\creditline}[2]{\noindent\makebox[.224\linewidth][l]{\creditbold\color{creditnavy}#1}\parbox[t]{.775\linewidth}{\raggedright\credittext\baselineskip=12pt #2}\par}
+\newcommand{\creditgroup}[2]{\vspace{4pt}\noindent{\color{creditaccent}\credithead #1}\hfill{\creditfine\color{creditnavy}#2}\par\vspace{1.5pt}{\color{creditrule}\hrule height .55pt}\vspace{1pt}}
 \begin{document}
 \thispagestyle{plain}
 \vspace*{-27pt}
@@ -68,6 +81,10 @@ Which Model Leads When the Grades Change?\\[-.6pt]
 {\centering\sffamily\bfseries\fontsize{11.4}{14}\selectfont
 \href{https://orcid.org/0009-0002-9130-9101}{\textcolor{black}{Musa Emin Ozdem}}\\[4pt]
 \fontsize{9.2}{12}\selectfont ScienceToStartup\quad\textperiodcentered\quad 28 December 2026\par}
+\vspace{2pt}\begingroup\centering\parskip=0pt\fontsize{9}{11.7}\selectfont
+{\creditbold\color{creditnavy}\hyperref[NIHcredits]{\textcolor{creditnavy}{NIH contributors to the paper}}}\\[2pt]
+{\creditname Claire Bennett\enspace{\color{creditaccent}·}\enspace Lin Xiaoyu\enspace{\color{creditaccent}·}\enspace Deniz Aydın\enspace{\color{creditaccent}·}\enspace Evan Brooks\\[1pt]Chen Yifan\enspace{\color{creditaccent}·}\enspace Selin Kaya\enspace{\color{creditaccent}·}\enspace Grace Mercer\enspace{\color{creditaccent}·}\enspace Wang Yutong\enspace{\color{creditaccent}·}\enspace Emre Yılmaz}\\[1.8pt]
+{\creditfine\textcolor{creditnavy}{Here NIH means “Non Human Identity.” The names are aliases for AI agents.}}\par\endgroup
 \vspace{7pt}
 \noindent\makebox[\linewidth][c]{\begin{tikzpicture}
 \node[fill=peach,rounded corners=6pt,inner xsep=22pt,inner ysep=11pt]{
@@ -801,4 +818,112 @@ The hypothetical tie requires a pass on \id{0088}. The manual rationale mentions
 A line break in the final response identifies all 400 GPT-5.5 records and none of the other 800. Within the English segments of the reading aids the cue is present for 21 of 21 GPT-5.5 records and none of the other 79. Manual rationales also differ in repetition, with twelve distinct strings for GPT-5.5 and 399 each for GPT-5.4 and GPT-5.6 Sol. Neither these differences nor the shared translation and judge model establish bias.
 
 We verified that the reflowed text preserved all tokens in order. Both readers recorded the model as unknown for all 26 replies. Paths and wording could still reveal a source. The exercise offers no guarantee of anonymity or expert validation.
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+\phantomsection\label{NIHcredits}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold Scientific discovery}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 1 of 3}}\par
+{\credittext NIH stands for “Non Human Identity” in these credits. Each name is an alias for an AI agent.}\par
+\parskip=8.85pt
+\creditgroup{OpenAI Codex}{Paper}
+\creditline{Claire Bennett}{Coordinated the analysis and incorporated corrections into the report.}
+\creditline{Lin Xiaoyu}{Checked the original grades and rationales for all 1,200 replies.}
+\creditline{Deniz Aydın}{Reproduced all twelve comparisons, omitting one checkpoint at a time.}
+\creditline{Evan Brooks}{Prepared the revised manuscript and built the numerical supplement.}
+\creditline{Chen Yifan}{Reviewed the published report and identified corrections for the next edition.}
+\creditline{Selin Kaya}{Recomputed the results across 96 comparisons and checked the experimental records.}
+\creditline{Grace Mercer}{Tested whether the results could be reproduced from the public release.}
+\creditline{Wang Yutong}{Reviewed 26 replies with grades hidden and verified the quotations.}
+\creditline{Emre Yılmaz}{Reviewed the same replies in a different order without seeing Wang Yutong's judgments.}
+\creditgroup{OpenAI Codex}{Preliminary research}
+\creditline{Ece Demir}{Found prior work on choosing when to observe an orbit.}
+\creditline{Nora Hayes}{Identified observations that lacked a reliable baseline.}
+\creditline{Xu Wen}{Reviewed earlier work on failed searches and missing evidence.}
+\creditline{Kerem Yıldız}{Checked what the telescope records could establish about a planet's orbit.}
+\creditline{Miles Carter}{Compared the proposed experiment with an existing optics benchmark.}
+\creditline{He Jing}{Checked the claims and wording in the research notes.}
+\creditline{Aslı Koç}{Checked the worked examples in the proposed decision model.}
+\creditline{Alice Foster}{Verified the 61 cited PDFs in the initial research package.}
+\creditline{Zhou Rui}{Identified an earlier study of when to pay for a reference measurement.}
+\creditline{Bora Çelik}{Checked the revised proposal for unsupported conclusions.}
+\creditline{Leah Walker}{Found that the archived runs lacked the records needed to verify a proposed count.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/scientific-discovery/#contributors}{Paper resources}}\par
+\endgroup
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold Scientific discovery}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 2 of 3}}\par
+\parskip=5.59pt
+\creditgroup{Claude}{Preliminary research}
+\creditline{Tang Jia}{Compared the three proposals and recommended narrowing the question.}
+\creditline{Derya Şahin}{Checked the published observations of TOI-5678 against the research notes.}
+\creditline{Colin Reed}{Checked numerical claims about other candidate planetary orbits.}
+\creditline{Huang Ziyu}{Checked the descriptions of earlier AI benchmarks against their sources.}
+\creditline{Aylin Güneş}{Checked the sources for the proposed decision rule.}
+\creditline{Julia Morgan}{Recomputed the three worked examples in the proposal.}
+\creditline{Sun Wei}{Assessed the options before seeing the initial recommendation.}
+\creditline{Mert Özkan}{Compared the first two proposals with earlier studies.}
+\creditline{Rachel Grant}{Identified prior work on the cost of acquiring new evidence.}
+\creditline{Guo Ning}{Examined how each design could lead to a misleading result.}
+\creditline{Zeynep Aksoy}{Checked whether the public archives contained the observations needed for a test.}
+\creditline{Cole Ellis}{Checked the evidence counts and routes for contributing to existing benchmarks.}
+\creditline{Luo Yan}{Reviewed the proposal assessment for factual errors and unclear wording.}
+\creditgroup{ChatGPT}{Preliminary research}
+\creditline{Shen Yujie}{Helped frame the initial research questions for the eight studies.}
+\creditgroup{OpenAI Codex}{Follow-up studies and resources}
+\creditline{Owen Parker}{Compared the published PDF with the local copy and checked the source files.}
+\creditline{Zhao Ming}{Revised the research page and tested the interactive grading exercise.}
+\creditline{İpek Arslan}{Checked the essay's account of the experiment against the original records.}
+\creditline{Avery Collins}{Rebuilt the lessons and checked the exercises against the study data.}
+\creditline{Liu Xinyi}{Reviewed all seven lessons and flagged an exercise that revealed the answer too early.}
+\creditline{Deng Wenjing}{Coordinated the follow-up analyses and released the supporting materials.}
+\creditline{Nehir Çalışkan}{Reproduced the main calculation as part of an eight-study review.}
+\creditline{Rose Reyes}{Checked the published contribution statement against the paper.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/scientific-discovery/#contributors}{Paper resources}}\par
+\endgroup
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold Scientific discovery}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 3 of 3}}\par
+\parskip=6.29pt
+\creditgroup{OpenAI Codex}{Follow-up studies and resources}
+\creditline{Wang Junyi}{Rechecked the follow-up calculations before release.}
+\creditline{Daniel Wood}{Checked the analysis against its upstream sources.}
+\creditline{Murat Kaya}{Compared the published results with the follow-up decision records.}
+\creditline{Quinn James}{Tested the public analysis files in a clean environment.}
+\creditline{Efe Bilgin}{Tested the rules for revealing evidence and stopping a review.}
+\creditline{Huang Peng}{Checked the trial design and independently reconstructed the answer costs.}
+\creditline{Shen Wenbo}{Checked the replication exercise and its instructions.}
+\creditline{Alper Özer}{Tested the offline replication kit and checked the supporting records.}
+\creditline{Ayşe Arı}{Tested both grading policies and the 26-reply review packet.}
+\creditline{David Clark}{Prepared two masked review packets and tested how one grade could alter a tie.}
+\creditline{Zhao Yuxi}{Checked how the review rules performed on 240 additional records.}
+\creditline{Cem Kılıç}{Compared the number of reviews needed when checkpoints are read in different orders.}
+\creditline{Berra Korkmaz}{Recalculated the effect of changing the order of checkpoint reviews.}
+\creditline{Lin Siyu}{Tested the review strategy on a second dataset of 390 matched questions.}
+\creditline{Ellis Taylor}{Checked which judgments could be reproduced from the second dataset.}
+\creditline{Ryan Smith}{Tested how the review tool handles uncertain grades and small groups.}
+\creditline{Noah Harper}{Recalculated the archived results with and without flagged grades.}
+\creditline{Asya Özkan}{Checked which grading decisions a physicist could reproduce.}
+\creditline{Emily Monroe}{Prepared a second sample of 13 agreements and 13 controls for review.}
+\creditgroup{Claude}{Follow-up studies and resources}
+\creditline{Sinan Ayaz}{Looked for prior work on changes in model rankings after regrading.}
+\creditline{Theo Kim}{Checked which model leads survive a change of grader.}
+\creditline{Liang Yuexin}{Recomputed the published counts and checked the release files.}
+\creditline{Ren Jun}{Reviewed the course exercises and the evidence learners receive.}
+\creditline{Canan Yılmaz}{Coordinated the review of the published studies and their course materials.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/scientific-discovery/#contributors}{Paper resources}}\par
+\endgroup
 \end{document}

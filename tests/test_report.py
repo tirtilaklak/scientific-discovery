@@ -16,7 +16,10 @@ def plain(s):
 
 pdf=subprocess.check_output(['pdftotext','-layout',str(P/'paper.pdf'),'-']).decode()
 pages=[plain(p) for p in pdf.split('\f') if p.strip()]
-check(len(pages)==17,'expected 17 pages')
+check(len(pages)==20,'expected 17 pages and 3 credit pages')
+check(all('NIH contributors to the paper' in page for page in pages[17:]), 'credit pages')
+check('Ece Demir' in pages[17] and 'Luo Yan' in pages[18] and 'Canan Yılmaz' in pages[19],
+      'contributor list')
 text=(P/'paper.tex').read_text()
 for kind,numbers in [('figure',[1,5,7,8,15]),('table',[3,6,9,13,14,15,16,17])]:
     openings=re.findall(r'\\captionof\{'+kind+r'\}\{([^{}\\$~]+)',text)
@@ -41,4 +44,4 @@ check('primary' in pages[0] and 'sensitivity analysis' in pages[0] and
       'policy and conditional tie')
 check('masked AI readings' in pages[16] and 'unresolved' in pages[16] and
       'same AI model family' in pages[10], 'reader disclosure')
-print('Verified 17 pages, 13 caption openings, 5 descriptions, abstract and DOI.')
+print('Verified 20 pages, 13 caption openings, 5 descriptions, abstract and DOI.')
