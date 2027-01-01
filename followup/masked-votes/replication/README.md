@@ -80,4 +80,4 @@ Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculat
 
 ### Calculator correction
 
-A negative sign could disappear when the old calculator read the last integer on line 28064. The revised parser preserves the sign and rejects ambiguous endings. A replay against the pinned source still gives seven for both answers. The comparison of preferences does not use that parser.
+A negative sign could disappear when the old calculator read the last integer on line 28064. The revised parser preserves the sign and rejects the tested fractional and arithmetic endings. It is specific to these two answers. A replay against the pinned source still gives seven for both answers. The comparison of preferences does not use that parser.

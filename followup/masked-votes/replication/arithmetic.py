@@ -38,7 +38,7 @@ def extract(i,a,b):
         # or reinterpret a fractional answer as its denominator.
         def number(s):
             m = re.search(r'(?:^|\s|=)(?:\*\*)?([+−-]?\d+)(?:\*\*)?\.?\s*$', s)
-            require(m and not re.search(r'[-+−/.]\s*$', s[:m.start()]),
+            require(m and not re.search(r'[-+−/.*×÷^%·]\s*$', s[:m.start()]),
                     'ambiguous last value')
             return int(m[1].replace('−', '-'))
         return tuple(number(s) for s in (a,b))

@@ -23,6 +23,8 @@ for line, left, ties, right, sign, _ in refs:
     if (left, ties, right, sign) not in ((3, 0, 0, -1), (0, 0, 3, 1)):
         raise ValueError("Expected three retained scores in one direction")
     group = "first split" if a != c else "reversal only" if a != b or c != d else "stable"
+    if group == "stable" and a == 0:
+        raise ValueError("An all-tie row cannot count as a strict choice")
     buckets[group].append((line, a == -sign, c == -sign))
 splits, extra, stable = buckets.values()
 if ([r[0] for r in splits] != [26457, 27781, 30264] or [r[0] for r in extra] != [29459]
