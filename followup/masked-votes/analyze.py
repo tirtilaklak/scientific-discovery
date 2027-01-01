@@ -27,6 +27,7 @@ def rate(a, b):
 def health_data(cache):
     aliases, eligible, prompts, ids, completions, rubrics = [set() for _ in range(6)]
     text = defaultdict(list)
+    by_completion = {}
     panels = Counter()
     for line in read("medical", cache).splitlines():
         row = json.loads(line)
@@ -38,6 +39,8 @@ def health_data(cache):
         uid = row["prompt_id"], row["completion_id"], row["rubric"]
         check(uid not in ids, "Duplicate criterion record")
         ids.add(uid)
+        prior = by_completion.setdefault(row["completion_id"], row["prompt_id"])
+        check(prior == row["prompt_id"], "Completion ID is reused across different prompts")
         messages = tuple((m["role"], m["content"]) for m in row["prompt"])
         text[messages, row["completion"], row["rubric"]].append(n)
         rubrics.add((row["category"], row["rubric"]))
@@ -256,6 +259,10 @@ def draw_counts(margins):
 
 
 def describe_draws(margins, stats):
+    if not stats["machine"]:
+        # Without an initial leader there is no defined reversal or first loss.
+        return dict(first_loss=None, first_reversal=None, most_likely_loss=None,
+                    seven=None, twenty_six=None, starting_tie=True)
     draws = draw_counts(margins)
 
     def counts(k):
@@ -276,8 +283,8 @@ def describe_draws(margins, stats):
         first_loss=counts(erase) if erase else None,
         first_reversal=counts(reverse) if reverse else None,
         most_likely_loss=counts(best),
-        seven=counts(7),
-        twenty_six=counts(26),
+        seven=counts(7) if len(margins) >= 7 else None,
+        twenty_six=counts(26) if len(margins) >= 26 else None,
     )
 
 

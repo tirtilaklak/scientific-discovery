@@ -52,6 +52,28 @@ class Tests(unittest.TestCase):
                     min((k for k, v in all_margins if direction * v < 0), default=None),
                 )
 
+    def test_draw_report_without_a_lead_or_enough_rows(self):
+        from analyze import describe_draws
+        margins = [(1, 1), (-1, 1)]
+        result = describe_draws(margins, changed(margins))
+        self.assertTrue(result["starting_tie"])
+        self.assertIsNone(result["first_loss"])
+        m = [(1, -1)]
+        result = describe_draws(m, changed(m))
+        self.assertIsNone(result["seven"])
+        self.assertIsNone(result["twenty_six"])
+        self.assertEqual(result["first_reversal"]["questions"], 1)
+
+    def test_completion_identity(self):
+        import analyze
+        from unittest.mock import patch
+        rows = [dict(prompt_id=i, completion_id=1, rubric="r", category="example",
+                     prompt=[], completion=str(i), anonymized_physician_ids=["x","y","z"],
+                     binary_labels=[True,False,True]) for i in (1,2)]
+        with patch.object(analyze,"read",return_value="\n".join(map(json.dumps,rows))):
+            with self.assertRaisesRegex(ValueError, "Completion ID is reused"):
+                analyze.health_data(None)
+
     def test_uniform_draws(self):
         # Count target cases directly by the differing grades among the 66 paired questions.
         draws = json.loads((ROOT / "draws.json").read_bytes())
