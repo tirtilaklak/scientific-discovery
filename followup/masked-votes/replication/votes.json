@@ -1,0 +1,48 @@
+{
+  "all_cases": {
+    "cases": 40,
+    "scores": 120,
+    "distinct_annotations": 119,
+    "distinct_explanations": 119,
+    "repeated_annotation_within_pair": 1,
+    "equal_strength_and_direction": 19
+  },
+  "excluding_repeated": {
+    "questions": 39,
+    "strict_human_result": 39,
+    "all_votes_same_direction": 39,
+    "split_directions": 0,
+    "any_human_tie": 0,
+    "shared": 35,
+    "shared_strict": 35,
+    "shared_model_tie": 0,
+    "flagged": 4,
+    "matched_strict": 29,
+    "opposite": 6,
+    "opposite_all_three": 6,
+    "strict_against_unresolved": 0
+  },
+  "excluding_repeated_and_shared": {
+    "questions": 35,
+    "strict_human_result": 35,
+    "all_votes_same_direction": 35,
+    "split_directions": 0,
+    "any_human_tie": 0,
+    "shared": 31,
+    "shared_strict": 31,
+    "shared_model_tie": 0,
+    "flagged": 4,
+    "matched_strict": 28,
+    "opposite": 3,
+    "opposite_all_three": 3,
+    "strict_against_unresolved": 0
+  },
+  "opposite_cases": {
+    "cases": 6,
+    "scores": 18,
+    "distinct_annotations": 18,
+    "distinct_explanations": 18,
+    "repeated_annotation_within_pair": 0,
+    "equal_strength_and_direction": 1
+  }
+}

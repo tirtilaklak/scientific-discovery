@@ -1,0 +1,20 @@
+{
+  "training_single_turn_rows": 2342,
+  "training_distinct_triples": 1535,
+  "validation_single_turn_rows": 138,
+  "validation_distinct_triples": 135,
+  "shared_distinct_triples": 79,
+  "shared_validation_rows": 80,
+  "shared_identical_ordered_score_sets": 79,
+  "chosen_training_rows": 52,
+  "chosen_distinct_triples": 40,
+  "chosen_repeated_in_training": 11,
+  "chosen_conflicting_score_patterns": 0,
+  "chosen_shared_distinct_triples": 4,
+  "chosen_shared_identical_ordered_score_sets": 4,
+  "chosen_training_multiplicity": {
+    "1": 29,
+    "2": 10,
+    "3": 1
+  }
+}

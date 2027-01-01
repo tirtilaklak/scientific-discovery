@@ -1,0 +1,101 @@
+{
+  "sql": {
+    "train": 2342,
+    "valid": 138,
+    "unique_train": 1535,
+    "unique_valid": 135,
+    "valid_matched": 80,
+    "unique_matched": 79,
+    "identical_bytes": 80,
+    "valid_three_votes": 137,
+    "valid_three_votes_matched": 80
+  },
+  "each_row": {
+    "seven": {
+      "training_mode": -2,
+      "training_mode_count": 549,
+      "counts": {
+        "all": {
+          "total": 138,
+          "lookup_with_fallback": 88,
+          "mode_only": 25
+        },
+        "matched": {
+          "total": 80,
+          "lookup_with_fallback": 80,
+          "mode_only": 17
+        },
+        "unmatched": {
+          "total": 58,
+          "lookup_with_fallback": 8,
+          "mode_only": 8
+        }
+      }
+    },
+    "direction": {
+      "training_mode": 1,
+      "training_mode_count": 1162,
+      "counts": {
+        "all": {
+          "total": 138,
+          "lookup_with_fallback": 114,
+          "mode_only": 75
+        },
+        "matched": {
+          "total": 80,
+          "lookup_with_fallback": 80,
+          "mode_only": 41
+        },
+        "unmatched": {
+          "total": 58,
+          "lookup_with_fallback": 34,
+          "mode_only": 34
+        }
+      }
+    }
+  },
+  "first_per_triple": {
+    "seven": {
+      "training_mode": -2,
+      "training_mode_count": 549,
+      "counts": {
+        "all": {
+          "total": 135,
+          "lookup_with_fallback": 87,
+          "mode_only": 25
+        },
+        "matched": {
+          "total": 79,
+          "lookup_with_fallback": 79,
+          "mode_only": 17
+        },
+        "unmatched": {
+          "total": 56,
+          "lookup_with_fallback": 8,
+          "mode_only": 8
+        }
+      }
+    },
+    "direction": {
+      "training_mode": 1,
+      "training_mode_count": 1162,
+      "counts": {
+        "all": {
+          "total": 135,
+          "lookup_with_fallback": 113,
+          "mode_only": 75
+        },
+        "matched": {
+          "total": 79,
+          "lookup_with_fallback": 79,
+          "mode_only": 41
+        },
+        "unmatched": {
+          "total": 56,
+          "lookup_with_fallback": 34,
+          "mode_only": 34
+        }
+      }
+    }
+  }
+}

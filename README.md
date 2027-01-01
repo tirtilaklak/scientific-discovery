@@ -8,7 +8,15 @@
 
 **[Field study for physicists](https://sciencetostartup.com/research/tools/field-review/physics/)** If you work in magnetic resonance or quantum sensing, grade two masked reports against the original rubric. Expect about 2,000 words plus instructions. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
+If you have tried a related pilot or seen the answer key, skip the volunteer study. Independent adults may try one field study once, without help. Sharing is optional. The study is unpaid and entries close at the end of 31 January 2027 UTC. Labs can [run the full masked comparison](https://sciencetostartup.com/research/tools/field-review/replicate/#physics-lab) separately.
+
 **[Can two graders agree on a ranking and still reverse a lead?](followup/physics-grades/)** Across 174 physics questions, archived TutorEval human and GPT-4 averages rank four tutors in the same order. Under the stated assumptions, replacing GPT-4 grades with human grades on eight questions could reverse one lead. For eight questions drawn uniformly without replacement, the chance of losing a lead is below 0.086% if the schedules are fixed and every question counts equally. The tables cannot show whether a reversal occurred or whether both graders saw the same answers.
+
+**[What would a reviewer miss by checking only disagreements?](followup/masked-votes/results.md)** On 94 of 105 MT-Bench STEM answer pairs, Sol and Terra chose the same answer in both orders. Archived votes favored the other answer on 14 of those 94 and tied on 12. Eleven of the 14 opposite choices came from a single voter each.
+
+**[What changes with three recorded ratings?](followup/masked-votes/replication/)** We tried 40 new math and physics questions from HelpSteer3. All three retained human scores favored the other answer on six of 36 stable agreements. One preferred answer failed two of three equations. Separately, 144 of the archive’s 245 STEM validation rows appear verbatim in training. [Check the split and the smallest repair](followup/masked-votes/replication/split.md).
+
+**[Can two graders give the same lead and still disagree?](followup/masked-votes/)** GPT-4 and human reviewers both gave GPT-3.5 Turbo 16 more wins than Vicuna on 66 matched MT-Bench questions. Switching to the human judgments on 14 questions can reverse that lead. Only 12 of the 77 trillion possible groups of 14 do so. These assistant preferences come from a separate archive.
 
 **[How many agreed grades should a lab check?](followup/agreement-audit/)** One changed grade could erase the narrowest Ramsey lead. To have a 95% chance of finding a single adverse change in a fixed random sample, check at least 96 of the 101 grades that could hurt the leader.
 

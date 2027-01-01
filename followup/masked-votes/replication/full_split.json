@@ -1,0 +1,26 @@
+{
+  "all": {
+    "train": 4673,
+    "unique_train": 3032,
+    "validation": 245,
+    "unique_validation": 239,
+    "shared_rows": 144,
+    "unique_shared": 141
+  },
+  "single": {
+    "train": 2342,
+    "unique_train": 1535,
+    "validation": 138,
+    "unique_validation": 135,
+    "shared_rows": 80,
+    "unique_shared": 79
+  },
+  "longer": {
+    "train": 2331,
+    "unique_train": 1497,
+    "validation": 107,
+    "unique_validation": 104,
+    "shared_rows": 64,
+    "unique_shared": 62
+  }
+}

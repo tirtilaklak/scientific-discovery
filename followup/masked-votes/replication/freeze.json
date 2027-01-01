@@ -1,0 +1,30 @@
+{
+  "selection": {
+    "training_rows": 38459,
+    "stem": 4673,
+    "single_turn_three_votes": 2267,
+    "topic_hit": 576,
+    "bounded_length": 277,
+    "passed_exclusion_terms": 106,
+    "first_matching_question": 70,
+    "chosen": 40
+  },
+  "packet_sha256": {
+    "arc-1-a": "9feb8c06c55e33c456a7bcb048ca604d61a67d521ad0fe1c58b0e21171baba70",
+    "arc-1-b": "3d7ea2629f44d368bfe6511cbca3b5a677340abe33564ca73849bb5477de6403",
+    "arc-2-a": "eb08c20b52ac4a74da6af981f559442ec70e9423fdf36b8b215d995958cd5dc5",
+    "arc-2-b": "9987d48186f632089bd327f88e48c216a3e984bdf28ea018f0bc76faf658af58",
+    "arc-3-a": "82a9e973395e366c52093a5ff68713f784eeb487c0026649e36702d11b3f9c63",
+    "arc-3-b": "e992dc89806c9b2f4cb69bc820b462606fbca5c38fac9d74386b3e2f538981b9",
+    "arc-4-a": "bb0f85b4e4c8634d0a1521f4ad9cff4c5c151e660351c44c82279c66dd212a9c",
+    "arc-4-b": "a5e69c50cf2f677c171fa2fd5b559eaa0ab1cd25f726a850d6e65be4ae9e2a69",
+    "arc-5-a": "02eec1c62b0b681f583be8a8a8c7d20b434baa6350e7e6684e54edf6a9052231",
+    "arc-5-b": "68fa0991f907861cf58efb9a16b652bbe9ed0d311f94c36f7e4fbd7150caa0dd",
+    "arc-6-a": "7816dd4ecce7278932e783c9624d7f87c126a57fdc2625f9b43faba9d0201cfb",
+    "arc-6-b": "66c5241e7f44b993b305d9b9e8807b3a63526e46dd13b761776a418ca9793785",
+    "arc-7-a": "9ed08626778bb602efd07f40cd756ca67770a0da7f0780483326519c8981239e",
+    "arc-7-b": "e11cf2c674734aeb3f8083cc4110c8d80007ede90efd1bfa3f781866a2f75d96",
+    "arc-8-a": "9a70c885608662c5b3fa66986e959184ed77e0fd0c25e1efa588d5a8d3b94b6b",
+    "arc-8-b": "9f1bb8da9368c8d22dd8d04cc0f61c72ce1f81719557654ab13c857c976f67e5"
+  }
+}

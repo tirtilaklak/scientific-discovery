@@ -1,0 +1,9 @@
+# How much can a lookup recover?
+
+This is a secondary analysis of published file assignments. While checking for repeated questions we saw 80 of 138 single-turn STEM validation rows with exact matches in training. The 79 shared, distinct question and answer triples had identical sets of ordered score vectors. Those counts and the 40-question panel's reference labels were known before writing this document. We then chose the diagnostic below, before calculating its performance.
+
+Include every single-turn STEM item in the two preference files, even those outside the 40-question exercise. Compare decoded text with the question, first answer and second answer in source order. Use exact equality, without trimming or case folding. Keep two units of analysis. The first counts every validation row and the second keeps just the earliest validation appearance per distinct triple. Report the numbers seen and unseen in training.
+
+Try a table lookup that copies the overall preference stored on the earliest matching training row. With no match, use the most frequent preference in all single-turn STEM training rows. Resolve any frequency tie by the smaller numerical label. Compare the lookup with always choosing the training mode. Run twice. Once predict the exact seven-point label. Separately, collapse labels to their signs before counting the mode and predicting the direction. For each target show success on all rows, on matched rows only and on unmatched rows only. Report the pure lookup's abstention count and accuracy where it answers.
+
+This check measures what a table could recover from two published files. It cannot show that any actual model used the records, explain why a record appears more than once, or estimate the change in a trained model's score after rebuilding a split. Keep the check separate from the blinded model comparison.

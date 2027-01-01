@@ -1,0 +1,392 @@
+{
+  "opposite_panels": [
+    [
+      1,
+      0,
+      0,
+      11
+    ],
+    [
+      1,
+      0,
+      1,
+      2
+    ],
+    [
+      2,
+      0,
+      0,
+      1
+    ]
+  ],
+  "pairing_columns": [
+    "flagged",
+    "missed_opposite",
+    "missed_tie",
+    "missed_opposite_one_voter",
+    "ways"
+  ],
+  "panel_columns": [
+    "for_human_winner",
+    "for_model_winner",
+    "tie",
+    "pairs"
+  ],
+  "questions": {
+    "Bridge design": {
+      "flags": 0,
+      "opposite": 0,
+      "pairings": [
+        [
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      "pairs": 12,
+      "ties": 2
+    },
+    "Chemical reaction": {
+      "flags": 0,
+      "opposite": 2,
+      "pairings": [
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "pairs": 10,
+      "ties": 1
+    },
+    "Heat transfer": {
+      "flags": 1,
+      "opposite": 3,
+      "pairings": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pairs": 12,
+      "ties": 1
+    },
+    "Machine learning": {
+      "flags": 2,
+      "opposite": 0,
+      "pairings": [
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "pairs": 12,
+      "ties": 0
+    },
+    "Molecular biology": {
+      "flags": 1,
+      "opposite": 1,
+      "pairings": [
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pairs": 7,
+      "ties": 0
+    },
+    "Photosynthesis": {
+      "flags": 0,
+      "opposite": 1,
+      "pairings": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pairs": 10,
+      "ties": 3
+    },
+    "Satellite motion": {
+      "flags": 4,
+      "opposite": 0,
+      "pairings": [
+        [
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "pairs": 12,
+      "ties": 2
+    },
+    "Settlement and agriculture": {
+      "flags": 1,
+      "opposite": 4,
+      "pairings": [
+        [
+          0,
+          1,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "pairs": 11,
+      "ties": 0
+    },
+    "Solar water heating": {
+      "flags": 1,
+      "opposite": 2,
+      "pairings": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "pairs": 10,
+      "ties": 1
+    },
+    "Superposition": {
+      "flags": 1,
+      "opposite": 1,
+      "pairings": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "pairs": 9,
+      "ties": 2
+    }
+  },
+  "summary": {
+    "agreements_only": {
+      "missed_differences": [
+        4,
+        13
+      ],
+      "missed_opposite": [
+        2,
+        8
+      ],
+      "missed_opposite_one_voter": [
+        2,
+        5
+      ],
+      "missed_ties": [
+        1,
+        8
+      ],
+      "pairs": 30,
+      "selections": 110592
+    },
+    "all_pairs": {
+      "missed_differences": [
+        1,
+        13
+      ],
+      "missed_opposite": [
+        0,
+        8
+      ],
+      "missed_opposite_one_voter": [
+        0,
+        6
+      ],
+      "missed_ties": [
+        0,
+        8
+      ],
+      "pairs": 30,
+      "selections": 4390400
+    },
+    "questions_with_missed_difference": 9,
+    "questions_with_missed_opposite": 7
+  }
+}

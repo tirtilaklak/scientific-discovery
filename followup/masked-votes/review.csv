@@ -1,0 +1,17 @@
+scope,start,rule,pairs,review,initial_differences,caught,remaining,remaining_reference_ties,remaining_opposite,remaining_model_ties,random_expected_caught,random_at_least_pct
+STEM,Sol,first_orders_differ,105,6,31,3,28,13,15,0,1.77143,24.21362
+STEM,Sol,sol_changes,105,7,31,4,27,12,15,0,2.06667,11.22869
+STEM,Sol,terra_changes,105,4,31,1,30,14,16,0,1.18095,75.92948
+STEM,Sol,any_difference,105,11,31,5,26,12,14,0,3.24762,18.837
+STEM,Terra,first_orders_differ,105,6,32,4,28,13,15,0,1.82857,6.84189
+STEM,Terra,sol_changes,105,7,32,3,29,12,17,0,2.13333,36.17598
+STEM,Terra,terra_changes,105,4,32,2,30,14,16,0,1.21905,35.59511
+STEM,Terra,any_difference,105,11,32,6,26,12,14,0,3.35238,7.22772
+Physics,Sol,first_orders_differ,21,3,6,0,6,4,2,0,0.85714,100.0
+Physics,Sol,sol_changes,21,2,6,0,6,4,2,0,0.57143,100.0
+Physics,Sol,terra_changes,21,3,6,1,5,4,1,0,0.85714,65.78947
+Physics,Sol,any_difference,21,5,6,1,5,4,1,0,1.42857,85.24252
+Physics,Terra,first_orders_differ,21,3,9,3,6,4,2,0,1.28571,6.31579
+Physics,Terra,sol_changes,21,2,9,1,8,4,4,0,0.85714,68.57143
+Physics,Terra,terra_changes,21,3,9,2,7,4,3,0,1.28571,38.79699
+Physics,Terra,any_difference,21,5,9,4,5,4,1,0,2.14286,8.04954

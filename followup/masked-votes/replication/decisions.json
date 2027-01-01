@@ -1,0 +1,284 @@
+{
+  "columns": [
+    "sol_a",
+    "sol_b",
+    "terra_a",
+    "terra_b"
+  ],
+  "decisions": [
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  ],
+  "raw_sha256": {
+    "arc-1-a-sol.txt": "a0e144f614649846d25b653754cdc50970fe843442f2b12699b07da419164484",
+    "arc-1-a-terra.txt": "b7d87bad8eb0497384a8e77efcb3a103abd49ee6e735405efa8a27e593bd8fd6",
+    "arc-1-b-sol.txt": "cd9d7f60be381266fab8b1ff7487cddb91e9261fea42cf5d4306a5cf10f814c4",
+    "arc-1-b-terra.txt": "17ffe12448d53f97a44b6300ec61d3ba03750b1fbc55703ceaeff28f2640ce9d",
+    "arc-2-a-sol.txt": "7f0b682a11fee082989684836f493abea45d53dcc29dfc22e81b2af3b25a85df",
+    "arc-2-a-terra.txt": "458471162f7a613ce580244778afd9dbb36430730b5e44c71e9c3329d5d30464",
+    "arc-2-b-sol.txt": "452f324e13e3d7a5438ba438c8b7bf3b1aa0bcc4e5a47f38781ce5ea78d032db",
+    "arc-2-b-terra.txt": "fa6026a8fad9956301b4265638072c67b1261742711b8b05c826e5b4e4fcdb67",
+    "arc-3-a-sol.txt": "1c39b6ed89791e287c9cda94b0947b043099f0e332f17e4e50955193709a087c",
+    "arc-3-a-terra.txt": "0463e28fc11cdf9e4d0e198edf0d8e95ade16e5b7a7486d35fb36a1c9bbcd3d1",
+    "arc-3-b-sol.txt": "9dac3214fba35ddbe4c1cf353dfdfb5baec6a35ca112145df588bd63b827f5c7",
+    "arc-3-b-terra.txt": "15b9a4adb04448ac52511b9008e56d8130c2b5c02d65b7650b886aa1a7ddc5b9",
+    "arc-4-a-sol.txt": "f1c81c00eb928623a948fcaa1072f48a9b8de82a9da3738957b2c064c481694e",
+    "arc-4-a-terra.txt": "0c73dc7250f996282850382b50cf8957c1eecf1666db1f227dea65e6594b0ff7",
+    "arc-4-b-sol.txt": "ef78f4d823b02c338dfb0757ea037ee4340377f3ff0a0a648565e73df8d85782",
+    "arc-4-b-terra.txt": "bd6ddaecf3b1a159568ea138a190019e38054f296abd5bd71ceee6ce66f7d75e",
+    "arc-5-a-sol.txt": "ac517eafff037c162beaddebea7fc64a0c6dd58f82a80d818c41188455499c29",
+    "arc-5-a-terra.txt": "fcb0dcde1c7567e93103f10e1244d6eb93672d23f8b97c16660cde831306976a",
+    "arc-5-b-sol.txt": "540ed15ad04da78372fb5eac9554df8164d2d1601141fe70513946cc40243a96",
+    "arc-5-b-terra.txt": "bbea3e1029e36426a9820082ea4907029f74e140c16f4fdd20a6fbcb0a374c2d",
+    "arc-6-a-sol.txt": "ebf07fbd0c70e4ad20f2f382c970ab0a8ef435cb05de7c55fb2b14da63f5c8d4",
+    "arc-6-a-terra.txt": "8c474e61a2e9c965eefa99280fdcf10ff25851efbd58b849d85a92e1aa6f7c66",
+    "arc-6-b-sol.txt": "4858f06c8d575eddc602aecce6c8c5f43b690c4c560aec8018df7e05196cb479",
+    "arc-6-b-terra.txt": "707f4ca112ee648fa817e15e4d36c0ba4b607498f3e10fba87552a99382c05fe",
+    "arc-7-a-sol.txt": "acf1fbb5c3bc0663775c2ab00afbdfdced8e17e9d8543f69287b181cc8aeeb9d",
+    "arc-7-a-terra.txt": "1684bd950d95f4713a5f47eca8f1e8b3f43ff72ff803f85692b700fc14ab9617",
+    "arc-7-b-sol.txt": "5671942b6cd4991191f66b213fea10d4e855820676e2384f931784b620e4b353",
+    "arc-7-b-terra.txt": "22481c4c84183c25b640b4b03335c6bd5fd0cfdba14d0dc547d4c22a96b5d49c",
+    "arc-8-a-sol.txt": "c42896654cc2f2d7e7bdced42ebc27a86e285f01319fba7e3c9f34c2b8221a64",
+    "arc-8-a-terra.txt": "e643f0c7ac937050f71eadc40f01135f73602da7b097e3446e5cdc25fb17f3bc",
+    "arc-8-b-sol.txt": "5a69d87d307c1a667143a4015c997a6ab0b683abb16a9a42e36d84fca01bacca",
+    "arc-8-b-terra.txt": "64c43952d5f7b664314754ac02fc22d00745edcc371fa686f6308d64891cd6e9"
+  }
+}

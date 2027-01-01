@@ -1,0 +1,44 @@
+{
+  "single": {
+    "groups": 1566,
+    "original_validation_rows": 138,
+    "original_validation_contexts": 135,
+    "validation_rows_with_training_context": 82,
+    "shared_contexts": 81,
+    "unseen_contexts": 54,
+    "validation_rows_without_training_context": 56,
+    "fewest_moves": {
+      "moved_rows": 88,
+      "in_each_direction": 44,
+      "retained_validation_rows": 94,
+      "validation_contexts": 96
+    },
+    "unique_validation": {
+      "moved_rows": 172,
+      "in_each_direction": 86,
+      "retained_validation_rows": 52,
+      "validation_contexts": 138
+    }
+  },
+  "longer": {
+    "groups": 1523,
+    "original_validation_rows": 107,
+    "original_validation_contexts": 104,
+    "validation_rows_with_training_context": 64,
+    "shared_contexts": 62,
+    "unseen_contexts": 42,
+    "validation_rows_without_training_context": 43,
+    "fewest_moves": {
+      "moved_rows": 68,
+      "in_each_direction": 34,
+      "retained_validation_rows": 73,
+      "validation_contexts": 73
+    },
+    "unique_validation": {
+      "moved_rows": 132,
+      "in_each_direction": 66,
+      "retained_validation_rows": 41,
+      "validation_contexts": 107
+    }
+  }
+}

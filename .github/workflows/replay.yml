@@ -22,6 +22,12 @@ jobs:
         run: |
           python3 -BO followup/physics-grades/check.py
           python3 -BO followup/physics-grades/grid.py
+      - name: Check paired MT-Bench judgments and HealthBench vote counts
+        run: |
+          python3 -IBO followup/masked-votes/analyze.py
+          python3 -IBO followup/masked-votes/compare.py
+          python3 -IBO followup/masked-votes/test_votes.py
+          python3 -IBO followup/masked-votes/replication/test_replication.py
       - name: Verify agreement audit
         run: |
           python3 -BO followup/agreement-audit/audit.py
