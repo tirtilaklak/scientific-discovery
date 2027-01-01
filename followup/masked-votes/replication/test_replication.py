@@ -20,6 +20,13 @@ HERE = pack.HERE
 
 
 class Study(unittest.TestCase):
+    def test_signed_final_value(self):
+        self.assertEqual(arithmetic.extract(28064, "final -7", "final **7**."), (-7, 7))
+        self.assertEqual(arithmetic.extract(28064, "−7", "final +7"), (-7, 7))
+        for bad in ("7/7", "3.7", "final - 7", "final 1 / 7", "missing"):
+            with self.assertRaises(ValueError):
+                arithmetic.extract(28064, bad, "7")
+
     def test_replay(self):
         score.check()
         arithmetic.check()

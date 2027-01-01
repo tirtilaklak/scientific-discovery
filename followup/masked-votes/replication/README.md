@@ -2,6 +2,8 @@
 
 Musa Emin Ozdem · ScienceToStartup · 1 January 2027
 
+**[When two reviewers agree, what would a second pair say?](two-panels/)** Two other people chose the opposite answer on 10 of 221 mathematics comparisons. The question they were asked mattered.
+
 A lab has time to review four of 40 answer pairs. If it sends only the cases where its automated judges disagree, what goes unchecked?
 
 GPT-6.2 Sol and GPT-6.1 Terra each compared the answers twice, once in each order. On **36 of 40 pairs** they picked the same answer all four times. On six of those 36, **all three published human scores favored the other answer**. Checking the four flagged pairs would miss all six.
@@ -59,3 +61,23 @@ Four selected training records also appear in the validation file. Dropping thos
 [Plan](plan.md) · [Counts](summary.json) · [Vote quality](votes.json) · [Split analysis](split.md) · [Run the checks](replay.md)
 
 For a separate replication, choose a new set of questions before looking at any ratings. Keep a case with a checkable answer even when the automated judges agree. Record whether each reviewer favors one answer and whether each answer passes the check as two separate judgments. Report the cases where those decisions diverge.
+
+## What did a second presentation add?
+
+A lab could save a second round by checking only first-pass disagreements. In this sample the two judges initially split on three pairs. Reversing the answers flagged one more, [line 29459 in the recorded order](references.json). Both first choices opposed the three retained scores. Sol then chose a tie. Terra kept its choice.
+
+| Screen | Pairs | Sol first choice opposite | Terra first choice opposite | Both opposite |
+| --- | ---: | ---: | ---: | ---: |
+| Split on first presentation | 3 | 1 | 2 | 0 |
+| Flagged only after reversal | 1 | 1 | 1 | 1 |
+| Same strict choice all four times | 36 | 6 | 6 | 6 |
+
+The second presentation added 80 pair-level judgments. No same-order repeats were collected, so the design cannot separate order effects from ordinary run variation. In this set it sent one more pair for review. **Six of seven shared first choices opposed to the retained preference still went unflagged.** A reviewer estimating the conflict rate needs to sample agreements too. A conflict is a difference in preference. Checking correctness requires a separate test.
+
+The calculation joins [the four decisions per pair](decisions.json) and [the recorded preference directions](references.json) by the fixed source lines used in [decoding](decode.py). Both orders use the original answer signs. The check verifies the three initial splits, the extra flag and each of the six stable conflicts by line. No names, explanations or new judgments are needed.
+
+Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.
+
+### Calculator correction
+
+A negative sign could disappear when the old calculator read the last integer on line 28064. The revised parser preserves the sign and rejects ambiguous endings. A replay against the pinned source still gives seven for both answers. The comparison of preferences does not use that parser.

@@ -1,0 +1,9 @@
+('Mathematics and statistics', 'agree') 221
+('Mathematics and statistics', 'neither strict') 7
+('Mathematics and statistics', 'one strict panel') 3
+('Mathematics and statistics', 'opposite') 10
+('Natural sciences', 'agree') 340
+('Natural sciences', 'both agree') 1
+('Natural sciences', 'neither strict') 19
+('Natural sciences', 'one strict panel') 3
+('Natural sciences', 'opposite') 23

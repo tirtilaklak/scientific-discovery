@@ -34,7 +34,14 @@ def extract(i,a,b):
         require(m and n,'changed constants')
         return Q(*map(int,m.groups())),Q(*map(int,n.groups()))
     if i==28064:
-        return tuple(int(re.findall(r'\d+',s)[-1]) for s in (a,b))
+        # Parse only a final standalone integer. Never drop a minus sign,
+        # or reinterpret a fractional answer as its denominator.
+        def number(s):
+            m = re.search(r'(?:^|\s|=)(?:\*\*)?([+−-]?\d+)(?:\*\*)?\.?\s*$', s)
+            require(m and not re.search(r'[-+−/.]\s*$', s[:m.start()]),
+                    'ambiguous last value')
+            return int(m[1].replace('−', '-'))
+        return tuple(number(s) for s in (a,b))
     if i==30253:
         m = re.search(r'2 - 2 \\cos\(3t\) \+ (\d+) \\sin\(3t\)',a[-75:])
         n = re.search(r'2 - 2cos\(3t\) \+ \((\d+)/(\d+)\)sin\(3t\)',b[-220:])
