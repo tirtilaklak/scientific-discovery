@@ -44,3 +44,62 @@ def verify(rows):
             out_of_range+=not 0<=float(row[-3])<=3
     require(sizes=={14:3324,11:12,4:12} and unequal==0 and out_of_range==1,'Unexpected grade file structure')
     print('CSV widths:',dict(sizes),'unequal correctness fields:',unequal,'out of range:',out_of_range)
+
+
+def paired(rows, machine, human):
+    """Validate local tutor-grade exports. No raw answers or identities needed."""
+    from fractions import Fraction as F
+    targets = {r['tutor']:r for r in rows if r['domain']=='physics'}
+    n, = {int(r['n']) for r in targets.values()}
+    previous = None
+    for label, stream in [('machine',machine), ('human',human)]:
+        reader = csv.reader(stream, strict=True)
+        require(next(reader,None)==['question_id','tutor','output_sha256','weight','score_pct'],
+                'Unexpected columns')
+        hashes = {}
+        totals = Counter()
+        questions = set()
+        for fields in reader:
+            require(len(fields)==5, 'Unexpected field count')
+            q,t,digest,weight,score = fields
+            require(q and q==q.strip() and t in targets, 'Missing question or unknown tutor')
+            require((q,t) not in hashes, 'Duplicate question and tutor')
+            require(re.fullmatch('[a-f0-9]{64}', digest), 'Invalid output digest')
+            require(re.fullmatch(r'1(?:\.0+)?',weight), 'Expected unit weights')
+            require(re.fullmatch(r'[0-9]{1,3}(?:\.[0-9]{1,16})?',score) and F(score)<=100,
+                    'Expected percentage from 0 to 100')
+            hashes[q,t] = digest
+            questions.add(q)
+            totals[t] += F(score)
+        # A unique subset of the n x tutors product with full cardinality
+        # must contain every tutor exactly once on every question.
+        require(len(questions)==n and len(hashes)==n*len(targets), 'Incomplete panel')
+        if previous is not None:
+            require(hashes==previous, 'Question, tutor or output differs between panels')
+        for t,r in targets.items():
+            require(abs(totals[t]/n-F(r[label]))<=F(1,20), 'Panel mean differs')
+        previous = hashes
+    return len(previous)
+
+
+def test_pairing():
+    """Synthetic two-question fixture. Order may differ. Keys and content may not."""
+    rows = [dict(domain='physics',n='2',tutor=t,machine='50',human='60')for t in 'AB']
+    header = 'question_id,tutor,output_sha256,weight,score_pct\n'
+    records = [f'{i//2},{t},{str(i)*64},1,60\n' for i,t in enumerate('ABAB')]
+    machine = header + ''.join(records).replace(',1,60\n',',1,50\n')
+    human = header + ''.join(reversed(records))
+    def trial(body):
+        return paired(rows,io.StringIO(machine),io.StringIO(body))
+    require(trial(human)==4, 'Shuffled pairs rejected')
+    for bad in (human + records[0], human.replace(records[0],''),
+                human.replace('0,A,','2,A,'),human.replace('0,A,','0,C,'),
+                human.replace('0'*64,'a'*64),human.replace('0'*64,'bad'),
+                human.replace(',1,60',',2,60',1),human.replace(',60\n',',60.21\n',1),
+                human.replace(',60\n',',nan\n',1),
+                human.replace('0,A,','2,A,').replace('0,B,','2,B,')):
+        try:
+            trial(bad)
+        except ValueError:
+            continue
+        raise ValueError('Invalid paired panel accepted')

@@ -8,7 +8,7 @@
 
 **[Field study for physicists](https://sciencetostartup.com/research/tools/field-review/physics/)** If you work in magnetic resonance or quantum sensing, grade two masked reports against the original rubric. Expect about 2,000 words plus instructions. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
-**[Can two graders agree on a ranking and still reverse a lead?](followup/physics-grades/)** Across 174 physics questions, archived TutorEval human and GPT-4 averages rank four tutors in the same order. Under the stated assumptions, switching eight questions to the other grader could reverse one lead. The aggregate tables cannot show that it happened.
+**[Can two graders agree on a ranking and still reverse a lead?](followup/physics-grades/)** Across 174 physics questions, archived TutorEval human and GPT-4 averages rank four tutors in the same order. Under the stated assumptions, replacing GPT-4 grades with human grades on eight questions could reverse one lead. For eight questions drawn uniformly without replacement, the chance of losing a lead is below 0.086% if the schedules are fixed and every question counts equally. The tables cannot show whether a reversal occurred or whether both graders saw the same answers.
 
 **[How many agreed grades should a lab check?](followup/agreement-audit/)** One changed grade could erase the narrowest Ramsey lead. To have a 95% chance of finding a single adverse change in a fixed random sample, check at least 96 of the 101 grades that could hurt the leader.
 
